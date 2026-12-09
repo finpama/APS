@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análise e Projeto de Software · Site de estudo</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/uml.js"></script>
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html">APS <span>·</span> Análise e Projeto de Software</a>
+  <nav class="topnav"><a class="active" href="index.html">Início</a><a href="conteudo.html">Conteúdo</a><a href="exercicios.html">Exercícios propostos</a><a href="extras.html">Exercícios extras</a></nav>
+</div></header>
+
+<div class="layout single">
+<main>
+<h1>Análise e Projeto de Software</h1>
+<p class="lead">Site de estudo da disciplina: o conteúdo das aulas 01 a 04 organizado por tema, os diagramas da UML explicados com legendas numeradas, os exercícios da pasta da disciplina resolvidos e 18 exercícios extras com foco em interpretação.</p>
+
+<figure class="diagram"><svg id="home-uc"></svg><figcaption>Como usar este site, em forma de diagrama de casos de uso.</figcaption></figure>
+<script>
+UML.draw('home-uc', { w: 760, h: 270, items: [
+  { t: 'boundary', x: 190, y: 10, w: 400, h: 250, name: 'Site de estudo de APS' },
+  { t: 'actor', id: 'e', x: 90, y: 100, name: 'Estudante' },
+  { t: 'uc', id: 'c', x: 390, y: 60, w: 200, h: 44, name: 'Estudar o conteúdo' },
+  { t: 'uc', id: 'p', x: 390, y: 135, w: 230, h: 44, name: 'Resolver exercícios propostos' },
+  { t: 'uc', id: 'x', x: 390, y: 210, w: 220, h: 44, name: 'Praticar com os extras' },
+  { t: 'uc', id: 'r', x: 670, y: 135, w: 150, h: 44, name: 'Conferir solução' },
+  { t: 'edge', from: 'e', to: 'c' }, { t: 'edge', from: 'e', to: 'p' }, { t: 'edge', from: 'e', to: 'x' },
+  { t: 'edge', from: 'r', to: 'p', k: 'extend', lo: [0, -10] },
+  { t: 'edge', from: 'r', to: 'x', k: 'extend', lo: [20, 6] }
+]});
+</script>
+
+<h2 id="mapa">Mapa do site</h2>
+<div class="cards">
+  <a class="card" href="conteudo.html"><h3>Conteúdo</h3><p>16 seções: software e engenharia de software, orientação a objetos, visão geral da UML e cada diagrama (casos de uso e sua descrição, classes, objetos, análise, comunicação, sequência, estados, atividades, componentes, implantação e pacotes), com legendas de símbolos e convenções.</p></a>
+  <a class="card" href="exercicios.html"><h3>Exercícios propostos</h3><p>Atividade de empréstimo de equipamentos, Exercício 01 (imobiliária), máquina de estados da viagem, estudo de caso da locadora, loja de calçados e cursos de treinamento, com perguntas de interpretação e soluções.</p></a>
+  <a class="card" href="extras.html"><h3>Exercícios extras</h3><p>Um exercício básico e um avançado para cada um dos 9 tipos de diagrama trabalhados em aula, incluindo a descrição de casos de uso. Sempre: interpretar, depois executar.</p></a>
+</div>
+
+<h2 id="disciplina">A disciplina em uma página</h2>
+<table>
+<tr><th>Aula</th><th>Temas</th><th>Onde estudar</th></tr>
+<tr><td>Aula 01</td><td>O que é software, curvas de falha, crise do software, mitos, Engenharia de Software</td><td><a href="conteudo.html#software">Conteúdo §1</a></td></tr>
+<tr><td>Aula 02</td><td>Orientação a objetos (objeto, classe, mensagem, herança, polimorfismo); visões da UML e exemplos da bilheteria</td><td><a href="conteudo.html#oo">§2</a>, <a href="conteudo.html#uml">§3</a> e §6 a §15</td></tr>
+<tr><td>Aula 03</td><td>Introdução à UML, casos de uso, «include», «extend», generalização, descrição de casos de uso, estudo de caso da locadora</td><td><a href="conteudo.html#casos-de-uso">§4</a>, <a href="conteudo.html#descricao-cu">§5</a>, <a href="exercicios.html#locadora">Exercício 4</a></td></tr>
+<tr><td>Aula 04</td><td>Classes de análise (fronteira, controle, entidade) e diagrama de comunicação de Manter Clientes</td><td><a href="conteudo.html#analise">§8</a>, <a href="conteudo.html#comunicacao">§9</a></td></tr>
+</table>
+
+<h2 id="origem">De onde vem cada informação</h2>
+<div class="disclaimer">
+<p><strong>Aviso sobre a origem do conteúdo.</strong> A base do site são os arquivos da pasta da disciplina, listados abaixo. Tudo o que <b>não</b> vem desses arquivos está marcado:</p>
+<ul>
+  <li><span class="tag src">Aula 0X</span> / <span class="tag src">Solução da disciplina</span>: conteúdo ou solução que está no material da disciplina.</li>
+  <li><span class="tag extra">Complemento</span>: explicação acrescentada a seu pedido (notação de sequência, atividades, componentes, implantação, pacotes, objetos e outros detalhes), com base na especificação da UML e na bibliografia clássica.</li>
+  <li><span class="tag mine">Solução proposta</span> / <span class="tag mine">Criado para o site</span>: soluções e exercícios elaborados para este site; são respostas possíveis, não gabaritos oficiais.</li>
+  <li><span class="tag extra">Hipotético</span>: informações inventadas para completar a atividade de empréstimo de equipamentos (partes 2 e 3).</li>
+</ul>
+<p>Os diagramas foram redesenhados em SVG para o site; o único diagrama copiado como imagem é a solução oficial do Exercício 01.</p>
+</div>
+
+<h3>Arquivos da pasta da disciplina</h3>
+<table>
+<tr><th>Arquivo</th><th>O que contém</th><th>Usado em</th></tr>
+<tr><td>Aula01-APS2026.pdf</td><td>Software, crise do software, Engenharia de Software</td><td>Conteúdo §1</td></tr>
+<tr><td>Aula02-APS2026.pdf</td><td>Orientação a objetos e visões/diagramas da UML (bilheteria)</td><td>Conteúdo §2, §3, §6 a §15; exercícios 5 e 6</td></tr>
+<tr><td>Aula03-APS2026.pdf</td><td>UML, casos de uso, descrição, estudo de caso da locadora</td><td>Conteúdo §3 a §5, §16; exercício 4</td></tr>
+<tr><td>Aula04-APS2026.pdf</td><td>Classes de análise e diagrama de comunicação</td><td>Conteúdo §8, §9</td></tr>
+<tr><td>Modelo-CasosUso.pdf</td><td>Modelo de descrição de casos de uso</td><td>Conteúdo §5</td></tr>
+<tr><td>Atividade_Analise_de_Software_Alunos (2).pdf</td><td>Atividade “Antes de desenvolver, precisamos entender”</td><td>Exercício 1</td></tr>
+<tr><td>Exercicio01-Analise2026.pdf</td><td>Sistema on-line de venda de imóveis (diagrama de classes)</td><td>Exercício 2</td></tr>
+<tr><td>DiagramaClassesImobiliaria.png</td><td>Solução do Exercício 01</td><td>Exercício 2</td></tr>
+<tr><td>Atividades09-11-DiagramaTransicaoEstados.pdf</td><td>Máquina de estados da solicitação de viagem</td><td>Exercício 3</td></tr>
+</table>
+
+<h3>Bibliografia da disciplina</h3>
+<ul>
+  <li>BOOCH, G.; RUMBAUGH, J.; JACOBSON, I. <i>UML: guia do usuário</i>. Rio de Janeiro: Campus, 2000.</li>
+  <li>SILVA, D. M. <i>UML: guia de consulta rápida</i>. São Paulo: Novatec, 2001.</li>
+  <li>MATOS, A. V. <i>UML: prático e descomplicado</i>. São Paulo: Érica, 2002.</li>
+  <li>MEDEIROS, E. S. <i>Desenvolvendo software com UML 2.0: definitivo</i>. São Paulo: Pearson Makron Books, 2004.</li>
+</ul>
+</main>
+</div>
+<footer>Site de estudo de Análise e Projeto de Software · baseado no material da disciplina (UEM, 2026).</footer>
+</body>
+</html>

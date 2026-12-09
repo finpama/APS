@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercícios extras · Análise e Projeto de Software</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/uml.js"></script>
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html">APS <span>·</span> Análise e Projeto de Software</a>
+  <nav class="topnav"><a href="index.html">Início</a><a href="conteudo.html">Conteúdo</a><a href="exercicios.html">Exercícios propostos</a><a class="active" href="extras.html">Exercícios extras</a></nav>
+</div></header>
+
+<div class="layout">
+<nav class="toc"><h4>Nesta página</h4><ol></ol></nav>
+<main>
+<h1>Exercícios extras</h1>
+<p class="lead">Dois exercícios para cada tipo de diagrama trabalhado em aula: um <span class="tag lvl-b">Básico</span> e um <span class="tag lvl-a">Avançado</span>. Todos começam pela <b>interpretação</b> do texto; o desenho vem depois.</p>
+<div class="callout-box">
+<p><b>Roteiro de cada exercício.</b></p>
+<ol class="steps">
+  <li><b>Leia o cenário</b> e sublinhe substantivos (candidatos a classes, atores, objetos) e verbos (candidatos a casos de uso, mensagens, ações, eventos).</li>
+  <li><b>Responda às perguntas de interpretação</b> por escrito e só então abra “Conferir a interpretação”.</li>
+  <li><b>Execute</b> a tarefa (o diagrama ou a descrição) e compare com a solução. Nomes e posições diferentes são normais.</li>
+</ol>
+<p><button data-toggle-all class="tag src" style="border:0;cursor:pointer;font-size:13px;padding:6px 12px">Abrir todas as respostas</button></p>
+</div>
+<div class="disclaimer"><p><strong>Origem.</strong> Todos os cenários e soluções desta página foram <b>criados para este site</b> <span class="tag mine">Criado para o site</span>, seguindo a notação e o estilo usados nas aulas. Não são exercícios da disciplina nem gabaritos oficiais. Os temas (biblioteca, clínica, academia etc.) são fictícios.</p></div>
+
+<!-- ============================================ CASOS DE USO -->
+<h2 id="cu">1. Diagrama de casos de uso</h2>
+<p>Revise antes: <a href="conteudo.html#casos-de-uso">atores, casos de uso, «include», «extend» e generalização</a>.</p>
+
+<h3 id="cu-b" data-toc>Básico: biblioteca comunitária <span class="tag lvl-b">Básico</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>Uma biblioteca comunitária quer informatizar o atendimento. Os <b>associados</b> consultam o acervo e reservam livros pela internet. O <b>bibliotecário</b> registra empréstimos e devoluções e mantém o cadastro de associados e de livros. Ao registrar um empréstimo, o sistema <b>sempre</b> verifica se o associado tem pendências. Na devolução, <b>se houver atraso</b>, o sistema calcula uma multa. O bibliotecário também é associado da biblioteca: ele pode consultar o acervo e reservar livros para si.</p>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>Quais são os atores? Algum deles “herda” o que o outro faz?</li>
+  <li>Liste os casos de uso (verbo + complemento).</li>
+  <li>“Sempre verifica pendências” e “se houver atraso, calcula multa”: qual é «include» e qual é «extend»? Em que direção vai cada seta?</li>
+  <li>Cadastrar, alterar, consultar e excluir associados: quantos casos de uso?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li><b>Associado</b> e <b>Bibliotecário</b>. Como o bibliotecário faz tudo o que o associado faz e mais, cabe uma <b>generalização de atores</b>: Bibliotecário → Associado (seta com triângulo vazio apontando para Associado).</li>
+  <li>Consultar Acervo, Reservar Livro, Registrar Empréstimo, Registrar Devolução, Manter Associados, Manter Livros, Verificar Pendências e Calcular Multa.</li>
+  <li>“Sempre” → <b>«include»</b>, seta de Registrar Empréstimo para Verificar Pendências. “Se houver” → <b>«extend»</b>, seta de Calcular Multa para Registrar Devolução (o caso que estende aponta para o caso base).</li>
+  <li>Um só: <b>Manter Associados</b> (cadastro completo), como nas aulas.</li>
+</ol></div></details>
+<p class="phase">Agora execute</p>
+<p>Desenhe o diagrama de casos de uso com a fronteira do sistema.</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<figure class="diagram"><svg id="xb-cu"></svg></figure>
+<script>
+UML.draw('xb-cu', { w: 820, h: 470, items: [
+  { t: 'boundary', x: 170, y: 10, w: 630, h: 450, name: 'Biblioteca Comunitária' },
+  { t: 'actor', id: 'as', x: 80, y: 60, name: 'Associado' },
+  { t: 'actor', id: 'bi', x: 80, y: 290, name: 'Bibliotecário' },
+  { t: 'uc', id: 'ca', x: 340, y: 65, w: 170, h: 44, name: 'Consultar Acervo' },
+  { t: 'uc', id: 're', x: 340, y: 135, w: 170, h: 44, name: 'Reservar Livro' },
+  { t: 'uc', id: 'em', x: 340, y: 210, w: 180, h: 44, name: 'Registrar Empréstimo' },
+  { t: 'uc', id: 'de', x: 340, y: 285, w: 180, h: 44, name: 'Registrar Devolução' },
+  { t: 'uc', id: 'ma', x: 340, y: 355, w: 170, h: 44, name: 'Manter Associados' },
+  { t: 'uc', id: 'ml', x: 340, y: 420, w: 170, h: 44, name: 'Manter Livros' },
+  { t: 'uc', id: 'vp', x: 650, y: 210, w: 180, h: 44, name: 'Verificar Pendências' },
+  { t: 'uc', id: 'cm', x: 650, y: 285, w: 160, h: 44, name: 'Calcular Multa' },
+  { t: 'edge', from: 'as', to: 'ca' }, { t: 'edge', from: 'as', to: 're' },
+  { t: 'edge', from: 'bi', to: 'as', k: 'gen' },
+  { t: 'edge', from: 'bi', to: 'em' }, { t: 'edge', from: 'bi', to: 'de' }, { t: 'edge', from: 'bi', to: 'ma' }, { t: 'edge', from: 'bi', to: 'ml' },
+  { t: 'edge', from: 'em', to: 'vp', k: 'include' },
+  { t: 'edge', from: 'cm', to: 'de', k: 'extend' }
+]});
+</script>
+<p>Repare que o Bibliotecário não precisa de linhas próprias para Consultar Acervo e Reservar Livro: ele as herda de Associado.</p>
+</div></details>
+</div>
+
+<h3 id="cu-a" data-toc>Avançado: clínica veterinária <span class="tag lvl-a">Avançado</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>Uma clínica veterinária terá um sistema próprio. O <b>tutor</b> do animal agenda consultas pelo aplicativo. A <b>recepcionista</b> também agenda consultas, por telefone, em nome do tutor, registra a chegada do animal e registra o pagamento. Quando o pagamento é com cartão, o sistema se comunica com a <b>operadora de cartão</b>. O <b>veterinário</b> realiza o atendimento; todo atendimento termina com o registro no prontuário do animal e, quando necessário, o veterinário prescreve medicamentos. A vacinação é um tipo particular de atendimento, com regras próprias (carteira de vacinação, próxima dose).</p>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>Tutor e recepcionista agendam consultas. Isso justifica uma generalização entre eles?</li>
+  <li>A operadora de cartão é um ator? Por quê?</li>
+  <li>Classifique cada trecho: “todo atendimento termina com o registro no prontuário”; “quando necessário, prescreve medicamentos”; “a vacinação é um tipo particular de atendimento”.</li>
+  <li>O animal é um ator?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li><b>Não.</b> A recepcionista não faz tudo o que o tutor faz (nem o contrário). Os dois simplesmente se associam ao mesmo caso de uso Agendar Consulta.</li>
+  <li><b>Sim.</b> Ator é qualquer coisa externa que interage com o sistema: pessoa, outro sistema ou dispositivo. A operadora é um sistema externo.</li>
+  <li>Prontuário: sempre → <b>«include»</b>. Prescrição: opcional → <b>«extend»</b>. Vacinação: “é um tipo de” → <b>generalização de casos de uso</b> (Realizar Vacinação herda de Realizar Atendimento).</li>
+  <li><b>Não.</b> O animal não interage com o sistema; ele é uma informação (uma futura classe).</li>
+</ol></div></details>
+<p class="phase">Agora execute</p>
+<p>Desenhe o diagrama de casos de uso, usando os três tipos de relacionamento entre casos de uso.</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<figure class="diagram"><svg id="xa-cu"></svg></figure>
+<script>
+UML.draw('xa-cu', { w: 960, h: 450, items: [
+  { t: 'boundary', x: 150, y: 10, w: 680, h: 430, name: 'Clínica Veterinária' },
+  { t: 'actor', id: 'tu', x: 70, y: 50, name: 'Tutor' },
+  { t: 'actor', id: 'rc', x: 70, y: 250, name: 'Recepcionista' },
+  { t: 'actor', id: 've', x: 895, y: 40, name: 'Veterinário' },
+  { t: 'actor', id: 'op', x: 895, y: 330, name: 'Operadora de Cartão' },
+  { t: 'uc', id: 'ag', x: 285, y: 80, w: 170, h: 44, name: 'Agendar Consulta' },
+  { t: 'uc', id: 'ch', x: 285, y: 220, w: 170, h: 44, name: 'Registrar Chegada' },
+  { t: 'uc', id: 'pg', x: 285, y: 370, w: 180, h: 44, name: 'Registrar Pagamento' },
+  { t: 'uc', id: 'ra', x: 630, y: 75, w: 190, h: 44, name: 'Realizar Atendimento' },
+  { t: 'uc', id: 'pr', x: 470, y: 185, w: 180, h: 44, name: 'Registrar Prontuário' },
+  { t: 'uc', id: 'pm', x: 735, y: 195, w: 150, h: 50, name: 'Prescrever\nMedicamento' },
+  { t: 'uc', id: 'rv', x: 590, y: 300, w: 180, h: 44, name: 'Realizar Vacinação' },
+  { t: 'edge', from: 'tu', to: 'ag' }, { t: 'edge', from: 'rc', to: 'ag' }, { t: 'edge', from: 'rc', to: 'ch' }, { t: 'edge', from: 'rc', to: 'pg' },
+  { t: 'edge', from: 've', to: 'ra' }, { t: 'edge', from: 'op', to: 'pg' },
+  { t: 'edge', from: 'ra', to: 'pr', k: 'include', lo: [-34, 0] },
+  { t: 'edge', from: 'pm', to: 'ra', k: 'extend', lo: [34, 0] },
+  { t: 'edge', from: 'rv', to: 'ra', k: 'gen' }
+]});
+</script>
+<ul>
+  <li>Realizar Vacinação herda o comportamento de Realizar Atendimento, inclusive o registro no prontuário, e acrescenta regras próprias (carteira de vacinação, próxima dose).</li>
+  <li>Uma alternativa aceitável: Registrar Pagamento com dois filhos (Pagar em Dinheiro, Pagar com Cartão), ligando a operadora só ao filho do cartão.</li>
+</ul>
+</div></details>
+</div>
+
+<!-- ============================================ DESCRIÇÃO DE CASO DE USO -->
+<h2 id="desc">2. Descrição de casos de uso</h2>
+<p>Revise antes: <a href="conteudo.html#desc-modelo">o modelo de descrição</a> (nome, descrição, atores, curso normal em duas colunas, curso alternativo).</p>
+
+<h3 id="desc-b" data-toc>Básico: Renovar Empréstimo <span class="tag lvl-b">Básico</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>Na biblioteca comunitária, o associado pode <b>renovar um empréstimo pelo site</b>. A renovação acrescenta 7 dias à data de devolução. Ela só é permitida se: o livro <b>não estiver atrasado</b>; o livro <b>não tiver reserva</b> de outro associado; e o empréstimo tiver sido renovado <b>menos de 2 vezes</b>.</p>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>Quem inicia o caso de uso? Qual é o primeiro passo?</li>
+  <li>O que o sistema precisa mostrar para o associado escolher o que renovar?</li>
+  <li>Quantos cursos alternativos existem? A partir de qual passo do curso normal cada um acontece?</li>
+  <li>O que <b>não</b> deve aparecer na descrição (pense em telas detalhadas, banco de dados, linguagem de programação)?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li>O <b>Associado</b>. O caso começa quando ele aciona a opção de renovar (por exemplo, clica em Meus Empréstimos ou Renovar).</li>
+  <li>A lista dos empréstimos em aberto dele: título, data de devolução e quantas renovações já fez.</li>
+  <li><b>Três</b>, um para cada regra; todos acontecem quando o sistema verifica o pedido (passo em que o sistema valida a renovação).</li>
+  <li>Detalhes de tecnologia (“faz um SELECT na tabela”), de layout (cores, posição dos botões) e decisões que não são do usuário. A descrição conta a conversa entre ator e sistema.</li>
+</ol></div></details>
+<p class="phase">Agora execute</p>
+<p>Escreva a descrição completa de <b>Renovar Empréstimo</b> no modelo da aula.</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<div class="tbl-wrap"><table class="uc">
+<tr><td colspan="2"><b>Nome do Caso de Uso:</b> Renovar Empréstimo</td></tr>
+<tr><td colspan="2"><b>Descrição:</b> Este caso de uso permite que o associado prorrogue a data de devolução de um livro emprestado.</td></tr>
+<tr><td colspan="2"><b>Ator(es) envolvido(s):</b> Associado (iniciador)</td></tr>
+<tr><th colspan="2" class="sec">Curso Normal</th></tr>
+<tr><th>Ator</th><th>Sistema</th></tr>
+<tr><td>1. O caso de uso é iniciado quando o associado clica na opção Meus Empréstimos.</td><td>2. O sistema apresenta a lista de empréstimos em aberto do associado, com título, data de devolução e número de renovações.</td></tr>
+<tr><td>3. O associado seleciona um empréstimo e clica no botão Renovar.</td><td>4. O sistema verifica se o empréstimo está em dia, se o livro não tem reserva e se o número de renovações é menor que 2.</td></tr>
+<tr><td></td><td>5. O sistema soma 7 dias à data de devolução, incrementa o número de renovações e exibe a nova data. Neste momento, este caso de uso é encerrado.</td></tr>
+<tr><th colspan="2" class="sec">Curso Alternativo</th></tr>
+<tr><td colspan="2">2. Se o associado não tiver empréstimos em aberto, o sistema exibe a mensagem “Você não possui empréstimos em aberto” e o caso de uso é encerrado.</td></tr>
+<tr><td colspan="2">4. Se o empréstimo estiver atrasado, o sistema exibe a mensagem “Empréstimo em atraso não pode ser renovado. Devolva o livro na biblioteca.” e volta ao passo 2.</td></tr>
+<tr><td colspan="2">4. Se o livro tiver reserva de outro associado, o sistema exibe a mensagem “Este livro está reservado e não pode ser renovado.” e volta ao passo 2.</td></tr>
+<tr><td colspan="2">4. Se o empréstimo já tiver sido renovado 2 vezes, o sistema exibe a mensagem “Limite de renovações atingido.” e volta ao passo 2.</td></tr>
+</table></div>
+<p><b>Conferência:</b> numeração contínua alternando ator e sistema; o curso alternativo usa o número do passo em que ele acontece; cada mensagem é escrita por extenso, entre aspas.</p>
+</div></details>
+</div>
+
+<h3 id="desc-a" data-toc>Avançado: encontre os erros em Agendar Consulta <span class="tag lvl-a">Avançado</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>Um colega escreveu a descrição abaixo para o caso de uso <b>Agendar Consulta</b> da clínica veterinária (exercício avançado de casos de uso). Regras da clínica: a consulta exige um animal cadastrado; se o animal ainda não estiver cadastrado, a recepcionista pode cadastrá-lo na hora; não podem existir duas consultas no mesmo horário para o mesmo veterinário.</p>
+<div class="tbl-wrap"><table class="uc">
+<tr><td colspan="2"><b>Nome do Caso de Uso:</b> Consulta</td></tr>
+<tr><td colspan="2"><b>Descrição:</b> Agendamento.</td></tr>
+<tr><td colspan="2"><b>Ator(es) envolvido(s):</b> Sistema</td></tr>
+<tr><th colspan="2" class="sec">Curso Normal</th></tr>
+<tr><th>Ator</th><th>Sistema</th></tr>
+<tr><td>1. O usuário abre a tela azul de agendamento e o sistema mostra os horários.</td><td>2. O sistema executa SELECT * FROM agenda WHERE livre = 1.</td></tr>
+<tr><td>3. O usuário escolhe o horário e/ou o veterinário.</td><td>4. O sistema valida.</td></tr>
+<tr><td></td><td>5. O sistema grava.</td></tr>
+<tr><th colspan="2" class="sec">Curso Alternativo</th></tr>
+<tr><td colspan="2">Se der erro, mostra uma mensagem.</td></tr>
+</table></div>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>Liste todos os problemas que você encontrar, campo por campo.</li>
+  <li>Quais regras do enunciado ficaram de fora?</li>
+  <li>O cadastro do animal “na hora” vira um passo da descrição ou outro caso de uso? Que relacionamento ele tem com Agendar Consulta?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li>
+    <ul>
+      <li><b>Nome:</b> “Consulta” não é verbo + complemento; deve ser <i>Agendar Consulta</i>.</li>
+      <li><b>Descrição:</b> vaga; deve dizer o objetivo em uma frase completa.</li>
+      <li><b>Ator:</b> o sistema nunca é ator do próprio caso de uso; os atores são Tutor ou Recepcionista.</li>
+      <li><b>Passo 1:</b> mistura ação do ator e resposta do sistema na mesma célula, e fala de layout (“tela azul”).</li>
+      <li><b>Passo 2:</b> detalhe de implementação (SQL).</li>
+      <li><b>Passo 3:</b> “e/ou” é ambíguo; a ordem das escolhas não está clara e falta informar o animal.</li>
+      <li><b>Passos 4 e 5:</b> “valida” e “grava” não dizem o quê.</li>
+      <li><b>Curso alternativo:</b> sem número de passo, sem condição clara e sem o texto da mensagem.</li>
+      <li>Falta a frase de encerramento (“Neste momento, este caso de uso é encerrado”).</li>
+    </ul>
+  </li>
+  <li>Animal precisa estar cadastrado; cadastro na hora; conflito de horário do veterinário.</li>
+  <li>Outro caso de uso (<b>Manter Animais</b>), que <b>estende</b> Agendar Consulta: só acontece quando o animal não está cadastrado. Na descrição, ele aparece no curso alternativo.</li>
+</ol></div></details>
+<p class="phase">Agora execute</p>
+<p>Reescreva a descrição corrigida.</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<div class="tbl-wrap"><table class="uc">
+<tr><td colspan="2"><b>Nome do Caso de Uso:</b> Agendar Consulta</td></tr>
+<tr><td colspan="2"><b>Descrição:</b> Este caso de uso permite agendar uma consulta para um animal com um veterinário, em data e horário livres.</td></tr>
+<tr><td colspan="2"><b>Ator(es) envolvido(s):</b> Tutor ou Recepcionista (iniciador)</td></tr>
+<tr><th colspan="2" class="sec">Curso Normal</th></tr>
+<tr><th>Ator</th><th>Sistema</th></tr>
+<tr><td>1. O caso de uso é iniciado quando o ator clica no botão Agendar Consulta.</td><td>2. O sistema solicita o CPF do tutor.</td></tr>
+<tr><td>3. O ator informa o CPF e clica em Avançar.</td><td>4. O sistema apresenta a lista de animais do tutor.</td></tr>
+<tr><td>5. O ator seleciona o animal e informa a data desejada.</td><td>6. O sistema apresenta os veterinários e os horários livres de cada um na data informada.</td></tr>
+<tr><td>7. O ator seleciona o veterinário e o horário e clica em Confirmar.</td><td>8. O sistema verifica se o horário continua livre para o veterinário escolhido.</td></tr>
+<tr><td></td><td>9. O sistema registra a consulta e exibe a mensagem “Consulta agendada para [data] às [hora] com [veterinário]”. Neste momento, este caso de uso é encerrado.</td></tr>
+<tr><th colspan="2" class="sec">Curso Alternativo</th></tr>
+<tr><td colspan="2">4. Se o tutor não tiver cadastro, o sistema exibe a mensagem “Tutor não encontrado. Procure a recepção para se cadastrar.” e o caso de uso é encerrado.</td></tr>
+<tr><td colspan="2">5. Se o animal não estiver na lista e o ator for a Recepcionista, ela clica em Novo Animal; é executado o caso de uso Manter Animais (extensão) e o fluxo volta ao passo 4.</td></tr>
+<tr><td colspan="2">6. Se não houver horários livres na data, o sistema exibe a mensagem “Não há horários livres nesta data. Escolha outra data.” e volta ao passo 5.</td></tr>
+<tr><td colspan="2">8. Se o horário tiver sido ocupado nesse meio-tempo, o sistema exibe a mensagem “Este horário acabou de ser ocupado. Escolha outro.” e volta ao passo 6.</td></tr>
+</table></div>
+<p>O cadastro de tutores não foi pedido no enunciado; tratar o tutor sem cadastro como encerramento foi uma decisão desta solução.</p>
+</div></details>
+</div>
+
+<!-- ============================================ CLASSES -->
+<h2 id="classes">3. Diagrama de classes</h2>
+<p>Revise antes: <a href="conteudo.html#classes">classes, associações, multiplicidade, classe associativa, agregação, composição, generalização e enumeração</a>.</p>
+
+<h3 id="cls-b" data-toc>Básico: academia de ginástica <span class="tag lvl-b">Básico</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>Uma academia cadastra <b>alunos</b> (nome, CPF, data de nascimento) e <b>planos</b> (nome, valor mensal, duração em meses). Um aluno tem <b>um plano ativo por vez</b>, mas a academia quer guardar o <b>histórico</b> de todos os planos que ele já contratou, com as datas de início e fim. Cada aluno tem <b>fichas de treino</b>, montadas por um <b>instrutor</b>. Uma ficha é uma lista de exercícios, cada um com séries, repetições e carga. A academia mantém um catálogo de <b>exercícios</b> (nome, grupo muscular). Uma ficha não existe sem o aluno a que pertence.</p>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>“Um plano ativo por vez, mas com histórico”: uma associação simples Aluno–Plano basta? Onde ficam as datas?</li>
+  <li>Séries, repetições e carga pertencem ao exercício do catálogo? Por quê?</li>
+  <li>Quais partes não existem sem o todo (composição)?</li>
+  <li>Qual é a multiplicidade entre Instrutor e Ficha de treino?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li>Não. As datas pertencem a cada <b>contratação</b>: uma classe <code>Contrato</code> (ou classe associativa) entre Aluno e Plano, com dataInicio, dataFim e ativo.</li>
+  <li>Não. “Supino” tem 3×12 com 40 kg na ficha do João e 4×8 com 60 kg na da Maria. Esses valores ficam num <b>item da ficha</b> (<code>ItemFicha</code>), que aponta para o exercício do catálogo.</li>
+  <li>Aluno ◆— FichaTreino (a ficha não existe sem o aluno) e FichaTreino ◆— ItemFicha.</li>
+  <li>Instrutor <code>1</code> — <code>0..*</code> FichaTreino: cada ficha é montada por um instrutor; um instrutor monta várias fichas.</li>
+</ol></div></details>
+<p class="phase">Agora execute</p>
+<p>Faça o diagrama de classes com atributos, relacionamentos e multiplicidades (sem métodos).</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<figure class="diagram"><svg id="xb-cls"></svg></figure>
+<script>
+UML.draw('xb-cls', { w: 860, h: 400, items: [
+  { t: 'class', id: 'pl', x: 20, y: 30, w: 190, name: 'Plano', attrs: ['- nome : String', '- valorMensal : Real', '- duracaoMeses : int'] },
+  { t: 'class', id: 'ct', x: 20, y: 230, w: 190, name: 'Contrato', attrs: ['- dataInicio : Data', '- dataFim : Data', '- ativo : boolean'] },
+  { t: 'class', id: 'al', x: 320, y: 30, w: 200, name: 'Aluno', attrs: ['- nome : String', '- cpf : String', '- dataNascimento : Data'] },
+  { t: 'class', id: 'fi', x: 320, y: 230, w: 200, name: 'FichaTreino', attrs: ['- dataCriacao : Data', '- objetivo : String'] },
+  { t: 'class', id: 'in', x: 640, y: 30, w: 190, name: 'Instrutor', attrs: ['- nome : String', '- cref : String'] },
+  { t: 'class', id: 'it', x: 640, y: 190, w: 190, name: 'ItemFicha', attrs: ['- series : int', '- repeticoes : int', '- carga : Real'] },
+  { t: 'class', id: 'ex', x: 640, y: 320, w: 190, name: 'Exercicio', attrs: ['- nome : String', '- grupoMuscular : String'] },
+  { t: 'edge', from: 'al', to: 'ct', label: 'contrata', m1: '1', m2: '1..*', lo: [-30, -4] },
+  { t: 'edge', from: 'ct', to: 'pl', label: 'refere-se a', m1: '0..*', m2: '1', lo: [40, 0] },
+  { t: 'edge', from: 'al', to: 'fi', k: 'comp', m1: '1', m1o: [-16, 20], m2: '0..*', lo: [0, 0], label: '' },
+  { t: 'edge', from: 'in', to: 'fi', label: 'monta', m1: '1', m2: '0..*' },
+  { t: 'edge', from: 'fi', to: 'it', k: 'comp', m1: '1', m1o: [10, 18], m2: '1..*' },
+  { t: 'edge', from: 'it', to: 'ex', m1: '0..*', m2: '1', lo: [24, 0] }
+]});
+</script>
+<ul>
+  <li>Aluno <code>1</code> — <code>1..*</code> Contrato: todo aluno tem ao menos um contrato; o histórico é o conjunto deles; <code>ativo</code> marca o atual.</li>
+  <li>Alternativa equivalente: <code>Contrato</code> como <b>classe associativa</b> entre Aluno e Plano (linha tracejada até a associação).</li>
+</ul>
+</div></details>
+</div>
+
+<h3 id="cls-a" data-toc>Avançado: plataforma de eventos <span class="tag lvl-a">Avançado</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>Uma plataforma vende ingressos para <b>eventos</b>. Todo usuário tem nome, e-mail e senha; ele pode ser <b>organizador</b> (com CNPJ) ou <b>participante</b> (com CPF). Um organizador cria vários eventos. Um evento tem título, data e descrição e é <b>presencial</b> (endereço, capacidade) ou <b>on-line</b> (link de transmissão); não existe evento “genérico”. Cada evento é dividido em <b>sessões</b> (horário, sala ou trilha), que não existem fora do evento. Cada sessão tem um ou mais <b>palestrantes</b>, e um palestrante pode falar em várias sessões, inclusive em eventos diferentes. O participante compra <b>ingressos</b> de um evento; cada ingresso tem tipo (<i>inteira</i>, <i>meia</i> ou <i>VIP</i>), valor pago e um código único.</p>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>Organizador e participante: classes filhas ou um atributo “tipo” em Usuário? E evento presencial e on-line?</li>
+  <li>Que classes são <b>abstratas</b>?</li>
+  <li>Sessão: agregação ou composição? E Palestrante–Sessão?</li>
+  <li>O ingresso é uma classe comum ou uma classe associativa entre Participante e Evento? Considere que um participante pode comprar <b>vários</b> ingressos para o mesmo evento.</li>
+  <li>Como representar o tipo do ingresso?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li><b>Generalização</b> nos dois casos, porque as subclasses têm <b>atributos próprios</b> (CNPJ/CPF; endereço/link). Um simples atributo “tipo” não guardaria esses dados.</li>
+  <li><code>Usuario</code> e <code>Evento</code> (todo usuário é organizador ou participante; não há evento genérico). Nome em itálico.</li>
+  <li>Evento ◆— Sessão (<b>composição</b>: a sessão não existe fora do evento). Palestrante–Sessão é <b>associação</b> <code>1..*</code> — <code>*</code>, pois o palestrante existe independentemente.</li>
+  <li><b>Classe comum.</b> Uma classe associativa admite um só objeto por par (participante, evento); como o participante pode comprar vários ingressos para o mesmo evento, <code>Ingresso</code> precisa ser uma classe ligada às duas.</li>
+  <li><b>Enumeração</b> <code>TipoIngresso</code> com inteira, meia e vip.</li>
+</ol></div></details>
+<p class="phase">Agora execute</p>
+<p>Faça o diagrama de classes com atributos, relacionamentos, multiplicidades, classes abstratas e enumeração.</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<figure class="diagram"><svg id="xa-cls"></svg></figure>
+<script>
+UML.draw('xa-cls', { w: 900, h: 570, items: [
+  { t: 'class', id: 'us', x: 20, y: 20, w: 180, name: 'Usuario', abstract: true, attrs: ['- nome : String', '- email : String', '- senha : String'] },
+  { t: 'class', id: 'or', x: 20, y: 200, w: 160, name: 'Organizador', attrs: ['- cnpj : String'] },
+  { t: 'class', id: 'pa', x: 20, y: 400, w: 160, name: 'Participante', attrs: ['- cpf : String'] },
+  { t: 'class', id: 'ev', x: 330, y: 170, w: 200, name: 'Evento', abstract: true, attrs: ['- titulo : String', '- data : Data', '- descricao : String'] },
+  { t: 'class', id: 'ep', x: 270, y: 20, w: 170, name: 'EventoPresencial', attrs: ['- endereco : String', '- capacidade : int'] },
+  { t: 'class', id: 'eo', x: 460, y: 20, w: 160, name: 'EventoOnline', attrs: ['- linkTransmissao : String'] },
+  { t: 'class', id: 'se', x: 680, y: 170, w: 190, name: 'Sessao', attrs: ['- horario : Data', '- salaOuTrilha : String'] },
+  { t: 'class', id: 'pl', x: 680, y: 350, w: 190, name: 'Palestrante', attrs: ['- nome : String', '- miniCurriculo : String'] },
+  { t: 'class', id: 'in', x: 330, y: 380, w: 200, name: 'Ingresso', attrs: ['- codigo : String', '- tipo : TipoIngresso', '- valorPago : Real'] },
+  { t: 'class', id: 'ti', x: 600, y: 470, w: 150, name: 'TipoIngresso', stereo: 'enumeration', attrs: ['inteira', 'meia', 'vip'] },
+  { t: 'edge', from: 'in', to: 'ti', k: 'dep', label: 'usa' },
+  { t: 'edge', from: 'or', to: 'us', k: 'gen', pts: [[100, 165]] },
+  { t: 'edge', from: 'pa', to: 'us', k: 'gen', pts: [[8, 430], [8, 60]] },
+  { t: 'edge', from: 'ep', to: 'ev', k: 'gen' }, { t: 'edge', from: 'eo', to: 'ev', k: 'gen' },
+  { t: 'edge', from: 'or', to: 'ev', label: 'cria', m1: '1', m2: '0..*' },
+  { t: 'edge', from: 'ev', to: 'se', k: 'comp', m1: '1', m1o: [14, 18], m2: '1..*' },
+  { t: 'edge', from: 'pl', to: 'se', label: 'apresenta', m1: '1..*', m2: '*', lo: [40, 0] },
+  { t: 'edge', from: 'pa', to: 'in', label: 'compra', m1: '1', m2: '0..*' },
+  { t: 'edge', from: 'in', to: 'ev', label: 'dá acesso a', m1: '0..*', m2: '1', lo: [44, 0] }
+]});
+</script>
+<p><b>Para pensar:</b> se a capacidade do evento presencial precisa ser respeitada, onde essa regra fica? No diagrama de classes ela pode aparecer como uma nota; na prática, vira um curso alternativo na descrição de “Comprar Ingresso”.</p>
+</div></details>
+</div>
+
+<!-- ============================================ OBJETOS -->
+<h2 id="objetos">4. Diagrama de objetos</h2>
+<p>Revise antes: <a href="conteudo.html#objetos">objetos, nomes sublinhados, valores de atributos e vínculos</a>.</p>
+
+<h3 id="obj-b" data-toc>Básico: turmas e alunos <span class="tag lvl-b">Básico</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>Considere o diagrama de classes abaixo.</p>
+<figure class="diagram"><svg id="xb-obj-c"></svg></figure>
+<script>
+UML.draw('xb-obj-c', { w: 780, h: 130, items: [
+  { t: 'class', id: 'pr', x: 20, y: 30, w: 170, name: 'Professor', attrs: ['- nome : String'] },
+  { t: 'class', id: 'tu', x: 300, y: 30, w: 170, name: 'Turma', attrs: ['- codigo : String', '- ano : int'] },
+  { t: 'class', id: 'al', x: 590, y: 30, w: 170, name: 'Aluno', attrs: ['- ra : String', '- nome : String'] },
+  { t: 'edge', from: 'pr', to: 'tu', label: 'ministra', m1: '1', m2: '0..*' },
+  { t: 'edge', from: 'tu', to: 'al', label: 'tem matriculado', m1: '*', m2: '*' }
+]});
+</script>
+<p>Em 2026, a professora <b>Ana</b> ministra as turmas <b>APS-A</b> e <b>APS-B</b>. O aluno <b>João</b> (RA 1001) está matriculado nas duas turmas; a aluna <b>Maria</b> (RA 1002) só na APS-A.</p>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>Quantos objetos e quantos vínculos o diagrama terá?</li>
+  <li>Como se escreve o nome de um objeto? E se você não souber (ou não precisar) do nome dele?</li>
+  <li>O diagrama de objetos mostra multiplicidades?</li>
+  <li>A situação respeita as multiplicidades do diagrama de classes?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li><b>5 objetos</b> (ana, apsA, apsB, joao, maria) e <b>5 vínculos</b> (ana–apsA, ana–apsB, joao–apsA, joao–apsB, maria–apsA).</li>
+  <li><code>nome : Classe</code>, sublinhado. Sem nome, só <code>: Classe</code> (objeto anônimo), também sublinhado.</li>
+  <li><b>Não.</b> Vínculos são ligações entre objetos concretos; multiplicidade é regra da classe. Pode-se repetir o nome da associação.</li>
+  <li><b>Sim.</b> Cada turma tem exatamente 1 professora; a professora tem 2 turmas (0..*); os alunos têm 1 ou 2 turmas (*).</li>
+</ol></div></details>
+<p class="phase">Agora execute</p>
+<p>Desenhe o diagrama de objetos desse momento, com os valores dos atributos.</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<figure class="diagram"><svg id="xb-obj"></svg></figure>
+<script>
+UML.draw('xb-obj', { w: 800, h: 300, items: [
+  { t: 'obj', id: 'ana', x: 20, y: 110, w: 170, name: 'ana : Professor', vals: ['nome = "Ana"'] },
+  { t: 'obj', id: 'a', x: 300, y: 30, w: 180, name: 'apsA : Turma', vals: ['codigo = "APS-A"', 'ano = 2026'] },
+  { t: 'obj', id: 'b', x: 300, y: 190, w: 180, name: 'apsB : Turma', vals: ['codigo = "APS-B"', 'ano = 2026'] },
+  { t: 'obj', id: 'ma', x: 600, y: 30, w: 180, name: 'maria : Aluno', vals: ['ra = "1002"', 'nome = "Maria"'] },
+  { t: 'obj', id: 'jo', x: 600, y: 190, w: 180, name: 'joao : Aluno', vals: ['ra = "1001"', 'nome = "João"'] },
+  { t: 'edge', from: 'ana', to: 'a', k: 'link' }, { t: 'edge', from: 'ana', to: 'b', k: 'link' },
+  { t: 'edge', from: 'a', to: 'ma', k: 'link' }, { t: 'edge', from: 'a', to: 'jo', k: 'link' }, { t: 'edge', from: 'b', to: 'jo', k: 'link' }
+]});
+</script>
+</div></details>
+</div>
+
+<h3 id="obj-a" data-toc>Avançado: retratos válidos e inválidos de pedidos <span class="tag lvl-a">Avançado</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>Considere o diagrama de classes de uma loja virtual.</p>
+<figure class="diagram"><svg id="xa-obj-c"></svg></figure>
+<script>
+UML.draw('xa-obj-c', { w: 780, h: 290, items: [
+  { t: 'class', id: 'cl', x: 20, y: 30, w: 160, name: 'Cliente', attrs: ['- nome : String'] },
+  { t: 'class', id: 'pe', x: 290, y: 30, w: 180, name: 'Pedido', attrs: ['- numero : int', '- data : Data'] },
+  { t: 'class', id: 'cu', x: 590, y: 30, w: 170, name: 'Cupom', attrs: ['- codigo : String', '- desconto : Real'] },
+  { t: 'class', id: 'it', x: 290, y: 190, w: 180, name: 'ItemPedido', attrs: ['- quantidade : int'] },
+  { t: 'class', id: 'pr', x: 590, y: 190, w: 170, name: 'Produto', attrs: ['- descricao : String', '- preco : Real'] },
+  { t: 'edge', from: 'cl', to: 'pe', label: 'faz', m1: '1', m2: '0..*' },
+  { t: 'edge', from: 'pe', to: 'cu', label: 'usa', m1: '0..*', m2: '0..1' },
+  { t: 'edge', from: 'pe', to: 'it', k: 'comp', m1: '1', m1o: [10, 18], m2: '1..*' },
+  { t: 'edge', from: 'it', to: 'pr', m1: '0..*', m2: '1' }
+]});
+</script>
+<p>Seis colegas descreveram “retratos” do sistema em um instante. Cada retrato lista objetos e vínculos.</p>
+<table>
+<tr><th>Retrato</th><th>Objetos e vínculos</th></tr>
+<tr><td>A</td><td><code>p1 : Pedido</code> ligado a <code>ana : Cliente</code>, sem nenhum item.</td></tr>
+<tr><td>B</td><td><code>i1 : ItemPedido</code> ligado a <code>p1</code> e aos produtos <code>notebook</code> e <code>mouse</code>.</td></tr>
+<tr><td>C</td><td><code>p2 : Pedido</code> ligado a <code>ana : Cliente</code> e a <code>bruno : Cliente</code>.</td></tr>
+<tr><td>D</td><td><code>carla : Cliente</code> sem nenhum pedido.</td></tr>
+<tr><td>E</td><td><code>p1</code> ligado aos cupons <code>BEMVINDO</code> e <code>NATAL10</code>.</td></tr>
+<tr><td>F</td><td>O cupom <code>BEMVINDO</code> ligado aos pedidos <code>p1</code> e <code>p3</code>.</td></tr>
+</table>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>Para cada retrato, diga se é <b>válido</b> ou <b>inválido</b> e qual multiplicidade decide.</li>
+  <li>Se o pedido <code>p1</code> for excluído, o que acontece com os itens dele? E com os produtos?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<table>
+<tr><th>Retrato</th><th>Resultado</th><th>Por quê</th></tr>
+<tr><td>A</td><td>Inválido</td><td>Pedido ◆— ItemPedido é <code>1..*</code>: todo pedido tem ao menos um item.</td></tr>
+<tr><td>B</td><td>Inválido</td><td>ItemPedido → Produto é <code>1</code>: cada item refere-se a exatamente um produto.</td></tr>
+<tr><td>C</td><td>Inválido</td><td>Pedido → Cliente é <code>1</code>: um pedido tem um único cliente.</td></tr>
+<tr><td>D</td><td>Válido</td><td>Cliente → Pedido é <code>0..*</code>: pode não ter pedidos.</td></tr>
+<tr><td>E</td><td>Inválido</td><td>Pedido → Cupom é <code>0..1</code>: no máximo um cupom por pedido.</td></tr>
+<tr><td>F</td><td>Válido</td><td>Cupom → Pedido é <code>0..*</code>: o mesmo cupom serve para vários pedidos.</td></tr>
+</table>
+<p>Exclusão de <code>p1</code>: os itens são excluídos junto (<b>composição</b>); os produtos continuam existindo (associação simples).</p>
+</div></details>
+<p class="phase">Agora execute</p>
+<p>Desenhe um diagrama de objetos <b>válido</b> com: a cliente Ana, um pedido nº 101 com dois itens (1 notebook e 2 mouses) e o cupom BEMVINDO.</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<figure class="diagram"><svg id="xa-obj"></svg></figure>
+<script>
+UML.draw('xa-obj', { w: 800, h: 400, items: [
+  { t: 'obj', id: 'ana', x: 20, y: 30, w: 170, name: 'ana : Cliente', vals: ['nome = "Ana"'] },
+  { t: 'obj', id: 'p', x: 300, y: 30, w: 180, name: 'p101 : Pedido', vals: ['numero = 101', 'data = 08/12/2026'] },
+  { t: 'obj', id: 'cu', x: 590, y: 30, w: 190, name: 'bemvindo : Cupom', vals: ['codigo = "BEMVINDO"', 'desconto = 10.0'] },
+  { t: 'obj', id: 'i1', x: 190, y: 180, w: 170, name: 'i1 : ItemPedido', vals: ['quantidade = 1'] },
+  { t: 'obj', id: 'i2', x: 420, y: 180, w: 170, name: 'i2 : ItemPedido', vals: ['quantidade = 2'] },
+  { t: 'obj', id: 'nb', x: 190, y: 300, w: 170, name: 'notebook : Produto', vals: ['descricao = "Notebook"', 'preco = 3500.0'] },
+  { t: 'obj', id: 'mo', x: 420, y: 300, w: 170, name: 'mouse : Produto', vals: ['descricao = "Mouse"', 'preco = 80.0'] },
+  { t: 'edge', from: 'ana', to: 'p', k: 'link' }, { t: 'edge', from: 'p', to: 'cu', k: 'link' },
+  { t: 'edge', from: 'p', to: 'i1', k: 'link' }, { t: 'edge', from: 'p', to: 'i2', k: 'link' },
+  { t: 'edge', from: 'i1', to: 'nb', k: 'link' }, { t: 'edge', from: 'i2', to: 'mo', k: 'link' }
+]});
+</script>
+<p>Os 2 mouses são <b>um</b> item com <code>quantidade = 2</code>, ligado a <b>um</b> objeto <code>mouse : Produto</code>; não são dois itens.</p>
+</div></details>
+</div>
+
+<!-- ============================================ ANÁLISE -->
+<h2 id="analise">5. Classes de análise</h2>
+<p>Revise antes: <a href="conteudo.html#analise">fronteira (boundary), controle (control) e entidade (entity)</a>.</p>
+
+<h3 id="ana-b" data-toc>Básico: saque no caixa eletrônico <span class="tag lvl-b">Básico</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>Caso de uso <b>Sacar Dinheiro</b>: o cliente insere o cartão na <b>leitora</b>, digita a senha e o valor na <b>tela</b>; o sistema verifica o saldo da <b>conta</b>, registra a <b>transação</b>, libera as notas no <b>dispensador</b> e imprime o comprovante na <b>impressora</b>.</p>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>Classifique cada elemento destacado: ator, fronteira, controle ou entidade.</li>
+  <li>Por que a leitora, o dispensador e a impressora não são entidades?</li>
+  <li>Quantas classes de controle esse caso de uso precisa? Qual o nome dela?</li>
+  <li>Qual informação precisa continuar existindo depois que o saque termina?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<table>
+<tr><th>Elemento</th><th>Tipo</th><th>Motivo</th></tr>
+<tr><td>Cliente</td><td>Ator</td><td>Está fora do sistema e interage com ele.</td></tr>
+<tr><td>Tela, Leitora, Dispensador, Impressora</td><td>Fronteira</td><td>Fazem a comunicação entre o ator e o sistema (entrada e saída).</td></tr>
+<tr><td>Controle do saque</td><td>Controle</td><td>Coordena os passos do caso de uso; não aparece no texto, mas existe um por caso de uso.</td></tr>
+<tr><td>Conta, Transação</td><td>Entidade</td><td>Guardam informação que persiste depois do saque.</td></tr>
+</table>
+<p>Uma classe de controle: <code>SaqueControl</code> (ou ControleSaque).</p>
+</div></details>
+<p class="phase">Agora execute</p>
+<p>Desenhe o diagrama de classes de análise com os ícones de fronteira, controle e entidade.</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<figure class="diagram"><svg id="xb-ana"></svg></figure>
+<script>
+UML.draw('xb-ana', { w: 800, h: 400, items: [
+  { t: 'actor', id: 'cl', x: 60, y: 150, name: 'Cliente' },
+  { t: 'bnd', id: 'te', x: 270, y: 50, name: 'TelaCaixa' },
+  { t: 'bnd', id: 'le', x: 270, y: 150, name: 'LeitorCartao' },
+  { t: 'bnd', id: 'di', x: 270, y: 250, name: 'DispensadorNotas' },
+  { t: 'bnd', id: 'im', x: 270, y: 350, name: 'ImpressoraComprovante' },
+  { t: 'ctl', id: 'sc', x: 500, y: 200, name: 'SaqueControl' },
+  { t: 'ent', id: 'co', x: 700, y: 120, name: 'Conta' },
+  { t: 'ent', id: 'tr', x: 700, y: 280, name: 'Transacao' },
+  { t: 'edge', from: 'cl', to: 'te' }, { t: 'edge', from: 'cl', to: 'le' }, { t: 'edge', from: 'cl', to: 'di' }, { t: 'edge', from: 'cl', to: 'im' },
+  { t: 'edge', from: 'te', to: 'sc' }, { t: 'edge', from: 'le', to: 'sc' }, { t: 'edge', from: 'di', to: 'sc' }, { t: 'edge', from: 'im', to: 'sc' },
+  { t: 'edge', from: 'sc', to: 'co' }, { t: 'edge', from: 'sc', to: 'tr' }
+]});
+</script>
+<p>Regra de ouro: o <b>ator só fala com fronteiras</b>; a fronteira fala com o controle; o controle fala com as entidades.</p>
+</div></details>
+</div>
+
+<h3 id="ana-a" data-toc>Avançado: matrícula on-line <span class="tag lvl-a">Avançado</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>Caso de uso <b>Efetuar Matrícula</b>: o aluno acessa a matrícula pela internet; o sistema lista as turmas disponíveis das disciplinas do curso dele; o aluno escolhe as turmas; o sistema verifica <b>pré-requisitos</b> e <b>choque de horário</b>, registra a matrícula e solicita a emissão do boleto ao <b>sistema financeiro</b> da universidade (outro sistema).</p>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>O “aluno” aparece como ator. Ele também pode ser uma entidade? Isso é um erro?</li>
+  <li>O sistema financeiro é ator ou entidade? Como o nosso sistema conversa com ele?</li>
+  <li>Quem verifica o choque de horário: a fronteira, o controle ou a entidade Turma?</li>
+  <li>Quais entidades você identifica e como elas se relacionam?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li>Não é erro: o <b>ator</b> Aluno é a pessoa; a <b>entidade</b> Aluno é o registro dela no sistema (RA, curso, histórico). São coisas diferentes com o mesmo nome.</li>
+  <li><b>Ator</b> (sistema externo). Nosso sistema fala com ele por uma <b>fronteira</b> própria, por exemplo <code>FinanceiroInterface</code>.</li>
+  <li>O <b>controle</b> coordena a verificação, usando os dados de horário das entidades Turma (a entidade fornece os dados; o controle aplica a regra do caso de uso).</li>
+  <li><code>Aluno</code>, <code>Matricula</code>, <code>Turma</code> e <code>Disciplina</code>: o aluno tem matrículas; cada matrícula é em uma turma; cada turma é de uma disciplina (que tem pré-requisitos).</li>
+</ol></div></details>
+<p class="phase">Agora execute</p>
+<p>Desenhe o diagrama de classes de análise do caso de uso, incluindo o sistema externo.</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<figure class="diagram"><svg id="xa-ana"></svg></figure>
+<script>
+UML.draw('xa-ana', { w: 820, h: 430, items: [
+  { t: 'actor', id: 'al', x: 60, y: 100, name: 'Aluno' },
+  { t: 'actor', id: 'sf', x: 60, y: 300, name: 'Sistema Financeiro' },
+  { t: 'bnd', id: 'mi', x: 260, y: 127, name: 'MatriculaInterface' },
+  { t: 'bnd', id: 'fi', x: 260, y: 327, name: 'FinanceiroInterface' },
+  { t: 'ctl', id: 'mc', x: 460, y: 220, name: 'MatriculaControl' },
+  { t: 'ent', id: 'ea', x: 700, y: 40, name: 'Aluno' },
+  { t: 'ent', id: 'em', x: 700, y: 145, name: 'Matricula' },
+  { t: 'ent', id: 'et', x: 700, y: 250, name: 'Turma' },
+  { t: 'ent', id: 'ed', x: 700, y: 355, name: 'Disciplina' },
+  { t: 'edge', from: 'al', to: 'mi' }, { t: 'edge', from: 'sf', to: 'fi' },
+  { t: 'edge', from: 'mi', to: 'mc' }, { t: 'edge', from: 'fi', to: 'mc' },
+  { t: 'edge', from: 'mc', to: 'ea' }, { t: 'edge', from: 'mc', to: 'em' }, { t: 'edge', from: 'mc', to: 'et' }, { t: 'edge', from: 'mc', to: 'ed' }
+]});
+</script>
+<p>As associações entre as entidades (Aluno 1 — * Matricula * — 1 Turma * — 1 Disciplina) não foram desenhadas para não poluir a figura; elas aparecem no diagrama de classes de projeto.</p>
+</div></details>
+</div>
+
+<!-- ============================================ COMUNICAÇÃO -->
+<h2 id="comunicacao">6. Diagrama de comunicação</h2>
+<p>Revise antes: <a href="conteudo.html#comunicacao">vínculos, mensagens numeradas e o exemplo de Manter Clientes</a>.</p>
+
+<h3 id="com-b" data-toc>Básico: Cadastrar Produto <span class="tag lvl-b">Básico</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>O funcionário preenche os dados de um novo produto (código, descrição, preço) e clica em Cadastrar. O sistema verifica se já existe um produto com o mesmo código e, se não existir, grava o produto. As mensagens abaixo estão <b>fora de ordem</b>:</p>
+<ul>
+  <li><code>insereProduto()</code> — de <code>:ProdutoControl</code> para <code>:Produto</code></li>
+  <li><code>informaDados()</code> — do <code>:funcionário</code> para <code>:ProdutoInterface</code></li>
+  <li><code>consultaProduto(codigo)</code> — de <code>:ProdutoControl</code> para <code>:Produto</code></li>
+  <li><code>cadastrarProduto()</code> — de <code>:ProdutoInterface</code> para <code>:ProdutoControl</code></li>
+</ul>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>Coloque as mensagens em ordem e numere-as.</li>
+  <li>Por que consultar o produto antes de inserir?</li>
+  <li>Quantos vínculos (linhas) o diagrama tem? Duas mensagens podem usar o mesmo vínculo?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li><b>1:</b> informaDados() → <b>2:</b> cadastrarProduto() → <b>3:</b> consultaProduto(codigo) → <b>4:</b> insereProduto().</li>
+  <li>Para atender à regra “não pode haver dois produtos com o mesmo código”, que vira um curso alternativo na descrição.</li>
+  <li><b>Três</b> vínculos (funcionário–interface, interface–controle, controle–Produto). Sim: as mensagens 3 e 4 usam o mesmo vínculo, cada uma com sua seta e seu número.</li>
+</ol></div></details>
+<p class="phase">Agora execute</p>
+<p>Desenhe o diagrama de comunicação.</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<figure class="diagram"><svg id="xb-com"></svg></figure>
+<script>
+UML.draw('xb-com', { w: 760, h: 220, items: [
+  { t: 'actor', id: 'f', x: 60, y: 70, name: ':funcionário' },
+  { t: 'bnd', id: 'pi', x: 270, y: 97, name: ':ProdutoInterface' },
+  { t: 'ctl', id: 'pc', x: 460, y: 97, name: ':ProdutoControl' },
+  { t: 'ent', id: 'p', x: 670, y: 97, name: ':Produto' },
+  { t: 'edge', from: 'f', to: 'pi' }, { t: 'edge', from: 'pi', to: 'pc' }, { t: 'edge', from: 'pc', to: 'p' },
+  { t: 'cm', x: 130, y: 78, a: 0, len: 36, label: '1: informaDados()', lo: [0, -13] },
+  { t: 'cm', x: 340, y: 78, a: 0, len: 36, label: '2: cadastrarProduto()', lo: [0, -13] },
+  { t: 'cm', x: 545, y: 78, a: 0, len: 36, label: '3: consultaProduto(codigo)', lo: [0, -13] },
+  { t: 'cm', x: 545, y: 116, a: 0, len: 36, label: '4: insereProduto()', lo: [0, 16] }
+]});
+</script>
+</div></details>
+</div>
+
+<h3 id="com-a" data-toc>Avançado: Efetuar Locação <span class="tag lvl-a">Avançado</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>Use a descrição de <a href="exercicios.html#locadora">Efetuar Locações</a> (estudo de caso da locadora, solução proposta). Resumo do curso normal: o funcionário informa o CPF; o sistema verifica o cliente; o funcionário escolhe o tipo de carro e as datas; o sistema lista os carros disponíveis; o funcionário escolhe o carro e confirma; o sistema registra a locação e marca o carro como indisponível.</p>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>Quais objetos participam (fronteira, controle, entidades)?</li>
+  <li>Para cada passo do <b>sistema</b> na descrição, qual mensagem o controle envia e para quem?</li>
+  <li>O objeto <code>:Carro</code> recebe quantas mensagens?</li>
+  <li>O cadastro do cliente “no meio” da locação (extensão) entra neste diagrama?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li><code>:funcionário</code> (ator), <code>:LocacaoInterface</code>, <code>:LocacaoControl</code>, <code>:Cliente</code>, <code>:Carro</code>, <code>:Locacao</code>.</li>
+  <li>
+    <table>
+      <tr><th>Passo da descrição</th><th>Mensagem</th></tr>
+      <tr><td>Verifica se o cliente está cadastrado</td><td><code>consultaCliente(cpf)</code> → :Cliente</td></tr>
+      <tr><td>Lista os carros disponíveis</td><td><code>consultaDisponiveis(tipo, periodo)</code> → :Carro</td></tr>
+      <tr><td>Registra a locação</td><td><code>insereLocacao()</code> → :Locacao</td></tr>
+      <tr><td>Marca o carro como indisponível</td><td><code>alteraSituacao()</code> → :Carro</td></tr>
+    </table>
+  </li>
+  <li><b>Duas</b> (consulta e alteração), pelo mesmo vínculo.</li>
+  <li>Não. O diagrama mostra o curso normal; a extensão teria seu próprio diagrama (o de Manter Clientes, como na aula).</li>
+</ol></div></details>
+<p class="phase">Agora execute</p>
+<p>Desenhe o diagrama de comunicação do curso normal, com as mensagens numeradas.</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<figure class="diagram"><svg id="xa-com"></svg></figure>
+<script>
+UML.draw('xa-com', { w: 820, h: 300, items: [
+  { t: 'actor', id: 'f', x: 50, y: 100, name: ':funcionário' },
+  { t: 'bnd', id: 'li', x: 240, y: 127, name: ':LocacaoInterface' },
+  { t: 'ctl', id: 'lc', x: 400, y: 127, name: ':LocacaoControl' },
+  { t: 'ent', id: 'cl', x: 720, y: 20, name: ':Cliente' },
+  { t: 'ent', id: 'ca', x: 760, y: 127, name: ':Carro' },
+  { t: 'ent', id: 'lo', x: 720, y: 250, name: ':Locacao' },
+  { t: 'edge', from: 'f', to: 'li' }, { t: 'edge', from: 'li', to: 'lc' },
+  { t: 'edge', from: 'lc', to: 'cl' }, { t: 'edge', from: 'lc', to: 'ca' }, { t: 'edge', from: 'lc', to: 'lo' },
+  { t: 'cm', x: 105, y: 108, a: 0, len: 36, label: '1: informaDados(cpf, tipo, datas, carro)', lo: [34, -13] },
+  { t: 'cm', x: 300, y: 108, a: 0, len: 36, label: '2: efetuarLocacao()', lo: [0, -13] },
+  { t: 'cm', x: 495, y: 79, a: -18, len: 34, label: '3: consultaCliente(cpf)', lo: [-12, -14] },
+  { t: 'cm', x: 630, y: 108, a: 0, len: 36, label: '4: consultaDisponiveis(tipo, periodo)', lo: [10, -13] },
+  { t: 'cm', x: 494, y: 180, a: 21, len: 34, label: '5: insereLocacao()', lo: [-24, 16] },
+  { t: 'cm', x: 630, y: 146, a: 0, len: 36, label: '6: alteraSituacao()', lo: [0, 16] }
+]});
+</script>
+<p><b>Simplificação:</b> a mensagem 1 resume várias interações do funcionário com a interface (CPF, tipo, datas, escolha do carro). Em um diagrama mais detalhado, cada uma seria uma mensagem numerada.</p>
+</div></details>
+</div>
+
+<!-- ============================================ SEQUÊNCIA -->
+<h2 id="sequencia">7. Diagrama de sequência</h2>
+<p>Revise antes: <a href="conteudo.html#sequencia">linhas de vida, ativação, mensagens síncronas e de retorno, fragmentos alt, opt e loop</a>.</p>
+
+<h3 id="seq-b" data-toc>Básico: fazer login <span class="tag lvl-b">Básico</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>O usuário informa login e senha na tela de login. A tela pede ao controle que autentique; o controle busca a conta pelo login e compara a senha. Se a senha confere, o controle libera o acesso e a tela exibe o painel; se não confere, o controle recusa e a tela exibe a mensagem “Login ou senha inválidos”.</p>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>Quais são as linhas de vida, da esquerda para a direita?</li>
+  <li>Qual mensagem tem uma <b>resposta</b> que precisa aparecer (seta tracejada)?</li>
+  <li>“Se confere… se não confere…”: que fragmento usar? Quantos operandos?</li>
+  <li>Em que ponto o fragmento começa: antes ou depois da busca da conta?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li><code>usuário</code>, <code>:TelaLogin</code>, <code>:ControleLogin</code>, <code>:Conta</code> (a mesma ordem fronteira → controle → entidade da análise).</li>
+  <li><code>buscar(login)</code>: a conta devolve os dados, que o controle usa para comparar a senha.</li>
+  <li><b>alt</b> com dois operandos: <code>[senha confere]</code> e <code>[senha não confere]</code> (ou <code>[else]</code>).</li>
+  <li><b>Depois</b>: a busca acontece sempre; só o que vem depois depende da condição.</li>
+</ol></div></details>
+<p class="phase">Agora execute</p>
+<p>Desenhe o diagrama de sequência.</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<figure class="diagram"><svg id="xb-seq"></svg></figure>
+<script>
+UML.draw('xb-seq', { w: 820, h: 420, items: [
+  { t: 'frame', x: 10, y: 10, w: 800, h: 400, label: 'sd fazerLogin' },
+  { t: 'life', x: 100, y: 40, w: 110, name: 'usuário', len: 355 },
+  { t: 'life', x: 300, y: 40, w: 130, name: ':TelaLogin', len: 355 },
+  { t: 'life', x: 510, y: 40, w: 140, name: ':ControleLogin', len: 355 },
+  { t: 'life', x: 710, y: 40, w: 110, name: ':Conta', len: 355 },
+  { t: 'act', x: 300, y1: 100, y2: 380 }, { t: 'act', x: 510, y1: 135, y2: 350 }, { t: 'act', x: 710, y1: 170, y2: 210 },
+  { t: 'msg', x1: 100, x2: 294, y: 105, label: 'informarCredenciais(login, senha)' },
+  { t: 'msg', x1: 306, x2: 504, y: 140, label: 'autenticar(login, senha)' },
+  { t: 'msg', x1: 516, x2: 704, y: 175, label: 'buscar(login)' },
+  { t: 'msg', x1: 704, x2: 516, y: 208, label: 'conta', k: 'reply' },
+  { t: 'frag', x: 60, y: 225, w: 520, h: 165, op: 'alt', guard: '[senha confere]', divs: [{ y: 310, guard: '[senha não confere]' }] },
+  { t: 'msg', x1: 504, x2: 306, y: 260, label: 'liberarAcesso()' },
+  { t: 'msg', x1: 294, x2: 100, y: 292, label: 'exibirPainel()' },
+  { t: 'msg', x1: 504, x2: 306, y: 340, label: 'recusar()' },
+  { t: 'msg', x1: 294, x2: 100, y: 372, label: 'exibirErro(mensagem)' }
+]});
+</script>
+</div></details>
+</div>
+
+<h3 id="seq-a" data-toc>Avançado: finalizar compra <span class="tag lvl-a">Avançado</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>O cliente finaliza a compra no carrinho. O carrinho cria um pedido com os itens. <b>Para cada item</b>, o pedido reserva a quantidade no estoque. <b>Se o cliente tiver um cupom</b>, o pedido aplica o desconto. Em seguida o pedido solicita a cobrança ao serviço de pagamento. <b>Se aprovado</b>, o pedido dá baixa no estoque e confirma ao cliente; <b>se recusado</b>, libera a reserva e informa a recusa.</p>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>Associe cada trecho em negrito a um fragmento: <b>loop</b>, <b>opt</b> ou <b>alt</b>. Justifique a diferença entre opt e alt.</li>
+  <li>A aplicação do cupom é feita pelo próprio pedido. Como se desenha uma mensagem que um objeto envia para si mesmo?</li>
+  <li>Qual objeto é criado durante a interação? Onde a linha de vida dele deve começar?</li>
+  <li>Qual objeto concentra a coordenação (recebe e envia mais mensagens)?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li>“Para cada item” → <b>loop</b>; “se tiver cupom” → <b>opt</b> (um único operando: acontece ou não); “se aprovado / se recusado” → <b>alt</b> (dois ou mais caminhos alternativos, só um é executado).</li>
+  <li><b>Automensagem</b>: seta que sai e volta para a mesma linha de vida.</li>
+  <li>O <code>:Pedido</code>. A caixa da linha de vida fica na altura da mensagem que o cria (aqui, simplificado, ela aparece no topo e a mensagem <code>criar(itens)</code> marca o início da ativação).</li>
+  <li>O <code>:Pedido</code>.</li>
+</ol></div></details>
+<p class="phase">Agora execute</p>
+<p>Desenhe o diagrama de sequência com os três fragmentos.</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<figure class="diagram"><svg id="xa-seq"></svg></figure>
+<script>
+UML.draw('xa-seq', { w: 880, h: 600, items: [
+  { t: 'frame', x: 10, y: 10, w: 860, h: 580, label: 'sd finalizarCompra' },
+  { t: 'life', x: 90, y: 40, w: 100, name: 'cliente', len: 535 },
+  { t: 'life', x: 250, y: 40, w: 110, name: ':Carrinho', len: 535 },
+  { t: 'life', x: 430, y: 40, w: 100, name: ':Pedido', len: 535 },
+  { t: 'life', x: 610, y: 40, w: 100, name: ':Estoque', len: 535 },
+  { t: 'life', x: 790, y: 40, w: 120, name: ':Pagamento', len: 535 },
+  { t: 'act', x: 250, y1: 95, y2: 140 }, { t: 'act', x: 430, y1: 125, y2: 570 },
+  { t: 'msg', x1: 90, x2: 244, y: 100, label: 'finalizarCompra()' },
+  { t: 'msg', x1: 256, x2: 424, y: 130, label: 'criar(itens)' },
+  { t: 'frag', x: 330, y: 150, w: 360, h: 85, op: 'loop', guard: '[para cada item]' },
+  { t: 'msg', x1: 436, x2: 604, y: 190, label: 'reservar(item)' },
+  { t: 'msg', x1: 604, x2: 436, y: 220, label: 'ok', k: 'reply' },
+  { t: 'frag', x: 330, y: 248, w: 220, h: 72, op: 'opt', guard: '[possui cupom]' },
+  { t: 'msg', x1: 436, y: 278, k: 'self', label: 'aplicarCupom(codigo)' },
+  { t: 'msg', x1: 436, x2: 784, y: 340, label: 'cobrar(total)' },
+  { t: 'frag', x: 40, y: 358, w: 820, h: 215, op: 'alt', guard: '[aprovado]', divs: [{ y: 468, guard: '[recusado]' }] },
+  { t: 'msg', x1: 784, x2: 436, y: 390, label: 'aprovado', k: 'reply' },
+  { t: 'msg', x1: 436, x2: 604, y: 420, label: 'baixar(itens)' },
+  { t: 'msg', x1: 424, x2: 90, y: 450, label: 'confirmarPedido()' },
+  { t: 'msg', x1: 784, x2: 436, y: 498, label: 'recusado', k: 'reply' },
+  { t: 'msg', x1: 436, x2: 604, y: 525, label: 'liberar(itens)' },
+  { t: 'msg', x1: 424, x2: 90, y: 555, label: 'informarRecusa()' }
+]});
+</script>
+</div></details>
+</div>
+
+<!-- ============================================ ESTADOS -->
+<h2 id="estados">8. Diagrama de máquina de estados</h2>
+<p>Revise antes: <a href="conteudo.html#estados">estados, transições, evento [guarda] / ação, pseudoestado inicial e estado final</a>.</p>
+
+<h3 id="st-b" data-toc>Básico: pedido da lanchonete <span class="tag lvl-b">Básico</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>Na lanchonete, o pedido registrado no caixa fica <b>recebido</b>. A cozinha só inicia o preparo <b>se o pagamento estiver confirmado</b>. Quando a cozinha conclui, o pedido fica <b>pronto</b> e o sistema chama o cliente pelo painel. Quando o cliente retira, o pedido está <b>entregue</b> e o ciclo termina. O pedido só pode ser <b>cancelado</b> enquanto ainda não entrou em preparo; ao cancelar, o valor é estornado.</p>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>Liste os estados. Quais são “finais” (depois deles nada acontece)?</li>
+  <li>Para cada transição, separe: <b>evento</b>, <b>[guarda]</b> e <b>/ ação</b>.</li>
+  <li>Por que não existe uma seta de cancelamento saindo de Em Preparo?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li>Recebido, Em Preparo, Pronto, Entregue e Cancelado. Entregue e Cancelado levam ao estado final.</li>
+  <li>
+    <table>
+      <tr><th>De → Para</th><th>Evento</th><th>Guarda</th><th>Ação</th></tr>
+      <tr><td>Recebido → Em Preparo</td><td>iniciarPreparo</td><td>[pagamento confirmado]</td><td>—</td></tr>
+      <tr><td>Em Preparo → Pronto</td><td>concluir</td><td>—</td><td>chamarCliente()</td></tr>
+      <tr><td>Pronto → Entregue</td><td>retirar</td><td>—</td><td>—</td></tr>
+      <tr><td>Recebido → Cancelado</td><td>cancelar</td><td>—</td><td>estornar()</td></tr>
+    </table>
+  </li>
+  <li>Porque a regra diz que só se cancela <b>antes</b> do preparo. Se o evento cancelar chegar em Em Preparo, nada acontece: não há transição para ele.</li>
+</ol></div></details>
+<p class="phase">Agora execute</p>
+<p>Desenhe o diagrama de máquina de estados do pedido.</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<figure class="diagram"><svg id="xb-st"></svg></figure>
+<script>
+UML.draw('xb-st', { w: 900, h: 260, items: [
+  { t: 'init', id: 'i', x: 30, y: 80 },
+  { t: 'state', id: 're', x: 140, y: 80, w: 120, name: 'Recebido' },
+  { t: 'state', id: 'ep', x: 390, y: 80, w: 120, name: 'Em Preparo' },
+  { t: 'state', id: 'pr', x: 620, y: 80, w: 110, name: 'Pronto' },
+  { t: 'state', id: 'en', x: 790, y: 80, w: 100, name: 'Entregue' },
+  { t: 'final', id: 'f1', x: 790, y: 190 },
+  { t: 'state', id: 'ca', x: 140, y: 200, w: 120, name: 'Cancelado' },
+  { t: 'final', id: 'f2', x: 300, y: 200 },
+  { t: 'edge', from: 'i', to: 're', k: 'trans' },
+  { t: 'edge', from: 're', to: 'ep', k: 'trans', label: 'iniciarPreparo\n[pagamento confirmado]', lo: [0, -20] },
+  { t: 'edge', from: 'ep', to: 'pr', k: 'trans', label: 'concluir /\nchamarCliente()', lo: [0, -20] },
+  { t: 'edge', from: 'pr', to: 'en', k: 'trans', label: 'retirar' },
+  { t: 'edge', from: 'en', to: 'f1', k: 'trans' },
+  { t: 'edge', from: 're', to: 'ca', k: 'trans', label: 'cancelar / estornar()', la: 'start', lo: [8, 0] },
+  { t: 'edge', from: 'ca', to: 'f2', k: 'trans' }
+]});
+</script>
+</div></details>
+</div>
+
+<h3 id="st-a" data-toc>Avançado: empréstimo de livro <span class="tag lvl-a">Avançado</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>Na biblioteca comunitária, um empréstimo começa como <b>reserva</b>: ao entrar nesse estado, o associado é avisado de que o livro está disponível. Se ele não retirar o livro dentro do prazo da reserva, a reserva <b>expira</b> e o ciclo termina. Se retirar, o empréstimo fica <b>ativo</b>; ao entrar nesse estado, o sistema define o prazo de devolução. O associado pode <b>renovar</b> o empréstimo ativo se tiver renovado menos de 2 vezes e não houver reserva de outra pessoa; a renovação soma 7 dias ao prazo e o empréstimo continua ativo. Se o prazo vencer, o empréstimo fica <b>atrasado</b> e, ao entrar nesse estado, o associado é notificado. A devolução de um empréstimo ativo o <b>finaliza</b>. A devolução de um atrasado calcula a multa e o empréstimo fica <b>aguardando pagamento</b>; quando a multa é paga, ele é finalizado.</p>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>Liste os estados e indique quais têm uma <b>ação de entrada</b> (<code>entry /</code>).</li>
+  <li>A renovação muda o estado? Como desenhar uma transição que sai e volta para o mesmo estado?</li>
+  <li>Escreva a transição de renovação completa no formato <code>evento [guarda] / ação</code>.</li>
+  <li>O evento <code>devolver</code> aparece em dois estados com resultados diferentes. Isso é permitido?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li>Reservado (<code>entry / avisarAssociado()</code>), Expirado, Ativo (<code>entry / definirPrazo()</code>), Atrasado (<code>entry / notificarAssociado()</code>), Aguardando Pagamento e Finalizado.</li>
+  <li>Não muda: é uma <b>autotransição</b>, uma seta que sai do estado e volta para ele.</li>
+  <li><code>renovar [renovacoes &lt; 2 e sem reserva] / prazo += 7; renovacoes++</code></li>
+  <li><b>Sim.</b> O mesmo evento pode disparar transições diferentes conforme o estado atual. É justamente isso que a máquina de estados mostra.</li>
+</ol>
+<p><b>Atenção a um detalhe:</b> como Ativo tem <code>entry / definirPrazo()</code>, uma autotransição sai e entra de novo no estado, executando o entry outra vez. Se isso redefinir o prazo do zero, a renovação ficaria errada. Por isso a ação da renovação apenas soma 7 dias ao prazo atual e o <code>definirPrazo()</code> deve valer só na primeira entrada (por exemplo, colocando a ação na transição retirar em vez do entry). As duas modelagens aparecem em livros; o importante é perceber o efeito.</p>
+</div></details>
+<p class="phase">Agora execute</p>
+<p>Desenhe a máquina de estados do empréstimo.</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<figure class="diagram"><svg id="xa-st"></svg></figure>
+<script>
+UML.draw('xa-st', { w: 920, h: 400, items: [
+  { t: 'init', id: 'i', x: 30, y: 110 },
+  { t: 'state', id: 'rs', x: 180, y: 110, w: 190, name: 'Reservado', body: ['entry / avisarAssociado()'] },
+  { t: 'state', id: 'at', x: 500, y: 110, w: 200, name: 'Ativo' },
+  { t: 'state', id: 'fi', x: 800, y: 110, w: 120, name: 'Finalizado' },
+  { t: 'final', id: 'f1', x: 895, y: 110 },
+  { t: 'state', id: 'ex', x: 180, y: 260, w: 120, name: 'Expirado' },
+  { t: 'final', id: 'f2', x: 180, y: 360 },
+  { t: 'state', id: 'tr', x: 500, y: 290, w: 210, name: 'Atrasado', body: ['entry / notificarAssociado()'] },
+  { t: 'state', id: 'ap', x: 800, y: 290, w: 150, name: 'Aguardando\nPagamento', h: 50 },
+  { t: 'edge', from: 'i', to: 'rs', k: 'trans' },
+  { t: 'edge', from: 'rs', to: 'at', k: 'trans', label: 'retirar /\ndefinirPrazo()', lo: [0, -20] },
+  { t: 'edge', from: 'rs', to: 'ex', k: 'trans', label: 'reservaExpirou', la: 'start', lo: [8, 0] },
+  { t: 'edge', from: 'ex', to: 'f2', k: 'trans' },
+  { t: 'edge', from: 'at', to: 'at', k: 'trans', fo: [-50, 0], to_: [50, 0], pts: [[450, 40], [550, 40]], seg: 1, label: 'renovar [renovacoes < 2 e sem reserva] / prazo += 7; renovacoes++', lo: [0, -10] },
+  { t: 'edge', from: 'at', to: 'fi', k: 'trans', label: 'devolver' },
+  { t: 'edge', from: 'at', to: 'tr', k: 'trans', label: 'prazoVenceu', la: 'start', lo: [8, 0] },
+  { t: 'edge', from: 'tr', to: 'ap', k: 'trans', label: 'devolver /\ncalcularMulta()', lo: [0, -20] },
+  { t: 'edge', from: 'ap', to: 'fi', k: 'trans', label: 'pagar', la: 'start', lo: [8, 0] },
+  { t: 'edge', from: 'fi', to: 'f1', k: 'trans' }
+]});
+</script>
+<p>Nesta solução, <code>definirPrazo()</code> foi colocado na transição <i>retirar</i> (e não no entry de Ativo) para que a autotransição de renovação não redefina o prazo.</p>
+</div></details>
+</div>
+
+<!-- ============================================ ATIVIDADES -->
+<h2 id="atividades">9. Diagrama de atividades</h2>
+<p>Revise antes: <a href="conteudo.html#atividades">ações, decisão e intercalação, bifurcação e união, raias e nós finais</a>.</p>
+
+<h3 id="at-b" data-toc>Básico: inscrição em evento <span class="tag lvl-b">Básico</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>Para se inscrever em um evento, o participante preenche o formulário e o sistema valida os dados. Se houver dados inválidos, o participante corrige o formulário e o sistema valida de novo, até que os dados estejam corretos. Se o evento for <b>pago</b>, o participante efetua o pagamento; se for <b>gratuito</b>, segue direto. Em ambos os casos, o sistema envia a confirmação por e-mail e a atividade termina.</p>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>Liste as ações na ordem em que acontecem.</li>
+  <li>Onde há <b>decisões</b>? Quais são as guardas de cada saída?</li>
+  <li>“Valida de novo, até que…”: como representar essa repetição sem um fragmento loop?</li>
+  <li>Depois do pagamento (ou não), os dois caminhos voltam a ser um só. Que nó faz isso?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li>Preencher formulário → Validar dados → (Efetuar pagamento) → Enviar confirmação.</li>
+  <li>Depois de validar: <code>[dados inválidos]</code> / <code>[dados válidos]</code>. Depois: <code>[evento pago]</code> / <code>[evento gratuito]</code>.</li>
+  <li>Com um fluxo que <b>volta</b> para uma ação anterior: a saída <code>[dados inválidos]</code> retorna a um nó de <b>intercalação</b> (merge) antes de Preencher formulário.</li>
+  <li>Um nó de <b>intercalação</b> (losango com várias entradas e uma saída).</li>
+</ol></div></details>
+<p class="phase">Agora execute</p>
+<p>Desenhe o diagrama de atividades.</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<figure class="diagram"><svg id="xb-at"></svg></figure>
+<script>
+UML.draw('xb-at', { w: 640, h: 500, items: [
+  { t: 'init', id: 'i', x: 320, y: 25 },
+  { t: 'dec', id: 'm1', x: 320, y: 70 },
+  { t: 'action', id: 'pf', x: 320, y: 125, w: 170, name: 'Preencher formulário' },
+  { t: 'action', id: 'vd', x: 320, y: 185, w: 150, name: 'Validar dados' },
+  { t: 'dec', id: 'd1', x: 320, y: 240 },
+  { t: 'dec', id: 'd2', x: 320, y: 300 },
+  { t: 'action', id: 'pg', x: 500, y: 300, w: 160, name: 'Efetuar pagamento' },
+  { t: 'dec', id: 'm2', x: 320, y: 365 },
+  { t: 'action', id: 'ec', x: 320, y: 420, w: 170, name: 'Enviar confirmação' },
+  { t: 'final', id: 'f', x: 320, y: 475 },
+  { t: 'edge', from: 'i', to: 'm1', k: 'flow' }, { t: 'edge', from: 'm1', to: 'pf', k: 'flow' }, { t: 'edge', from: 'pf', to: 'vd', k: 'flow' }, { t: 'edge', from: 'vd', to: 'd1', k: 'flow' },
+  { t: 'edge', from: 'd1', to: 'm1', k: 'flow', pts: [[150, 240], [150, 70]], seg: 0, label: '[dados inválidos]', lo: [0, -10] },
+  { t: 'edge', from: 'd1', to: 'd2', k: 'flow', label: '[dados válidos]', la: 'start', lo: [10, 0] },
+  { t: 'edge', from: 'd2', to: 'pg', k: 'flow', label: '[evento pago]', lo: [0, 16] },
+  { t: 'edge', from: 'pg', to: 'm2', k: 'flow', pts: [[500, 365]] },
+  { t: 'edge', from: 'd2', to: 'm2', k: 'flow', label: '[evento gratuito]', la: 'end', lo: [-10, 0] },
+  { t: 'edge', from: 'm2', to: 'ec', k: 'flow' }, { t: 'edge', from: 'ec', to: 'f', k: 'flow' }
+]});
+</script>
+</div></details>
+</div>
+
+<h3 id="at-a" data-toc>Avançado: pedido com raias e paralelismo <span class="tag lvl-a">Avançado</span></h3>
+<div class="exercise">
+<p class="phase">Cenário</p>
+<p>Em uma loja on-line, o <b>cliente</b> faz o pedido e a <b>loja</b> o registra. O setor <b>financeiro</b> processa o pagamento. Se o pagamento for recusado, o cliente recebe um aviso e a atividade termina. Se for aprovado, <b>ao mesmo tempo</b> o financeiro emite a nota fiscal e a <b>expedição</b> separa os produtos. O pedido só é enviado quando <b>as duas coisas</b> estiverem prontas. Por fim, o cliente recebe o pedido.</p>
+<p class="phase">Interprete primeiro</p>
+<ol class="steps">
+  <li>Quantas raias? Em qual raia fica cada ação?</li>
+  <li>Que trecho indica <b>paralelismo</b>? Qual nó abre e qual fecha o paralelismo?</li>
+  <li>Qual a diferença entre o losango de decisão e a barra de bifurcação?</li>
+  <li>Por que a união (join) é necessária antes de “Enviar pedido”?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li>Quatro: <b>Cliente</b> (Fazer pedido, Receber aviso de recusa, Receber pedido), <b>Loja</b> (Registrar pedido), <b>Financeiro</b> (Processar pagamento, Emitir nota fiscal), <b>Expedição</b> (Separar produtos, Enviar pedido).</li>
+  <li>“Ao mesmo tempo”: uma <b>bifurcação</b> (fork) abre e uma <b>união</b> (join) fecha.</li>
+  <li>Na decisão, o fluxo segue por <b>um</b> caminho, conforme a guarda. Na bifurcação, o fluxo segue por <b>todos</b> os caminhos ao mesmo tempo.</li>
+  <li>Porque a união espera <b>todos</b> os fluxos que chegam a ela: sem ela, o pedido poderia sair sem nota ou sem os produtos separados.</li>
+</ol></div></details>
+<p class="phase">Agora execute</p>
+<p>Desenhe o diagrama de atividades com raias.</p>
+<details class="sol"><summary>Solução <span class="tag mine">Criado para o site</span></summary><div class="inner">
+<figure class="diagram"><svg id="xa-at"></svg></figure>
+<script>
+UML.draw('xa-at', { w: 880, h: 540, items: [
+  { t: 'lane', x: 0, y: 10, w: 220, h: 520, name: 'Cliente' },
+  { t: 'lane', x: 220, y: 10, w: 220, h: 520, name: 'Loja' },
+  { t: 'lane', x: 440, y: 10, w: 220, h: 520, name: 'Financeiro' },
+  { t: 'lane', x: 660, y: 10, w: 220, h: 520, name: 'Expedição' },
+  { t: 'init', id: 'i', x: 110, y: 60 },
+  { t: 'action', id: 'fp', x: 110, y: 110, w: 140, name: 'Fazer pedido' },
+  { t: 'action', id: 'rp', x: 330, y: 110, w: 150, name: 'Registrar pedido' },
+  { t: 'action', id: 'pp', x: 550, y: 110, w: 170, name: 'Processar pagamento' },
+  { t: 'dec', id: 'd', x: 550, y: 175 },
+  { t: 'action', id: 'ar', x: 110, y: 175, w: 160, name: 'Receber aviso\nde recusa', h: 44 },
+  { t: 'final', id: 'f1', x: 110, y: 245 },
+  { t: 'bar', id: 'fk', x: 660, y: 245, w: 320 },
+  { t: 'action', id: 'nf', x: 550, y: 305, w: 160, name: 'Emitir nota fiscal' },
+  { t: 'action', id: 'sp', x: 770, y: 305, w: 160, name: 'Separar produtos' },
+  { t: 'bar', id: 'jn', x: 660, y: 365, w: 320 },
+  { t: 'action', id: 'ep', x: 770, y: 425, w: 150, name: 'Enviar pedido' },
+  { t: 'action', id: 'rc', x: 110, y: 425, w: 150, name: 'Receber pedido' },
+  { t: 'final', id: 'f2', x: 110, y: 490 },
+  { t: 'edge', from: 'i', to: 'fp', k: 'flow' }, { t: 'edge', from: 'fp', to: 'rp', k: 'flow' }, { t: 'edge', from: 'rp', to: 'pp', k: 'flow' }, { t: 'edge', from: 'pp', to: 'd', k: 'flow' },
+  { t: 'edge', from: 'd', to: 'ar', k: 'flow', label: '[recusado]' },
+  { t: 'edge', from: 'ar', to: 'f1', k: 'flow' },
+  { t: 'edge', from: 'd', to: 'fk', k: 'flow', to_: [-110, 0], label: '[aprovado]', la: 'start', lo: [8, 0] },
+  { t: 'edge', from: 'fk', to: 'nf', k: 'flow', fo: [-110, 0] }, { t: 'edge', from: 'fk', to: 'sp', k: 'flow', fo: [110, 0] },
+  { t: 'edge', from: 'nf', to: 'jn', k: 'flow', to_: [-110, 0] }, { t: 'edge', from: 'sp', to: 'jn', k: 'flow', to_: [110, 0] },
+  { t: 'edge', from: 'jn', to: 'ep', k: 'flow', fo: [110, 0] },
+  { t: 'edge', from: 'ep', to: 'rc', k: 'flow' }, { t: 'edge', from: 'rc', to: 'f2', k: 'flow' }
+]});
+</script>
+</div></details>
+</div>
+
+</main>
+</div>
+<footer>Site de estudo de Análise e Projeto de Software · exercícios extras criados para este site, na notação das aulas.</footer>
+</body>
+</html>

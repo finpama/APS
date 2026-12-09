@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercícios propostos · Análise e Projeto de Software</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/uml.js"></script>
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html">APS <span>·</span> Análise e Projeto de Software</a>
+  <nav class="topnav"><a href="index.html">Início</a><a href="conteudo.html">Conteúdo</a><a class="active" href="exercicios.html">Exercícios propostos</a><a href="extras.html">Exercícios extras</a></nav>
+</div></header>
+
+<div class="layout">
+<nav class="toc"><h4>Nesta página</h4><ol></ol></nav>
+<main>
+<h1>Exercícios propostos</h1>
+<p class="lead">As atividades da pasta da disciplina e os exercícios que aparecem nos slides, com resolução comentada.</p>
+<div class="callout-box">
+<p><b>Como estudar com esta página.</b> Leia o enunciado, responda às perguntas de interpretação e faça o seu diagrama <b>antes</b> de abrir as respostas. Depois compare: diferenças de nome e de layout são normais; o que importa são as classes, os relacionamentos, as multiplicidades e as regras.</p>
+<p><button data-toggle-all class="tag src" style="border:0;cursor:pointer;font-size:13px;padding:6px 12px">Abrir todas as respostas</button></p>
+</div>
+<div class="disclaimer"><p><strong>Origem das soluções.</strong> <span class="tag src">Solução da disciplina</span> = resolução que já estava na pasta (só a do Exercício 01). <span class="tag mine">Solução proposta</span> = resolução criada para este site, pois não havia uma na pasta; é uma resposta possível, não o gabarito oficial. <span class="tag extra">Hipotético</span> = informação inventada para completar o exercício (não é a que foi dada em aula).</p></div>
+
+<!-- ===================================================== E1 -->
+<h2 id="emprestimo">1. Antes de desenvolver, precisamos entender <span class="tag src">Atividade 10/08/2026</span></h2>
+<div class="exercise">
+<h3>Situação-problema</h3>
+<p>A universidade quer um sistema para controlar o <b>empréstimo de equipamentos</b> de um departamento (notebooks, projetores, câmeras, tablets e outros), usados por <b>professores e alunos</b>. Hoje o controle é feito por planilhas e mensagens, o que gera <b>reservas duplicadas</b> para o mesmo equipamento e horário, <b>dificuldade de saber quem está com cada equipamento</b> e <b>atrasos nas devoluções</b>. Sua equipe deve definir como o novo sistema vai funcionar, sem se preocupar com programação ou tecnologia.</p>
+
+<p class="phase">Parte 1 · Entendendo o problema</p>
+<ol class="steps">
+  <li>Quem vocês imaginam que utilizará esse sistema?</li>
+  <li>O que essas pessoas precisam conseguir fazer no sistema?</li>
+  <li>Quais informações o sistema precisaria armazenar ou conhecer?</li>
+  <li>Quais dúvidas vocês têm sobre o funcionamento do sistema?</li>
+</ol>
+<details class="sol"><summary>Respostas sugeridas da Parte 1 <span class="tag mine">Solução proposta</span></summary><div class="inner">
+<ol>
+  <li><b>Usuários:</b> alunos e professores (quem pega emprestado); o responsável pelo controle no departamento (técnico ou secretaria, que entrega, recebe e cadastra equipamentos); talvez a chefia do departamento (relatórios). Repare que o enunciado não diz quem opera o sistema: isso já é uma dúvida.</li>
+  <li><b>O que precisam fazer:</b> consultar a disponibilidade por equipamento e horário; reservar; cancelar reserva; registrar a retirada e a devolução; saber quem está com cada equipamento; ver atrasos e avisar os usuários; cadastrar e manter equipamentos e usuários.</li>
+  <li><b>Informações:</b> usuários (nome, RA ou matrícula, tipo aluno/professor, contato); equipamentos (tipo, patrimônio, descrição, estado de conservação, situação: disponível, emprestado, em manutenção); reservas (equipamento, usuário, data e horário de início e fim); empréstimos (data/hora de retirada, previsão e data real de devolução, quem entregou e quem recebeu); ocorrências (atrasos, danos).</li>
+  <li><b>Dúvidas:</b> alunos e professores têm as mesmas regras? Qual o prazo máximo de empréstimo? Pode reservar com quanta antecedência? O que acontece em caso de atraso: multa, bloqueio? Quem pode cadastrar equipamentos? Equipamentos podem sair do prédio? É preciso reservar antes ou pode-se retirar na hora? Como tratar equipamentos com acessórios (cabos, carregadores)?</li>
+</ol>
+<div class="tip"><p>Note que quase todas as dúvidas da pergunta 4 são <b>regras de negócio</b>: só o cliente pode respondê-las. É por isso que a análise vem antes do desenvolvimento.</p></div>
+</div></details>
+
+<p class="phase">Parte 2 · Novas informações</p>
+<p>Em aula, a professora apresentou cinco novas informações do cliente. Elas <b>não estão na pasta</b>; abaixo há cinco exemplos <span class="tag extra">Hipotético</span> do mesmo tipo, para você praticar o raciocínio “isso altera nossa proposta?”.</p>
+<div class="tbl-wrap"><table>
+<tr><th>Nova informação (hipotética)</th><th>Altera?</th><th>O que precisamos rever ou acrescentar?</th></tr>
+<tr><td>1. Alunos só podem retirar equipamentos com a autorização de um professor responsável.</td><td>Sim</td><td>Novo passo de <b>autorização</b>: o professor aprova o pedido do aluno. Precisamos guardar quem autorizou e quando; a reserva de aluno passa a ter a situação “aguardando autorização”.</td></tr>
+<tr><td>2. O prazo máximo é de 3 dias para alunos e 7 dias para professores.</td><td>Sim</td><td>A regra de prazo depende do <b>tipo de usuário</b>. O sistema calcula a data prevista de devolução e passa a tratar aluno e professor de forma diferente.</td></tr>
+<tr><td>3. Projetores e câmeras saem com acessórios (cabo, controle, carregador) que devem ser conferidos na devolução.</td><td>Sim</td><td>Equipamento passa a ter <b>itens/acessórios</b>; a devolução ganha uma conferência item a item e o registro de falta ou dano.</td></tr>
+<tr><td>4. Quem devolve com atraso fica bloqueado por 7 dias para novas reservas.</td><td>Sim</td><td>O usuário ganha uma <b>situação</b> (ativo ou bloqueado até certa data). A reserva precisa verificar o bloqueio antes de ser aceita.</td></tr>
+<tr><td>5. O departamento quer um relatório mensal de uso por equipamento.</td><td>Sim (pouco)</td><td>Não muda o fluxo, mas exige guardar o <b>histórico</b> completo de empréstimos (não apagar registros antigos) e uma nova funcionalidade de relatório.</td></tr>
+</table></div>
+
+<p class="phase">Parte 3 · Situações para discussão</p>
+<p>Situações <span class="tag extra">Hipotético</span> no estilo das apresentadas em aula:</p>
+<details class="interp"><summary>Situação 1: duas pessoas tentam reservar o mesmo projetor, no mesmo horário, quase ao mesmo tempo.</summary><div class="inner">
+<p><b>Decisão:</b> vale a primeira reserva confirmada; o sistema bloqueia o horário no momento da confirmação, e a segunda pessoa recebe um aviso com outros projetores ou horários livres.</p>
+<p><b>Justificativa:</b> é exatamente o problema que motivou o sistema (reservas duplicadas). A verificação de disponibilidade tem de acontecer no instante da confirmação, não só na consulta.</p></div></details>
+<details class="interp"><summary>Situação 2: um notebook é devolvido com a tela trincada.</summary><div class="inner">
+<p><b>Decisão:</b> registrar uma ocorrência de dano vinculada ao empréstimo e ao usuário; o equipamento passa para “em manutenção” e fica indisponível para reservas até ser liberado.</p>
+<p><b>Justificativa:</b> evita emprestar um equipamento quebrado e mantém o histórico de quem estava com ele. Quem paga o conserto é decisão do departamento, não do sistema.</p></div></details>
+<details class="interp"><summary>Situação 3: o usuário reservou, mas não apareceu para retirar.</summary><div class="inner">
+<p><b>Decisão:</b> após uma tolerância (por exemplo, 30 minutos), a reserva expira automaticamente e o equipamento volta a ficar disponível; o não comparecimento fica registrado.</p>
+<p><b>Justificativa:</b> sem isso, reservas “fantasmas” bloqueiam equipamentos. O valor da tolerância deve ser confirmado com o cliente.</p></div></details>
+<details class="interp"><summary>Situação 4: um professor precisa de um projetor com urgência, mas todos estão reservados por alunos.</summary><div class="inner">
+<p><b>Decisão:</b> o sistema não cancela reservas sozinho; ele mostra quem reservou e o responsável do departamento pode remanejar manualmente, avisando o aluno afetado.</p>
+<p><b>Justificativa:</b> prioridade entre tipos de usuário é uma regra de negócio sensível; automatizar sem combinar com o cliente geraria conflito. É uma dúvida a levar para a próxima reunião.</p></div></details>
+
+<p class="phase">Reflexão final</p>
+<details class="sol"><summary>Respostas sugeridas <span class="tag mine">Solução proposta</span></summary><div class="inner">
+<ol>
+  <li><b>Principal dificuldade:</b> o enunciado inicial não traz regras (prazos, prioridades, penalidades). O grupo tende a inventar regras em vez de registrá-las como dúvidas para o cliente.</li>
+  <li><b>Informação que mais alterou a proposta:</b> nos exemplos acima, a autorização do professor (informação 1), porque cria um novo ator, um novo passo e um novo estado da reserva.</li>
+  <li><b>Por que analisar antes:</b> cada informação nova mudou o que o sistema precisa guardar e fazer. Descobrir isso depois de programado custa muito mais caro (é um dos problemas da crise de software: insatisfação do cliente e manutenção difícil). Analisar primeiro é entender o problema antes de construir a solução.</li>
+</ol></div></details>
+
+<details class="sol"><summary>Bônus: do entendimento ao primeiro modelo <span class="tag mine">Solução proposta</span></summary><div class="inner">
+<p>Com as respostas da Parte 1 já é possível rascunhar um diagrama de casos de uso:</p>
+<figure class="diagram"><svg id="x-emp-uc"></svg></figure>
+<script>
+UML.draw('x-emp-uc', { w: 820, h: 440, items: [
+  { t: 'boundary', x: 220, y: 15, w: 380, h: 410, name: 'Empréstimo de Equipamentos' },
+  { t: 'uc', id: 'cd', x: 410, y: 75, w: 220, h: 44, name: 'Consultar disponibilidade' },
+  { t: 'uc', id: 're', x: 330, y: 150, w: 180, h: 44, name: 'Reservar equipamento' },
+  { t: 'uc', id: 'ca', x: 500, y: 210, w: 160, h: 44, name: 'Cancelar reserva' },
+  { t: 'uc', id: 'rt', x: 410, y: 275, w: 170, h: 44, name: 'Registrar retirada' },
+  { t: 'uc', id: 'dv', x: 410, y: 335, w: 180, h: 44, name: 'Registrar devolução' },
+  { t: 'uc', id: 'me', x: 410, y: 395, w: 190, h: 40, name: 'Manter equipamentos' },
+  { t: 'actor', id: 'us', x: 110, y: 130, name: 'Usuário' },
+  { t: 'actor', id: 'al', x: 50, y: 290, name: 'Aluno' },
+  { t: 'actor', id: 'pr', x: 160, y: 290, name: 'Professor' },
+  { t: 'actor', id: 'rd', x: 720, y: 280, name: 'Responsável do\ndepartamento' },
+  { t: 'edge', from: 'al', to: 'us', k: 'gen' }, { t: 'edge', from: 'pr', to: 'us', k: 'gen' },
+  { t: 'edge', from: 'us', to: 'cd' }, { t: 'edge', from: 'us', to: 're' }, { t: 'edge', from: 'us', to: 'ca' },
+  { t: 'edge', from: 're', to: 'cd', k: 'include', lo: [-36, 0] },
+  { t: 'edge', from: 'rd', to: 'rt' }, { t: 'edge', from: 'rd', to: 'dv' }, { t: 'edge', from: 'rd', to: 'me' }
+]});
+</script>
+</div></details>
+</div>
+
+<!-- ===================================================== E2 -->
+<h2 id="imobiliaria">2. Exercício 01: Sistema On-line de Venda de Imóveis <span class="tag src">Exercicio01-Analise2026</span></h2>
+<div class="exercise">
+<h3>Enunciado (resumo fiel)</h3>
+<p>Construa o <b>diagrama de classes</b>, apenas com <b>atributos e relacionamentos</b> (sem métodos), para um sistema de imobiliárias de Maringá que anuncia imóveis para venda e/ou locação:</p>
+<ul>
+  <li><b>Imóveis:</b> endereço completo (rua, bairro, número), área útil, área total, tipo (apto, casa, sobrado, terreno), valor do condomínio, detalhes, situação (ocupado/desocupado), tipo de negócio (venda, locação, venda/locação), valor de venda, valor de locação, status (vendido/à venda). Cadastrado só por gerentes das imobiliárias conveniadas.</li>
+  <li><b>Imobiliárias:</b> nome, endereço, contato, e-mail e telefones. <b>Cada imóvel é gerenciado por apenas uma imobiliária.</b></li>
+  <li><b>Consulta de imóveis</b> por clientes e corretores: por tipo, faixa de valores, nome e bairro. Imóvel vendido não aparece mais nas buscas.</li>
+  <li><b>Proprietários:</b> nome completo, endereço, telefones, CPF e RG. <b>Cada imóvel tem obrigatoriamente um proprietário</b>; proprietários só são cadastrados quando têm o <b>primeiro imóvel</b> cadastrado.</li>
+  <li><b>Clientes, propostas e visitas:</b> cliente tem CPF, RG, nome, endereço, telefone, renda mensal, situação (casado/solteiro) e data de nascimento. Precisa estar cadastrado para fazer proposta. <b>Proposta</b> para um imóvel: valor, se aceita contraproposta e descrição. O cliente pode <b>agendar visitas</b> a um ou mais imóveis, com data e horário para cada imóvel.</li>
+  <li><b>Vendas</b> (registradas pelo gerente): valor total, data, número de parcelas. Cada <b>parcela</b>: valor (digitado) e data de pagamento. Ao quitar, o imóvel muda para “vendido” e o sistema calcula a <b>comissão</b> de 6%, registrada na venda.</li>
+  <li><b>Locações</b> (registradas pelo gerente): valor, data, período (número mínimo de meses = número de parcelas) e multa por atraso. Cada parcela: valor e data de pagamento; ao pagar, registra valor e data pagos. A comissão de 6% é registrada <b>na parcela de aluguel paga</b>.</li>
+</ul>
+
+<p class="phase">Antes de desenhar: interprete</p>
+<ol class="steps">
+  <li>Sublinhe os substantivos do texto. Quais deles têm atributos próprios (viram <b>classes</b>) e quais são só <b>características</b> de algo (viram atributos)?</li>
+  <li>Cliente e Proprietário têm vários dados em comum. Que relacionamento evita repetir esses atributos?</li>
+  <li>Leia “cada imóvel tem obrigatoriamente um proprietário, enquanto que proprietários só são cadastrados quando tiverem seu primeiro imóvel”. Qual a multiplicidade em cada ponta de Proprietário–Imóvel?</li>
+  <li>A visita tem data e horário, mas ela pertence ao cliente ou ao imóvel? Que recurso da UML representa um dado que pertence à <b>ligação</b>?</li>
+  <li>Tipo do imóvel e tipo de negócio têm uma lista fixa de valores. Como representar?</li>
+  <li>Onde fica a comissão da venda? E a da locação?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li><b>Classes:</b> Imóvel, Imobiliária, Proprietário, Cliente, Proposta, Visita, Venda, ParcelaVenda, Locação, ParcelaLocação (e, opcionalmente, Endereço e Pessoa). <b>Atributos:</b> área, valor, status, data, CPF etc. Gerente e corretor aparecem como <b>atores</b> (quem usa o sistema), não como classes, porque o texto não pede para guardar dados deles.</li>
+  <li><b>Generalização:</b> uma superclasse <code>Pessoa</code> (nome, CPF, RG, telefone, endereço) com as subclasses <code>Cliente</code> (renda, situação, nascimento) e <code>Proprietário</code>.</li>
+  <li><code>Proprietário 1 —— 1..* Imóvel</code>: todo imóvel tem exatamente 1 proprietário; todo proprietário tem pelo menos 1 imóvel.</li>
+  <li>Pertence à ligação Cliente–Imóvel: <b>classe associativa</b> <code>Visita</code> (data, horário) sobre uma associação <code>Cliente * —— * Imóvel</code>.</li>
+  <li><b>Enumerações</b>: <code>«enumeration» TipoImovel</code> e <code>«enumeration» TipoNegocio</code>.</li>
+  <li>Venda: atributo <code>comissao</code> em <code>Venda</code>. Locação: o texto pede o atributo <code>comissao</code> na <b>parcela de aluguel paga</b> (<code>ParcelaLocacao</code>).</li>
+</ol></div></details>
+
+<details class="sol"><summary>Solução da disciplina (diagrama da pasta) <span class="tag src">Solução da disciplina</span></summary><div class="inner">
+<figure class="diagram"><img src="img/DiagramaClassesImobiliaria.png" alt="Diagrama de classes da solução do Exercício 01: Imóvel no centro ligado a Imobiliária, Endereço, Proprietário, Venda, Locação, Proposta e Cliente; Pessoa generaliza Cliente e Proprietário; Visita é classe associativa entre Cliente e Imóvel." loading="lazy">
+<figcaption>Arquivo <code>DiagramaClassesImobiliaria.png</code>, feito no Astah.</figcaption></figure>
+<h4>Como ler a solução</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Relacionamento</th><th>Multiplicidade</th><th>Leitura</th></tr>
+<tr><td>Pessoa ◁— Cliente, Proprietário</td><td>generalização</td><td>Cliente e Proprietário herdam id, nome, telefone, número do endereço, CPF e RG.</td></tr>
+<tr><td>Proprietário —— Imóvel</td><td>1 —— 1..*</td><td>Todo imóvel tem um proprietário; todo proprietário tem ao menos um imóvel.</td></tr>
+<tr><td>Imobiliária —— Imóvel</td><td>1 —— *</td><td>Cada imóvel é gerenciado por uma única imobiliária.</td></tr>
+<tr><td>Cliente —— Proposta —— Imóvel</td><td>Cliente 1 —— 1..* Proposta; Proposta 0..* —— 1 Imóvel</td><td>Cada proposta é de um cliente para um imóvel.</td></tr>
+<tr><td>Cliente —— Imóvel, com <b>Visita</b></td><td>* —— *</td><td>Classe associativa (linha tracejada): data e horário pertencem à visita.</td></tr>
+<tr><td>Cliente —— Venda —— Imóvel</td><td>Cliente 1 —— 0..* Venda; Venda * —— 1 Imóvel</td><td>A venda liga comprador e imóvel e guarda a comissão.</td></tr>
+<tr><td>Venda —— ParcelaVenda</td><td>1 —— 1..*</td><td>Uma venda tem uma ou mais parcelas.</td></tr>
+<tr><td>Cliente —— Locação —— Imóvel</td><td>Cliente 1 —— 0..* Locação; Locação 0..* —— 1 Imóvel</td><td>Mesmo raciocínio da venda.</td></tr>
+<tr><td>Locação —— ParcelaLocacao</td><td>1 —— 1..*</td><td>O número de parcelas é o período de locação.</td></tr>
+<tr><td>Endereço —— Pessoa, Imóvel, Imobiliária</td><td>1 —— * (Imobiliária: 1..* —— *)</td><td>Rua e bairro ficam numa classe reaproveitada; o número fica em quem tem o endereço.</td></tr>
+<tr><td>«enumeration» tipoImovel, tipoNegocio</td><td>—</td><td>Tipos dos atributos <code>tipo</code> e <code>negocio</code> de Imóvel.</td></tr>
+</table></div>
+<div class="disclaimer"><p><strong>Observações de estudo</strong> (comentários meus, não fazem parte da solução):</p>
+<ul>
+  <li>Quase todos os atributos aparecem com tipo <code>int</code>, provavelmente o padrão da ferramenta. Como o exercício pede só atributos, os tipos não eram o foco; num modelo detalhado seriam <code>String</code> (nome, rua), <code>Data</code> (datas) e <code>Real</code> (valores).</li>
+  <li>Os atributos <code>situação</code> de Cliente (casado/solteiro) e de Imóvel (ocupado/desocupado) estão como <code>boolean</code>; uma enumeração deixaria o significado mais claro.</li>
+  <li>O enunciado pede o atributo <code>comissao</code> na parcela de aluguel paga, e a classe <code>ParcelaLocacao</code> da solução não tem esse atributo. Vale confirmar com a professora se foi uma simplificação.</li>
+</ul></div>
+</div></details>
+</div>
+
+<!-- ===================================================== E3 -->
+<h2 id="viagem">3. Máquina de estados: solicitação de viagem <span class="tag src">Atividades 09-11</span></h2>
+<div class="exercise">
+<h3>Contexto</h3>
+<p>Num aplicativo de transporte urbano, o passageiro informa origem e destino, vê uma <b>estimativa de valor</b> e confirma. O sistema <b>busca um motorista</b>; um motorista pode aceitar, ou a busca termina sem ninguém. Aceita a viagem, a solicitação acompanha o deslocamento do motorista; quando ele <b>chega</b>, o passageiro é notificado; após o <b>embarque e a confirmação</b>, a viagem começa. No destino, o motorista encerra; o sistema <b>calcula o valor final</b> e processa o <b>pagamento</b>: autorizado → concluída; recusado → fica com <b>pendência financeira</b> e permite nova tentativa.</p>
+<p><b>Cancelamentos:</b> o passageiro pode cancelar durante a busca ou enquanto o motorista está a caminho. O motorista pode cancelar uma viagem que já aceitou, e então o sistema <b>retoma a busca</b>. Viagem iniciada não pode ser cancelada.</p>
+<p><b>Importante:</b> modele os estados do objeto <b>Solicitação de Viagem</b>, não as telas do aplicativo nem os estados do motorista.</p>
+
+<p class="phase">Parte 1 · Questões para pensar</p>
+<ol class="steps">
+  <li>Qual é o estado inicial da solicitação de viagem?</li>
+  <li>O que diferencia uma solicitação em busca de motorista de uma solicitação já aceita?</li>
+  <li>A chegada do motorista representa uma mudança de estado? Justifique.</li>
+  <li>Quais são os possíveis estados de encerramento da solicitação?</li>
+</ol>
+<details class="interp"><summary>Respostas da Parte 1 <span class="tag mine">Solução proposta</span></summary><div class="inner">
+<ol>
+  <li>Depois do pseudoestado inicial, a solicitação entra em <b>Em Cotação</b>: origem e destino já foram informados, a estimativa foi exibida e o sistema espera a confirmação do passageiro.</li>
+  <li>Em <b>Buscando Motorista</b> ainda não há motorista associado e o sistema espera uma aceitação (ou o fim da busca). Em <b>Motorista a Caminho</b> já existe um motorista vinculado e o sistema acompanha o deslocamento. Os eventos aceitos também mudam: o cancelamento pelo motorista só faz sentido depois do aceite.</li>
+  <li><b>Sim.</b> Depois da chegada, a solicitação está numa condição persistente diferente (o motorista espera o passageiro no local), em que outros eventos são esperados (embarque). Por isso ela leva ao estado <b>Aguardando Embarque</b>. A notificação ao passageiro é uma <b>ação</b> da transição, não um estado.</li>
+  <li><b>Concluída</b> (pagamento autorizado), <b>Cancelada</b> (pelo passageiro) e <b>Expirada</b> (busca terminou sem motorista). <b>Pagamento Pendente</b> não é estado final, porque admite nova tentativa.</li>
+</ol></div></details>
+
+<details class="sol"><summary>Tabela de estados (entregável 2) <span class="tag mine">Solução proposta</span></summary><div class="inner">
+<table>
+<tr><th>Estado</th><th>Significado</th></tr>
+<tr><td>Em Cotação</td><td>Origem e destino informados; estimativa apresentada; aguardando confirmação do passageiro.</td></tr>
+<tr><td>Buscando Motorista</td><td>Solicitação confirmada; o sistema procura um motorista disponível e espera uma aceitação.</td></tr>
+<tr><td>Motorista a Caminho</td><td>Um motorista aceitou; o sistema acompanha seu deslocamento até o local de embarque.</td></tr>
+<tr><td>Aguardando Embarque</td><td>O motorista chegou e o passageiro foi notificado; espera-se o embarque.</td></tr>
+<tr><td>Em Viagem</td><td>Embarque confirmado; o deslocamento até o destino está em andamento. Não pode ser cancelada.</td></tr>
+<tr><td>Processando Pagamento</td><td>Viagem encerrada, valor final calculado; aguardando a resposta da cobrança.</td></tr>
+<tr><td>Pagamento Pendente</td><td>A cobrança foi recusada; existe pendência financeira e uma nova tentativa é permitida.</td></tr>
+<tr><td>Concluída (final)</td><td>Pagamento autorizado; ciclo de vida encerrado com sucesso.</td></tr>
+<tr><td>Cancelada (final)</td><td>Cancelada pelo passageiro antes do início da viagem.</td></tr>
+<tr><td>Expirada (final)</td><td>A busca terminou sem nenhum motorista disponível.</td></tr>
+</table></div></details>
+
+<p class="phase">Parte 2 · Transições</p>
+<details class="sol"><summary>Tabela de transições <span class="tag mine">Solução proposta</span></summary><div class="inner">
+<div class="tbl-wrap"><table>
+<tr><th>Origem</th><th>Evento</th><th>Guarda</th><th>Ação</th><th>Destino</th><th>Quem dispara</th></tr>
+<tr><td>●</td><td>solicitar(origem, destino)</td><td></td><td>calcularEstimativa()</td><td>Em Cotação</td><td>Passageiro</td></tr>
+<tr><td>Em Cotação</td><td>confirmar</td><td></td><td>iniciarBusca()</td><td>Buscando Motorista</td><td>Passageiro</td></tr>
+<tr><td>Em Cotação</td><td>desistir</td><td></td><td></td><td>Cancelada</td><td>Passageiro</td></tr>
+<tr><td>Buscando Motorista</td><td>motoristaAceitou</td><td></td><td>notificarPassageiro()</td><td>Motorista a Caminho</td><td>Motorista</td></tr>
+<tr><td>Buscando Motorista</td><td>buscaEncerrada</td><td>[nenhum motorista disponível]</td><td>notificarPassageiro()</td><td>Expirada</td><td>Sistema</td></tr>
+<tr><td>Buscando Motorista</td><td>cancelar</td><td>[pelo passageiro]</td><td></td><td>Cancelada</td><td>Passageiro</td></tr>
+<tr><td>Motorista a Caminho</td><td>cancelar</td><td>[pelo passageiro]</td><td></td><td>Cancelada</td><td>Passageiro</td></tr>
+<tr><td>Motorista a Caminho</td><td>cancelar</td><td>[pelo motorista]</td><td>retomarBusca()</td><td>Buscando Motorista</td><td>Motorista (excepcional)</td></tr>
+<tr><td>Motorista a Caminho</td><td>motoristaChegou</td><td></td><td>notificarPassageiro()</td><td>Aguardando Embarque</td><td>Sistema (GPS)</td></tr>
+<tr><td>Aguardando Embarque</td><td>confirmarInício</td><td>[passageiro embarcou]</td><td></td><td>Em Viagem</td><td>Motorista</td></tr>
+<tr><td>Aguardando Embarque</td><td>cancelar</td><td>[pelo passageiro]</td><td></td><td>Cancelada</td><td>Passageiro</td></tr>
+<tr><td>Aguardando Embarque</td><td>cancelar</td><td>[pelo motorista]</td><td>retomarBusca()</td><td>Buscando Motorista</td><td>Motorista (excepcional)</td></tr>
+<tr><td>Em Viagem</td><td>encerrarViagem</td><td></td><td>calcularValorFinal(); cobrar()</td><td>Processando Pagamento</td><td>Motorista</td></tr>
+<tr><td>Processando Pagamento</td><td>pagamentoAutorizado</td><td></td><td>emitirRecibo()</td><td>Concluída</td><td>Sistema</td></tr>
+<tr><td>Processando Pagamento</td><td>pagamentoRecusado</td><td></td><td>notificarPassageiro()</td><td>Pagamento Pendente</td><td>Sistema (excepcional)</td></tr>
+<tr><td>Pagamento Pendente</td><td>novaTentativa</td><td></td><td>cobrar()</td><td>Processando Pagamento</td><td>Passageiro</td></tr>
+</table></div>
+<div class="disclaimer"><p><strong>Decisões de interpretação.</strong> O enunciado diz que o passageiro cancela “durante a busca ou enquanto o motorista está a caminho”. A Situação C (“antes do embarque”) sugere que o cancelamento também vale em <i>Aguardando Embarque</i>, assim como o cancelamento pelo motorista (“uma viagem que já aceitou”). A desistência em <i>Em Cotação</i> também foi acrescentada. Se a sua turma combinou outra leitura, remova essas transições.</p></div>
+</div></details>
+
+<p class="phase">Parte 3 · Diagrama de máquina de estados</p>
+<details class="sol"><summary>Diagrama (entregável 1) <span class="tag mine">Solução proposta</span></summary><div class="inner">
+<figure class="diagram"><svg id="x-viagem"></svg>
+<figcaption>Ciclo de vida da <b>Solicitação de Viagem</b>. Eventos em preto, guardas em marrom (entre colchetes) e ações depois da barra.</figcaption></figure>
+<script>
+UML.draw('x-viagem', { w: 920, h: 600, items: [
+  { t: 'init', id: 'i', x: 40, y: 90 },
+  { t: 'state', id: 'ec', x: 190, y: 90, w: 150, name: 'Em Cotação' },
+  { t: 'state', id: 'bm', x: 470, y: 90, w: 180, name: 'Buscando Motorista' },
+  { t: 'state', id: 'ex', x: 770, y: 90, w: 130, name: 'Expirada' },
+  { t: 'final', id: 'fx', x: 770, y: 165 },
+  { t: 'state', id: 'ca', x: 190, y: 270, w: 150, name: 'Cancelada' },
+  { t: 'final', id: 'fc', x: 60, y: 270 },
+  { t: 'state', id: 'mc', x: 470, y: 270, w: 180, name: 'Motorista a Caminho' },
+  { t: 'state', id: 'ae', x: 770, y: 270, w: 180, name: 'Aguardando Embarque' },
+  { t: 'state', id: 'ev', x: 770, y: 440, w: 150, name: 'Em Viagem' },
+  { t: 'state', id: 'pp', x: 470, y: 440, w: 190, name: 'Processando Pagamento' },
+  { t: 'state', id: 'pd', x: 470, y: 560, w: 190, name: 'Pagamento Pendente' },
+  { t: 'state', id: 'co', x: 190, y: 440, w: 150, name: 'Concluída' },
+  { t: 'final', id: 'fo', x: 60, y: 440 },
+  { t: 'edge', from: 'i', to: 'ec', k: 'trans', label: 'solicitar(origem, destino)\n/ calcularEstimativa()', lo: [6, -26] },
+  { t: 'edge', from: 'ec', to: 'bm', k: 'trans', label: 'confirmar\n/ iniciarBusca()', lo: [0, -20] },
+  { t: 'edge', from: 'bm', to: 'ex', k: 'trans', label: 'buscaEncerrada\n[sem motorista disponível]', lo: [0, -22] },
+  { t: 'edge', from: 'ex', to: 'fx', k: 'trans' },
+  { t: 'edge', from: 'ec', to: 'ca', k: 'trans', label: 'desistir', la: 'start', lo: [8, 0] },
+  { t: 'edge', from: 'bm', to: 'ca', k: 'trans', label: 'cancelar\n[pelo passageiro]', lo: [-30, -8] },
+  { t: 'edge', from: 'bm', to: 'mc', k: 'trans', fo: [-35, 0], to_: [-35, 0], label: 'motoristaAceitou\n/ notificarPassageiro()', la: 'end', lo: [-8, 0] },
+  { t: 'edge', from: 'mc', to: 'bm', k: 'trans', fo: [35, 0], to_: [35, 0], label: 'cancelar [pelo motorista]\n/ retomarBusca()', la: 'start', lo: [8, 0] },
+  { t: 'edge', from: 'mc', to: 'ca', k: 'trans', label: 'cancelar\n[pelo passageiro]', lo: [0, -22] },
+  { t: 'edge', from: 'mc', to: 'ae', k: 'trans', label: 'motoristaChegou\n/ notificarPassageiro()', lo: [0, -22] },
+  { t: 'edge', from: 'ae', to: 'bm', k: 'trans', fo: [90, 0], pts: [[895, 270], [895, 22], [500, 22]], to_: [30, 0], label: 'cancelar [pelo motorista] / retomarBusca()', seg: 2, lo: [0, -9] },
+  { t: 'edge', from: 'ae', to: 'ca', k: 'trans', fo: [-50, 0], pts: [[720, 345], [190, 345]], label: 'cancelar [pelo passageiro]', seg: 1, lo: [0, 12] },
+  { t: 'edge', from: 'ae', to: 'ev', k: 'trans', label: 'confirmarInício\n[passageiro embarcou]', la: 'start', lo: [10, 0] },
+  { t: 'edge', from: 'ev', to: 'pp', k: 'trans', label: 'encerrarViagem / calcular-\nValorFinal(); cobrar()', lo: [0, -22] },
+  { t: 'edge', from: 'pp', to: 'co', k: 'trans', label: 'pagamento-\nAutorizado\n/ emitirRecibo()', lo: [0, -30] },
+  { t: 'edge', from: 'co', to: 'fo', k: 'trans' },
+  { t: 'edge', from: 'ca', to: 'fc', k: 'trans' },
+  { t: 'edge', from: 'pp', to: 'pd', k: 'trans', fo: [-40, 0], to_: [-40, 0], label: 'pagamentoRecusado\n/ notificarPassageiro()', la: 'end', lo: [-8, 0] },
+  { t: 'edge', from: 'pd', to: 'pp', k: 'trans', fo: [40, 0], to_: [40, 0], label: 'novaTentativa\n/ cobrar()', la: 'start', lo: [8, 0] }
+]});
+</script>
+<h4>Checklist do enunciado</h4>
+<table>
+<tr><th>Exigência</th><th>Onde está</th></tr>
+<tr><td>Pseudoestado inicial</td><td>● antes de Em Cotação</td></tr>
+<tr><td>Pelo menos duas condições de guarda</td><td>[sem motorista disponível], [pelo passageiro], [pelo motorista], [passageiro embarcou]</td></tr>
+<tr><td>Pelo menos duas ações</td><td>calcularEstimativa(), iniciarBusca(), notificarPassageiro(), retomarBusca(), calcularValorFinal(), cobrar(), emitirRecibo()</td></tr>
+<tr><td>Pelo menos três caminhos alternativos</td><td>expiração da busca; cancelamentos pelo passageiro; cancelamento pelo motorista (volta à busca); pagamento recusado e nova tentativa</td></tr>
+<tr><td>Estados finais coerentes</td><td>Concluída, Cancelada e Expirada, cada uma levando a um estado final</td></tr>
+</table>
+</div></details>
+
+<p class="phase">Parte 4 · Situações especiais</p>
+<details class="sol"><summary>Sequências de estados A–E <span class="tag mine">Solução proposta</span></summary><div class="inner">
+<table>
+<tr><th>Situação</th><th>Sequência de estados</th></tr>
+<tr><td><b>A</b>: nenhum motorista disponível</td><td>Em Cotação → Buscando Motorista → <b>Expirada</b> → ◉</td></tr>
+<tr><td><b>B</b>: motorista aceita e cancela antes de chegar</td><td>Em Cotação → Buscando Motorista → Motorista a Caminho → <b>Buscando Motorista</b> (busca retomada) → …</td></tr>
+<tr><td><b>C</b>: passageiro cancela após o aceite, antes do embarque</td><td>Em Cotação → Buscando Motorista → Motorista a Caminho (ou Aguardando Embarque) → <b>Cancelada</b> → ◉</td></tr>
+<tr><td><b>D</b>: viagem normal, pagamento recusado</td><td>… → Em Viagem → Processando Pagamento → <b>Pagamento Pendente</b> (permanece com pendência)</td></tr>
+<tr><td><b>E</b>: recusado e depois autorizado</td><td>… → Processando Pagamento → Pagamento Pendente → Processando Pagamento → <b>Concluída</b> → ◉</td></tr>
+</table></div></details>
+
+<p class="phase">Parte 5 · Discussão e reflexão</p>
+<details class="sol"><summary>Respostas sugeridas <span class="tag mine">Solução proposta</span></summary><div class="inner">
+<ol>
+  <li><b>Principal dificuldade:</b> separar estados (condições que duram) de ações e eventos (coisas que acontecem num instante), como “calcular valor” ou “notificar passageiro”, e não misturar o ponto de vista das telas ou do motorista com o da solicitação.</li>
+  <li><b>Por que modelar exceções:</b> é nelas que surgem os defeitos e as dúvidas de regra de negócio (o que acontece se o motorista cancela? se o pagamento falha?). Se o modelo só tem o fluxo feliz, o sistema fica sem resposta para situações que vão ocorrer na prática.</li>
+  <li><b>Ajuda à equipe e aos testes:</b> o diagrama define exatamente quais eventos são válidos em cada estado (ex.: não existe cancelar em Em Viagem), o que vira regra de implementação. Cada transição vira pelo menos um <b>caso de teste</b>, e cada sequência da Parte 4 é um cenário de teste de ponta a ponta; também dá para testar eventos inválidos em cada estado.</li>
+</ol></div></details>
+</div>
+
+<!-- ===================================================== E4 -->
+<h2 id="locadora">4. Estudo de caso: Locadora de Veículos <span class="tag src">Aula 03</span></h2>
+<div class="exercise">
+<h3>Enunciado</h3>
+<p>Uma locadora de veículos quer um sistema para facilitar o atendimento: o processo de aluguel está confuso e gera insatisfação. A locadora é formada basicamente por <b>clientes</b> e <b>carros</b>. Os carros são de diversos <b>tipos</b>: popular, luxo e utilitário. Dos carros, guardam-se: código (placa), tipo, modelo, ano, cor, chassis, quilometragem e valor do aluguel (diária).</p>
+<p>A <b>locação</b> e o <b>cadastro de clientes</b> podem ser feitos <b>on-line pelos clientes</b>. Os <b>funcionários</b> cadastram clientes e carros, efetuam o aluguel e dão baixa no aluguel. Há <b>clientes especiais</b> e <b>comuns</b>: os especiais têm uma taxa de desconto e um valor de quilometragem extra. Todo cliente é identificado por RG, nome, CPF, telefone, endereço, número da carteira de motorista e contato. <b>Todo cliente deve ter seu CPF validado</b> para evitar fraudes.</p>
+
+<p class="phase">Antes de desenhar: interprete</p>
+<ol class="steps">
+  <li>Quem são os atores? Algum deles faz tudo o que o outro faz?</li>
+  <li>“Todo cliente deve ter seu CPF validado.” Isso é opcional ou obrigatório no cadastro? Que relacionamento usar?</li>
+  <li>Durante uma locação, o cliente pode ainda não estar cadastrado. Como representar o cadastro feito “no meio” da locação?</li>
+  <li>Cliente especial e cliente comum: casos de uso diferentes ou dados diferentes?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li><b>Cliente</b> e <b>Funcionário</b>. O funcionário faz mais coisas (manter carros, baixar locações), mas não há generalização clara, pois o cliente só age sobre os próprios dados. A solução da aula liga os dois atores a Manter Clientes e Efetuar Locações.</li>
+  <li>Obrigatório, sempre: <b>«include»</b> de Manter Clientes para <b>Validar CPF</b>.</li>
+  <li>Comportamento opcional dentro da locação: <b>«extend»</b>. Na solução da aula, <i>Manter Clientes</i> estende <i>Efetuar Locações</i>.</li>
+  <li><b>Dados</b> diferentes (taxa de desconto, km extra): isso aparece no diagrama de <b>classes</b> como generalização, não como casos de uso separados.</li>
+</ol></div></details>
+
+<details class="sol"><summary>Diagrama de casos de uso <span class="tag src">Solução da disciplina</span></summary><div class="inner">
+<figure class="diagram"><svg id="x-loc-uc"></svg><figcaption>Redesenhado do slide 25 da Aula 03.</figcaption></figure>
+<script>
+UML.draw('x-loc-uc', { w: 760, h: 450, items: [
+  { t: 'actor', id: 'cl', x: 100, y: 150, name: 'cliente' },
+  { t: 'actor', id: 'fu', x: 660, y: 150, name: 'funcionário' },
+  { t: 'uc', id: 'mc', x: 370, y: 95, w: 170, h: 46, name: 'Manter Clientes' },
+  { t: 'uc', id: 'vc', x: 600, y: 40, w: 140, h: 40, name: 'Validar CPF' },
+  { t: 'uc', id: 'el', x: 370, y: 210, w: 170, h: 46, name: 'Efetuar Locações' },
+  { t: 'uc', id: 'mca', x: 370, y: 310, w: 170, h: 46, name: 'Manter Carros' },
+  { t: 'uc', id: 'bl', x: 370, y: 405, w: 170, h: 46, name: 'Baixar Locações' },
+  { t: 'edge', from: 'cl', to: 'mc' }, { t: 'edge', from: 'cl', to: 'el' },
+  { t: 'edge', from: 'fu', to: 'mc' }, { t: 'edge', from: 'fu', to: 'el' }, { t: 'edge', from: 'fu', to: 'mca' }, { t: 'edge', from: 'fu', to: 'bl' },
+  { t: 'edge', from: 'mc', to: 'vc', k: 'include', lo: [-10, -12] },
+  { t: 'edge', from: 'mc', to: 'el', k: 'extend', la: 'start', lo: [8, 0] }
+]});
+</script>
+</div></details>
+
+<details class="sol"><summary>Descrições de Manter Carros e Baixar Locações <span class="tag src">Solução da disciplina</span></summary><div class="inner">
+<p>As duas descrições da aula estão na seção <a href="conteudo.html#desc-ex">Descrição de Casos de Uso</a> do conteúdo.</p>
+</div></details>
+
+<details class="sol"><summary>Descrição de Efetuar Locações <span class="tag mine">Solução proposta</span></summary><div class="inner">
+<div class="tbl-wrap"><table class="uc">
+<tr><td colspan="2"><b>Nome do Caso de Uso:</b> Efetuar Locações</td></tr>
+<tr><td colspan="2"><b>Descrição:</b> Este caso de uso permite registrar o aluguel de um carro para um cliente.</td></tr>
+<tr><td colspan="2"><b>Ator(es) envolvido(s):</b> Cliente (iniciador, pela internet) ou Funcionário (iniciador, no balcão)</td></tr>
+<tr><th colspan="2" class="sec">Curso Normal</th></tr>
+<tr><th>Ator</th><th>Sistema</th></tr>
+<tr><td>1. O caso de uso é iniciado quando o ator clica no botão Efetuar Locação.</td><td>2. O sistema apresenta uma janela com o campo CPF do cliente.</td></tr>
+<tr><td>3. O ator preenche o CPF e clica no botão Avançar.</td><td>4. O sistema verifica se o cliente está cadastrado e apresenta os tipos de carro (popular, luxo e utilitário) e os campos de data de retirada e de devolução prevista.</td></tr>
+<tr><td>5. O ator escolhe o tipo de carro, informa as datas e clica em Buscar.</td><td>6. O sistema lista os carros disponíveis do tipo escolhido no período, com modelo, ano, cor e valor da diária.</td></tr>
+<tr><td>7. O ator seleciona um carro e clica em Confirmar Locação.</td><td>8. O sistema calcula o valor previsto (aplicando a taxa de desconto se o cliente for especial), registra a locação e marca o carro como indisponível no período. Neste momento, este caso de uso é encerrado.</td></tr>
+<tr><th colspan="2" class="sec">Curso Alternativo</th></tr>
+<tr><td colspan="2">4. Caso o cliente não esteja cadastrado, o sistema exibe a mensagem “Cliente não cadastrado. Deseja cadastrá-lo agora?”. Se o ator confirmar, é executado o caso de uso Manter Clientes (extensão) e, ao final, o fluxo volta ao passo 4.</td></tr>
+<tr><td colspan="2">6. Caso não haja carros disponíveis, o sistema exibe a mensagem “Não há carros disponíveis deste tipo no período informado” e volta ao passo 5.</td></tr>
+</table></div></div></details>
+
+<details class="sol"><summary>Descrição de Manter Clientes (inclusão) <span class="tag mine">Solução proposta</span></summary><div class="inner">
+<div class="tbl-wrap"><table class="uc">
+<tr><td colspan="2"><b>Nome do Caso de Uso:</b> Manter Clientes</td></tr>
+<tr><td colspan="2"><b>Descrição:</b> Este caso de uso permite o cadastro (inclusão) de clientes na locadora.</td></tr>
+<tr><td colspan="2"><b>Ator(es) envolvido(s):</b> Funcionário ou Cliente (iniciador)</td></tr>
+<tr><th colspan="2" class="sec">Curso Normal</th></tr>
+<tr><th>Ator</th><th>Sistema</th></tr>
+<tr><td>1. O caso de uso é iniciado quando o ator clica no botão Cadastrar Cliente.</td><td>2. O sistema apresenta janela com os campos: RG, nome, CPF, telefone, endereço, nro da carteira de motorista e contato.</td></tr>
+<tr><td>3. O ator preenche os campos e clica no botão Cadastrar.</td><td>4. O sistema valida o CPF (caso de uso incluído <b>Validar CPF</b>) e as demais informações.</td></tr>
+<tr><td></td><td>5. O sistema cadastra o cliente como cliente comum e volta para a tela inicial. Neste momento, este caso de uso é encerrado.</td></tr>
+<tr><th colspan="2" class="sec">Curso Alternativo</th></tr>
+<tr><td colspan="2">4. Se o CPF for inválido, o sistema exibe a mensagem “CPF inválido. Verifique o número informado.”</td></tr>
+<tr><td colspan="2">4. Se houver campos vazios ou fora do domínio, o sistema exibe “Existem dados inválidos no formulário, ou algum campo não foi preenchido”.</td></tr>
+<tr><td colspan="2">5. Caso o CPF já esteja cadastrado, a mensagem “Este cliente já possui cadastro, se quiser escolha as opções Alterar, Consultar ou Excluir.” é apresentada.</td></tr>
+</table></div>
+<p><b>Repare:</b> a validação do CPF aparece como um passo do curso normal que <i>chama</i> o caso incluído. Ela sempre acontece, por isso é «include».</p>
+</div></details>
+
+<details class="sol"><summary>Diagrama de classes da locadora <span class="tag mine">Solução proposta</span></summary><div class="inner">
+<figure class="diagram"><svg id="x-loc-cls"></svg></figure>
+<script>
+UML.draw('x-loc-cls', { w: 840, h: 400, items: [
+  { t: 'class', id: 'cl', x: 30, y: 20, w: 220, name: 'Cliente', abstract: true, attrs: ['- rg : String', '- nome : String', '- cpf : String', '- telefone : String', '- endereco : String', '- nroCarteiraMotorista : String', '- contato : String'] },
+  { t: 'class', id: 'cc', x: 20, y: 270, w: 130, name: 'ClienteComum', attrs: [] },
+  { t: 'class', id: 'ce', x: 165, y: 270, w: 185, name: 'ClienteEspecial', attrs: ['- taxaDesconto : Real', '- valorKmExtra : Real'] },
+  { t: 'class', id: 'lo', x: 345, y: 50, w: 200, name: 'Locacao', attrs: ['- dataRetirada : Data', '- dataDevolucao : Data', '- valorPago : Real'] },
+  { t: 'class', id: 'ca', x: 610, y: 20, w: 210, name: 'Carro', attrs: ['- placa : String', '- tipo : TipoCarro', '- modelo : String', '- ano : int', '- cor : String', '- chassis : String', '- quilometragem : int', '- valorDiaria : Real'] },
+  { t: 'class', id: 'tc', x: 640, y: 255, w: 150, name: 'TipoCarro', stereo: 'enumeration', attrs: ['popular', 'luxo', 'utilitário'] },
+  { t: 'class', id: 'fu', x: 380, y: 255, w: 160, name: 'Funcionario', attrs: ['- matricula : String', '- nome : String'] },
+  { t: 'edge', from: 'cl', to: 'lo', label: 'realiza', m1: '1', m2: '0..*', to_: [0, -10], fo: [0, -30] },
+  { t: 'edge', from: 'lo', to: 'ca', label: 'aluga', m1: '0..*', m2: '1', fo: [0, -10], to_: [0, -50] },
+  { t: 'edge', from: 'fu', to: 'lo', label: 'registra', m1: '0..1', m2: '0..*', lo: [34, 0] },
+  { t: 'edge', from: 'cc', to: 'cl', k: 'gen', pts: [[85, 230], [140, 230]] },
+  { t: 'edge', from: 'ce', to: 'cl', k: 'gen', pts: [[257, 230], [140, 230]] },
+  { t: 'edge', from: 'ca', to: 'tc', k: 'dep', label: 'usa', la: 'start', lo: [8, 0] }
+]});
+</script>
+<ul>
+  <li><code>Cliente</code> é <b>abstrata</b> (nome em itálico): todo cliente é comum ou especial.</li>
+  <li>Funcionário ↔ Locação é <code>0..1</code> porque a locação feita on-line pelo cliente não tem funcionário.</li>
+  <li>O tipo do carro tem valores fixos: <b>enumeração</b>.</li>
+  <li><code>valorPago</code> e <code>dataDevolucao</code> são preenchidos na baixa (caso de uso Baixar Locações).</li>
+</ul>
+</div></details>
+</div>
+
+<!-- ===================================================== E5 -->
+<h2 id="calcados">5. Loja de calçados <span class="tag src">Aula 02, slide 14</span></h2>
+<div class="exercise">
+<h3>Enunciado</h3>
+<p>Imagine um sistema para controlar as <b>vendas em uma loja de calçados</b>. Quais seriam as classes? Quais os potenciais atributos? Quais os relacionamentos entre as classes?</p>
+<p class="phase">Antes de desenhar: interprete</p>
+<ol class="steps">
+  <li>O enunciado é curto de propósito. Que perguntas você faria ao dono da loja antes de modelar?</li>
+  <li>Uma venda pode ter vários pares de calçados, em quantidades diferentes. Onde guardar a quantidade e o preço praticado?</li>
+  <li>O tamanho (numeração) é atributo do calçado ou cada tamanho é um produto diferente no estoque?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li>Exemplos: a loja vende só para clientes cadastrados? Vendedor ganha comissão? Há fornecedores a controlar? Há trocas e devoluções? Pagamento parcelado?</li>
+  <li>Numa classe intermediária <b>ItemVenda</b> (quantidade, preço unitário). O preço fica no item porque o preço do calçado pode mudar depois da venda.</li>
+  <li>Depende da regra do estoque. A forma mais simples é tratar cada combinação modelo + cor + tamanho como um registro de <code>Calçado</code> com sua quantidade em estoque. Uma alternativa é separar <code>Modelo</code> de <code>Grade</code> (tamanho e quantidade).</li>
+</ol></div></details>
+<details class="sol"><summary>Solução <span class="tag mine">Solução proposta</span></summary><div class="inner">
+<figure class="diagram"><svg id="x-calc"></svg></figure>
+<script>
+UML.draw('x-calc', { w: 820, h: 460, items: [
+  { t: 'class', id: 'cl', x: 20, y: 30, w: 170, name: 'Cliente', attrs: ['- nome : String', '- cpf : String', '- telefone : String'] },
+  { t: 'class', id: 've', x: 300, y: 30, w: 190, name: 'Venda', attrs: ['- data : Data', '- valorTotal : Real', '- formaPagamento : String'] },
+  { t: 'class', id: 'vd', x: 620, y: 30, w: 180, name: 'Vendedor', attrs: ['- matricula : String', '- nome : String', '- percComissao : Real'] },
+  { t: 'class', id: 'it', x: 300, y: 210, w: 190, name: 'ItemVenda', attrs: ['- quantidade : int', '- precoUnitario : Real'] },
+  { t: 'class', id: 'ca', x: 610, y: 190, w: 190, name: 'Calcado', attrs: ['- modelo : String', '- marca : String', '- cor : String', '- tamanho : int', '- preco : Real', '- qtdEstoque : int'] },
+  { t: 'class', id: 'fo', x: 610, y: 370, w: 190, name: 'Fornecedor', attrs: ['- razaoSocial : String', '- cnpj : String'] },
+  { t: 'edge', from: 'cl', to: 've', label: 'compra', m1: '0..1', m2: '*' },
+  { t: 'edge', from: 've', to: 'vd', label: 'realizada por', m1: '*', m2: '1' },
+  { t: 'edge', from: 've', to: 'it', k: 'comp', m1: '1', m1o: [16, 18], m2: '1..*', lo: [30, 0] },
+  { t: 'edge', from: 'it', to: 'ca', label: 'refere-se a', m1: '*', m2: '1' },
+  { t: 'edge', from: 'fo', to: 'ca', label: 'fornece', la: 'start', lo: [8, 0], m1: '1', m2: '*' }
+]});
+</script>
+<ul>
+  <li><b>Composição</b> Venda ◆— ItemVenda: o item não existe fora da venda.</li>
+  <li>Cliente <code>0..1</code>: permite venda sem cadastro do cliente (decisão a confirmar com o dono da loja).</li>
+  <li><code>valorTotal</code> pode ser calculado a partir dos itens; guardá-lo também é uma decisão de projeto.</li>
+</ul></div></details>
+</div>
+
+<!-- ===================================================== E6 -->
+<h2 id="treinamento">6. Cursos de treinamento em uma empresa <span class="tag src">Aula 02, slide 17</span></h2>
+<div class="exercise">
+<h3>Enunciado</h3>
+<p>Imagine um sistema para controlar <b>cursos de treinamento</b> em uma empresa. Quais seriam as classes? Quais os potenciais atributos e operações? Quais os relacionamentos? Quais as potenciais <b>mensagens</b> entre as classes?</p>
+<p><b>Novos requisitos:</b> agendar cursos; preparar material; contratar instrutores; marcar exames; gerenciar cursos em andamento.</p>
+<p class="phase">Antes de desenhar: interprete</p>
+<ol class="steps">
+  <li>“Agendar um curso” é agendar o curso em si ou uma <b>oferta</b> dele numa data? Um mesmo curso pode acontecer várias vezes?</li>
+  <li>Onde ficam a nota e a frequência de um funcionário num curso? Pertencem ao funcionário, ao curso ou à participação dele?</li>
+  <li>Quais dos novos requisitos criam <b>classes</b> novas e quais só criam <b>atributos ou operações</b>?</li>
+</ol>
+<details class="interp"><summary>Conferir a interpretação</summary><div class="inner">
+<ol>
+  <li>É melhor separar <b>Curso</b> (conteúdo, carga horária) de <b>Turma</b> (uma oferta com datas, local, instrutor). O mesmo curso pode ter várias turmas.</li>
+  <li>Na participação: classe associativa <b>Inscricao</b> entre Funcionário e Turma.</li>
+  <li>Criam classes: preparar material (<code>Material</code>), contratar instrutores (<code>Instrutor</code>), marcar exames (<code>Exame</code>). Agendar cursos cria <code>Turma</code> e a operação <code>agendarTurma()</code>. Gerenciar cursos em andamento vira o atributo <code>situacao</code> da turma e as operações <code>iniciar()</code> e <code>encerrar()</code>.</li>
+</ol></div></details>
+<details class="sol"><summary>Solução <span class="tag mine">Solução proposta</span></summary><div class="inner">
+<figure class="diagram"><svg id="x-trein"></svg></figure>
+<script>
+UML.draw('x-trein', { w: 860, h: 460, items: [
+  { t: 'class', id: 'cu', x: 20, y: 30, w: 200, name: 'Curso', attrs: ['- codigo : String', '- titulo : String', '- cargaHoraria : int', '- ementa : String'], ops: ['+ agendarTurma()'] },
+  { t: 'class', id: 'ma', x: 20, y: 290, w: 200, name: 'Material', attrs: ['- titulo : String', '- tipo : String', '- arquivo : String'], ops: ['+ preparar()'] },
+  { t: 'class', id: 'tu', x: 300, y: 30, w: 230, name: 'Turma', attrs: ['- dataInicio : Data', '- dataFim : Data', '- local : String', '- vagas : int', '- situacao : SituacaoTurma'], ops: ['+ matricular(f : Funcionario)', '+ iniciar()', '+ encerrar()'] },
+  { t: 'class', id: 'in', x: 670, y: 30, w: 175, name: 'Instrutor', attrs: ['- nome : String', '- especialidade : String', '- valorHora : Real'], ops: ['+ contratar()'] },
+  { t: 'class', id: 'ex', x: 300, y: 320, w: 160, name: 'Exame', attrs: ['- data : Data', '- notaMinima : Real'], ops: ['+ marcar(data)'] },
+  { t: 'class', id: 'fu', x: 490, y: 340, w: 180, name: 'Funcionario', attrs: ['- matricula : String', '- nome : String', '- setor : String'] },
+  { t: 'class', id: 'is', x: 680, y: 205, w: 165, name: 'Inscricao', attrs: ['- dataInscricao : Data', '- frequencia : Real', '- nota : Real'] },
+  { t: 'edge', from: 'cu', to: 'tu', label: 'é ofertado em', m1: '1', m2: '0..*' },
+  { t: 'edge', from: 'cu', to: 'ma', label: 'usa', m1: '1', m2: '0..*', lo: [24, 0] },
+  { t: 'edge', from: 'in', to: 'tu', label: 'ministra', m1: '1..*', m2: '0..*', lo: [0, -4] },
+  { t: 'edge', from: 'tu', to: 'ex', label: 'aplica', fo: [-35, 0], m1: '1', m2: '0..*', lo: [26, 0] },
+  { t: 'edge', from: 'tu', to: 'fu', fo: [0, 70], pts: [[580, 183]], m1: '*', m2: '*' },
+  { t: 'path', d: 'M580,262 H680', cls: 'dashed' }
+]});
+</script>
+<h4>Como cada novo requisito entrou no modelo</h4>
+<table>
+<tr><th>Requisito</th><th>Mudança</th></tr>
+<tr><td>Agendar cursos</td><td>Classe <code>Turma</code> (oferta com datas) e operação <code>Curso.agendarTurma()</code></td></tr>
+<tr><td>Preparar material</td><td>Classe <code>Material</code> associada ao curso, operação <code>preparar()</code></td></tr>
+<tr><td>Contratar instrutores</td><td>Classe <code>Instrutor</code> com <code>valorHora</code> e <code>contratar()</code>; associação <i>ministra</i> com Turma</td></tr>
+<tr><td>Marcar exames</td><td>Classe <code>Exame</code> ligada à turma; nota guardada em <code>Inscricao</code></td></tr>
+<tr><td>Gerenciar cursos em andamento</td><td>Atributo <code>situacao</code> (enumeração <code>SituacaoTurma</code>: agendada, emAndamento, concluida, cancelada), operações <code>iniciar()</code>/<code>encerrar()</code> e frequência na inscrição</td></tr>
+</table>
+<h4>Mensagens possíveis entre as classes</h4>
+<ul>
+  <li>Coordenador → <code>:Curso</code>: <code>agendarTurma()</code> → cria uma <code>:Turma</code>.</li>
+  <li>Coordenador → <code>:Turma</code>: <code>matricular(f)</code> → <code>:Turma</code> cria uma <code>:Inscricao</code> ligada ao <code>:Funcionario</code> (se houver vagas).</li>
+  <li><code>:Turma</code> → <code>:Instrutor</code>: <code>contratar()</code> ao definir quem ministra.</li>
+  <li><code>:Turma</code> → <code>:Exame</code>: <code>marcar(data)</code>; depois, <code>:Exame</code> → <code>:Inscricao</code>: <code>registrarNota(nota)</code>.</li>
+  <li><code>:Turma</code>: <code>iniciar()</code> muda a situação para <i>emAndamento</i>; <code>encerrar()</code> para <i>concluida</i>.</li>
+</ul></div></details>
+</div>
+
+</main>
+</div>
+<footer>Site de estudo de Análise e Projeto de Software · enunciados da disciplina (UEM, 2026) · soluções marcadas como <b>Solução proposta</b> foram criadas para este site.</footer>
+</body>
+</html>

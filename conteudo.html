@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conteúdo · Análise e Projeto de Software</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/uml.js"></script>
+<script src="js/site.js" defer></script>
+<script>function S(id, items, w, h) { UML.draw(id, { w: w || 220, h: h || 90, maxw: false, items }); }</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html">APS <span>·</span> Análise e Projeto de Software</a>
+  <nav class="topnav"><a href="index.html">Início</a><a class="active" href="conteudo.html">Conteúdo</a><a href="exercicios.html">Exercícios propostos</a><a href="extras.html">Exercícios extras</a></nav>
+</div></header>
+
+<div class="layout">
+<nav class="toc"><h4>Nesta página</h4><ol></ol></nav>
+<main>
+<h1>Conteúdo da disciplina</h1>
+<p class="lead">Da crise de software à modelagem com UML. Cada diagrama tem definição, tabela de símbolos, exemplo com marcadores numerados e legenda.</p>
+
+<div class="disclaimer">
+  <p><strong>Como ler as origens.</strong> O selo <span class="tag src">Aula 0X</span> indica que o conteúdo vem dos slides ou PDFs da pasta da disciplina. O selo <span class="tag extra">Complemento</span> marca explicações que <b>não estão no material da professora</b> e foram acrescentadas a seu pedido, com base na especificação da UML (OMG) e na bibliografia clássica da área (Booch, Rumbaugh e Jacobson; Pressman). Os exemplos da bilheteria foram traduzidos do inglês.</p>
+</div>
+
+<!-- ===================================================== 1 -->
+<h2 id="software">1. Software e Engenharia de Software <span class="tag src">Aula 01</span></h2>
+
+<h3 id="sw-def">O que é software</h3>
+<div class="cards">
+  <div class="card"><h4>Instruções</h4><p>Programas que, quando executados, produzem a função e o desempenho desejados.</p></div>
+  <div class="card"><h4>Estruturas de dados</h4><p>Possibilitam que os programas manipulem adequadamente a informação.</p></div>
+  <div class="card"><h4>Documentos</h4><p>Descrevem o desenvolvimento, a operação e o uso dos programas.</p></div>
+</div>
+
+<h3 id="sw-car">Características do software</h3>
+<ul>
+  <li>É <b>desenvolvido ou projetado por engenharia</b>, não manufaturado no sentido clássico.</li>
+  <li><b>Não se desgasta, mas se deteriora</b>: cada mudança pode introduzir novos defeitos.</li>
+  <li>A maioria é <b>feita sob medida</b>, em vez de montada a partir de componentes existentes.</li>
+</ul>
+
+<div class="twocol">
+<figure class="diagram"><svg id="f-hw"></svg>
+<figcaption><b>Curva de falhas do hardware</b> (“curva da banheira”): muitas falhas no início (mortalidade infantil), um período estável e, depois, aumento por desgaste físico.</figcaption></figure>
+<figure class="diagram"><svg id="f-sw"></svg>
+<figcaption><b>Curva de falhas do software</b>: na teoria (curva idealizada) as falhas caem e estabilizam. Na prática, cada mudança gera um pico de falhas e o patamar sobe aos poucos: é a <b>deterioração</b>.</figcaption></figure>
+</div>
+<script>
+UML.draw('f-hw', { w: 440, h: 250, items: [
+  { t: 'path', d: 'M50,20 V225 H425', cls: 'stroke' },
+  { t: 'text', x: 56, y: 14, s: 'índice de falhas', anchor: 'start' },
+  { t: 'text', x: 422, y: 240, s: 'tempo', anchor: 'end' },
+  { t: 'path', d: 'M62,40 C80,160 110,190 160,190 L300,190 C345,190 378,160 405,55', cls: 'curve' },
+  { t: 'text', x: 92, y: 62, s: '“mortalidade infantil”', anchor: 'start' },
+  { t: 'text', x: 395, y: 92, s: '“desgaste”', anchor: 'end' }
+]});
+UML.draw('f-sw', { w: 440, h: 250, items: [
+  { t: 'path', d: 'M50,20 V225 H425', cls: 'stroke' },
+  { t: 'text', x: 56, y: 14, s: 'índice de falhas', anchor: 'start' },
+  { t: 'text', x: 422, y: 240, s: 'tempo', anchor: 'end' },
+  { t: 'path', d: 'M62,40 C80,170 110,205 160,205 L415,205', cls: 'curve' },
+  { t: 'path', d: 'M62,40 C80,150 105,170 140,170 L160,170 L168,122 L180,160 L215,155 L223,108 L235,147 L270,140 L278,90 L290,130 L325,125 L333,74 L345,116 L415,110', cls: 'curve2' },
+  { t: 'text', x: 415, y: 218, s: 'curva idealizada', anchor: 'end' },
+  { t: 'text', x: 415, y: 96, s: 'curva real', anchor: 'end' },
+  { t: 'text', x: 200, y: 62, s: 'mudança', anchor: 'middle' },
+  { t: 'path', d: 'M200,72 L220,102', end: 'open' },
+  { t: 'path', d: 'M225,66 L272,86', end: 'open' }
+]});
+</script>
+
+<h3 id="sw-evo">Evolução do software</h3>
+<div class="timeline">
+  <div class="card"><b>1950–1965</b><p>Hardware em contínua mudança e de propósito geral; software como arte “secundária”, específico para cada aplicação, sem métodos sistemáticos e sem documentação.</p></div>
+  <div class="card"><b>1965–1975</b><p>Multiprogramação e sistemas multiusuário, técnicas interativas, tempo real, 1ª geração de SGBDs, software houses. Cresce o número de sistemas e a manutenção fica quase impossível.</p></div>
+  <div class="card"><b>1975–hoje</b><p>Sistemas distribuídos, redes locais e globais, microprocessadores em produtos “inteligentes”, hardware barato e impacto de consumo. É o período da <b>crise de software</b>.</p></div>
+  <div class="card"><b>Hoje</b><p>Persistem: necessidade de software cada vez mais sofisticado; capacidade de construir que não acompanha a demanda; manutenção atrapalhada por projetos ruins.</p></div>
+</div>
+
+<h3 id="sw-crise">Crise de software</h3>
+<div class="def"><p><b>Crise de software</b> refere-se a um conjunto de problemas encontrados no desenvolvimento de software. Os slides também a chamam de <i>aflição crônica</i>, porque é um problema que persiste.</p></div>
+<div class="twocol">
+<div>
+<h4>Problemas</h4>
+<ol>
+  <li><b>Estimativas de prazo e custo imprecisas</b>: “não dedicamos tempo para coletar dados sobre o processo de desenvolvimento”.</li>
+  <li><b>Insatisfação do cliente</b> com o sistema concluído: projetos começam “com um vago indício das exigências do cliente”.</li>
+  <li><b>Software difícil de manter</b>: a manutenção devora o orçamento; facilidade de manutenção não foi tratada como critério.</li>
+</ol>
+</div>
+<div>
+<h4>Causas</h4>
+<ol>
+  <li><b>O próprio caráter do software</b>: elemento lógico, não físico; não se desgasta, mas se deteriora.</li>
+  <li><b>Falhas das pessoas</b>: gerentes sem experiência em software, pouco treinamento formal em novas técnicas, resistência a mudanças.</li>
+  <li><b>Mitos do software</b>: propagaram desinformação e confusão. São de três tipos: administrativos, do cliente e do profissional.</li>
+</ol>
+</div>
+</div>
+<div class="disclaimer"><p><strong>Complemento: exemplos de mitos.</strong> O slide só lista os três tipos de mito. Exemplos clássicos (Pressman):</p>
+<ul>
+  <li><b>Administrativo</b>: “Se estivermos atrasados, basta adicionar mais programadores.”</li>
+  <li><b>Do cliente</b>: “Uma declaração geral dos objetivos basta para começar a programar; os detalhes vêm depois.”</li>
+  <li><b>Do profissional</b>: “Quando o programa funciona, o trabalho acabou.”</li>
+</ul></div>
+
+<h3 id="sw-es">Resposta à crise: Engenharia de Software</h3>
+<div class="def">
+<p><b>Engenharia de software</b> (IEEE): aplicação de uma abordagem <b>sistemática, disciplinada e passível de medição</b> para o desenvolvimento, a operação e a manutenção do software.</p>
+<p><b>Processo de software</b>: a abordagem sistemática que organiza esse trabalho. Abrange três elementos fundamentais: <b>métodos</b>, <b>ferramentas</b> e <b>procedimentos</b>, para projetar, construir e manter grandes sistemas de forma profissional.</p>
+</div>
+
+<!-- ===================================================== 2 -->
+<h2 id="oo">2. Orientação a Objetos <span class="tag src">Aula 02</span></h2>
+
+<h3 id="oo-why">Por que orientação a objetos</h3>
+<p>A <b>modelagem funcional</b> (separando dados e processos) tinha problemas: pouca aproximação com o mundo real (vivemos num mundo de objetos), dados e processos separados, pouca ocultação de informação, falta de tipos abstratos de dados e pouca reutilização.</p>
+<p>A OO começou nas linguagens de programação nos anos 1980 (Simula, Smalltalk, Eiffel, C++, Java) e chegou à análise e ao projeto nos anos 1990. Seus grandes apelos:</p>
+<ul>
+  <li>construir software a partir de <b>componentes existentes</b>, em vez de começar sempre do zero;</li>
+  <li>evoluir entre os estágios do desenvolvimento mantendo <b>consistência entre modelos e conceitos</b>.</li>
+</ul>
+
+<h3 id="oo-obj">Objeto, atributos, estado e operações</h3>
+<div class="def">
+<p><b>Objeto</b>: algo similar a uma instância de uma entidade; uma unidade sobre a qual queremos representar informações no sistema.</p>
+<p><b>Atributos</b>: características do objeto. O conjunto dos valores dos atributos forma o <b>estado</b> do objeto.</p>
+<p><b>Operações</b> (serviços ou métodos): manipulam o estado do objeto. O conjunto das operações é a <b>interface</b>, o único meio de manipular o estado.</p>
+</div>
+<figure class="diagram"><svg id="f-objeto"></svg>
+<figcaption>O objeto José: os atributos (estado) ficam no núcleo, protegidos pelas operações (interface). Para mudar o endereço, outro objeto envia a mensagem <code>AtribuiEndereço</code>; ninguém altera o atributo diretamente.</figcaption></figure>
+<script>
+UML.draw('f-objeto', { w: 600, h: 260, items: [
+  { t: 'path', d: 'M60,130 a110,110 0 1,0 220,0 a110,110 0 1,0 -220,0', cls: 'box' },
+  { t: 'path', d: 'M108,130 a62,62 0 1,0 124,0 a62,62 0 1,0 -124,0', cls: 'boxline' },
+  { t: 'text', x: 170, y: 112, s: 'Nome: José', bold: true },
+  { t: 'text', x: 170, y: 134, s: 'Endereço:' },
+  { t: 'text', x: 170, y: 151, s: 'Av. Colombo, 5790' },
+  { t: 'text', x: 170, y: 40, s: 'RecuperaNome' },
+  { t: 'text', x: 170, y: 57, s: 'AtribuiEndereço' },
+  { t: 'text', x: 170, y: 212, s: 'RecuperaEndereço' },
+  { t: 'text', x: 330, y: 52, s: 'Operações (interface)', anchor: 'start', bold: true },
+  { t: 'path', d: 'M325,52 L262,56', end: 'open' },
+  { t: 'text', x: 330, y: 132, s: 'Atributos (estado)', anchor: 'start', bold: true },
+  { t: 'path', d: 'M325,132 L236,132', end: 'open' },
+  { t: 'text', x: 330, y: 208, s: 'mensagem: AtribuiEndereço(\n"Rua Bento Munhoz, 5")', anchor: 'start' },
+  { t: 'path', d: 'M325,206 L268,188', end: 'filled' }
+]});
+</script>
+<ul>
+  <li><b>Encapsulamento</b> (ocultação de informação): os dados de um objeto não ficam disponíveis diretamente para quem o usa. A única forma de usá-los é pelas operações visíveis na interface, e a implementação dessas operações também fica oculta.</li>
+  <li><b>Independência de dados</b>: a implementação das operações pode mudar sem afetar quem usa o objeto. A interface continua a mesma; só as ações internas mudam.</li>
+</ul>
+
+<h3 id="oo-msg">Comunicação entre objetos</h3>
+<p>Objetos se comunicam por <b>passagem de mensagens</b>: chamar uma operação sobre um objeto. Um sistema OO consiste de vários objetos que se comunicam entre si. A mensagem leva <code>[destino, operação, parâmetros]</code> e pode receber valores de retorno.</p>
+<figure class="diagram"><svg id="f-msg"></svg></figure>
+<script>
+UML.draw('f-msg', { w: 640, h: 150, items: [
+  { t: 'class', id: 'em', x: 30, y: 40, w: 170, name: 'Objeto emissor', attrs: ['atributos'], ops: ['operações'] },
+  { t: 'class', id: 'rc', x: 440, y: 40, w: 170, name: 'Objeto receptor', attrs: ['atributos'], ops: ['operações'] },
+  { t: 'edge', from: 'em', to: 'rc', k: 'nav', fo: [0, -14], to_: [0, -14], label: 'mensagem [destino, operação, parâmetros]' },
+  { t: 'edge', from: 'rc', to: 'em', k: 'dep', fo: [0, 16], to_: [0, 16], label: 'valores de retorno', lo: [0, 14] }
+]});
+</script>
+
+<h3 id="oo-cls">Classes</h3>
+<p>Objetos com características comuns (atributos e operações) são agrupados em categorias chamadas <b>classes</b>. Uma classe é o “molde”; cada objeto é uma instância dela.</p>
+<figure class="diagram"><svg id="f-animais"></svg><figcaption>Classes organizadas em categorias (exemplo do slide).</figcaption></figure>
+<figure class="diagram"><svg id="f-clsobj"></svg><figcaption>Uma classe (<code>Pessoa</code>) e dois objetos dela (<code>Maria</code> e <code>Pedro</code>). O nome do objeto aparece sublinhado.</figcaption></figure>
+<script>
+UML.draw('f-animais', { w: 520, h: 170, items: [
+  { t: 'class', id: 'an', x: 190, y: 20, w: 140, name: 'Animais' },
+  { t: 'class', id: 'ma', x: 20, y: 120, w: 140, name: 'Mamíferos' },
+  { t: 'class', id: 're', x: 190, y: 120, w: 140, name: 'Répteis' },
+  { t: 'class', id: 'ov', x: 360, y: 120, w: 140, name: 'Ovíparos' },
+  { t: 'edge', from: 'ma', to: 'an', k: 'gen', pts: [[90, 85], [260, 85]] },
+  { t: 'edge', from: 're', to: 'an', k: 'gen' },
+  { t: 'edge', from: 'ov', to: 'an', k: 'gen', pts: [[430, 85], [260, 85]] }
+]});
+UML.draw('f-clsobj', { w: 540, h: 210, items: [
+  { t: 'class', id: 'p', x: 20, y: 60, w: 160, name: 'Pessoa', attrs: ['- nome : String', '- idade : int'], ops: ['+ recuperaNome()'] },
+  { t: 'obj', id: 'm', x: 330, y: 20, w: 180, name: 'Maria : Pessoa', vals: ['nome = "Maria"', 'idade = 21'] },
+  { t: 'obj', id: 'pe', x: 330, y: 120, w: 180, name: 'Pedro : Pessoa', vals: ['nome = "Pedro"', 'idade = 34'] },
+  { t: 'edge', from: 'm', to: 'p', k: 'dep', label: 'instância de' },
+  { t: 'edge', from: 'pe', to: 'p', k: 'dep', label: 'instância de', lo: [0, 14] }
+]});
+</script>
+
+<h3 id="oo-rel">Relacionamento entre classes e reutilização</h3>
+<p>Classes se relacionam. No exemplo do slide, uma <code>Biblioteca</code> registra vários <code>Emprestador</code>es e armazena vários <code>Livro</code>s. Como os objetos encapsulam dados e operações, a classe <code>Livro</code> pode ser <b>reutilizada</b> em outro sistema, por exemplo de venda de livros.</p>
+<figure class="diagram"><svg id="f-bib"></svg><figcaption>Exemplo da Aula 02. <code>-</code> = atributo privado; <code>+</code> = operação pública; <code>1</code> e <code>*</code> = multiplicidades (veja a seção de classes).</figcaption></figure>
+<script>
+UML.draw('f-bib', { w: 760, h: 400, items: [
+  { t: 'class', id: 'b', x: 30, y: 30, w: 200, name: 'Biblioteca', attrs: ['- Nome', '- Endereço', '- Número_estante'], ops: ['+ Recupera_Nome()', '+ Recupera_Endereço()', '+ AtrNum_Estante()'] },
+  { t: 'class', id: 'e', x: 520, y: 20, w: 210, name: 'Emprestador', attrs: ['- Num_Carteira', '- Nome', '- Endereço', '- Data_Nasc', '- Num_Livro_Emp'], ops: ['+ Recupera_Nome()', '+ Recupera_DatNasc()', '+ Recupera_Endereço()', '+ AtrEndereço()', '+ AtrNumLivrosEmp()'] },
+  { t: 'class', id: 'l', x: 30, y: 215, w: 200, name: 'Livro', attrs: ['- NumCatalogo', '- Autor', '- Título', '- ISBN'], ops: ['+ Recupera_NumCat()', '+ Recupera_Autor()', '+ Recupera_Título()', '+ AtrNumCat()'] },
+  { t: 'edge', from: 'b', to: 'e', label: 'Registra', m1: '1', m2: '*' },
+  { t: 'edge', from: 'b', to: 'l', label: 'Armazena', m1: '1', m2: '*', lo: [36, 0] }
+]});
+</script>
+
+<h3 id="oo-her">Herança</h3>
+<p>Classes com atributos e operações iguais podem ser agrupadas em <b>hierarquias</b>. A <b>superclasse</b> reúne o que é comum; as <b>subclasses</b> herdam tudo e acrescentam o que é específico. A herança reduz muito as repetições nos projetos e programas e é uma das principais vantagens da OO.</p>
+<figure class="diagram"><svg id="f-her"></svg><figcaption>A seta de triângulo vazado aponta da subclasse para a superclasse. <code>Professor</code> também tem <code>Nome</code>, <code>Endereço</code> e <code>DataNasc</code>, herdados de <code>Pessoa</code>.</figcaption></figure>
+<script>
+UML.draw('f-her', { w: 640, h: 250, items: [
+  { t: 'class', id: 'p', x: 240, y: 20, w: 160, name: 'Pessoa', attrs: ['- Nome', '- Endereço', '- DataNasc'], ops: [] },
+  { t: 'class', id: 'pr', x: 30, y: 170, w: 160, name: 'Professor', attrs: ['- Departamento'], ops: [] },
+  { t: 'class', id: 'f', x: 240, y: 170, w: 160, name: 'Funcionário', attrs: ['- Setor'], ops: [] },
+  { t: 'class', id: 'a', x: 450, y: 170, w: 160, name: 'Aluno', attrs: ['- RA'], ops: [] },
+  { t: 'text', x: 410, y: 40, s: 'superclasse', anchor: 'start', italic: true },
+  { t: 'text', x: 620, y: 240, s: 'subclasses', anchor: 'end', italic: true },
+  { t: 'edge', from: 'pr', to: 'p', k: 'gen', pts: [[110, 140], [320, 140]] },
+  { t: 'edge', from: 'f', to: 'p', k: 'gen' },
+  { t: 'edge', from: 'a', to: 'p', k: 'gen', pts: [[530, 140], [320, 140]] }
+]});
+</script>
+
+<h3 id="oo-poli">Polimorfismo</h3>
+<p><b>Polimorfismo</b> é a aplicação da mesma operação a diferentes tipos de objetos. No slide: o <code>writeln</code> do Pascal imprime qualquer tipo de parâmetro, e a operação <code>draw()</code> existe em <code>Gráfico</code> e em cada tipo de gráfico, cada um desenhando-se do seu jeito.</p>
+<figure class="diagram"><svg id="f-poli"></svg></figure>
+<script>
+UML.draw('f-poli', { w: 560, h: 200, items: [
+  { t: 'class', id: 'g', x: 200, y: 20, w: 160, name: 'Gráfico', attrs: [], ops: ['+ draw()'] },
+  { t: 'class', id: 'l', x: 20, y: 140, w: 150, name: 'Linha', attrs: [], ops: ['+ draw()'] },
+  { t: 'class', id: 't', x: 205, y: 140, w: 150, name: 'Torta', attrs: [], ops: ['+ draw()'] },
+  { t: 'class', id: 'h', x: 390, y: 140, w: 150, name: 'Histograma', attrs: [], ops: ['+ draw()'] },
+  { t: 'edge', from: 'l', to: 'g', k: 'gen', pts: [[95, 115], [280, 115]] },
+  { t: 'edge', from: 't', to: 'g', k: 'gen' },
+  { t: 'edge', from: 'h', to: 'g', k: 'gen', pts: [[465, 115], [280, 115]] }
+]});
+</script>
+<div class="disclaimer"><p><strong>Complemento: sobrecarga × sobrescrita.</strong> O slide diz que <code>draw()</code> é <i>overloaded</i>. Na terminologia mais usada hoje, quando cada subclasse redefine uma operação herdada com a mesma assinatura, isso se chama <b>sobrescrita</b> (<i>overriding</i>). <b>Sobrecarga</b> (<i>overloading</i>) é ter operações com o mesmo nome e parâmetros diferentes, mais próximo do exemplo do <code>writeln</code>. As duas são formas de polimorfismo.</p></div>
+
+<!-- ===================================================== 3 -->
+<h2 id="uml">3. Visão geral da UML <span class="tag src">Aulas 02 e 03</span></h2>
+<div class="def">
+<p>A <b>UML (Unified Modeling Language)</b> não é uma linguagem de programação. É uma <b>linguagem visual de modelagem</b> para especificar, visualizar, construir e documentar artefatos de software orientados a objetos. Serve para entender, projetar, navegar, configurar, manter e controlar informações sobre um sistema.</p>
+</div>
+<ul>
+  <li><b>Propósito geral</b>: não está presa a uma etapa (análise, projeto, implementação, testes), a um processo (cascata, incremental, Processo Unificado) nem a uma linguagem de programação.</li>
+  <li><b>Origem</b>: unificação dos métodos <b>Booch</b> (Grady Booch), <b>OMT</b> (Object Modeling Technique, Rumbaugh) e <b>OOSE</b> (Object-Oriented Software Engineering, Jacobson). Surgiu para consolidar notações de vários métodos (OMT, Booch, Jacobson, Fusion).</li>
+</ul>
+<h3 id="uml-hist">Histórico</h3>
+<div class="timeline">
+  <div class="card"><b>Out/1995</b><p>Unified Method 0.8 (Booch + OMT; outras metodologias e OOSE em seguida)</p></div>
+  <div class="card"><b>Jun/1996</b><p>UML 0.9</p></div>
+  <div class="card"><b>Jan/1997</b><p>UML 1.0, submetida à OMG</p></div>
+  <div class="card"><b>Jul/1997</b><p>UML 1.1</p></div>
+  <div class="card"><b>1999</b><p>UML 1.4 (versão citada no slide)</p></div>
+  <div class="card"><b>UML 2.0</b><p>Revisão maior, base dos diagramas atuais</p></div>
+</div>
+
+<h3 id="uml-persp">Perspectivas e áreas</h3>
+<div class="twocol">
+<div>
+<h4>Três perspectivas <span class="tag src">Aula 03</span></h4>
+<table>
+<tr><th>Perspectiva</th><th>Diagrama principal</th></tr>
+<tr><td><b>Dados</b> (estrutural)</td><td>Diagrama de Classes</td></tr>
+<tr><td><b>Operações</b> (funcional)</td><td>Diagrama de Casos de Uso</td></tr>
+<tr><td><b>Eventos</b> (temporal)</td><td>Sequência, Atividades, Transição de Estados</td></tr>
+</table>
+</div>
+<div>
+<h4>Áreas principais <span class="tag src">Aula 02</span></h4>
+<table>
+<tr><th>Área</th><th>Descreve</th></tr>
+<tr><td><b>Estrutural</b></td><td>as “coisas” do sistema e seus relacionamentos</td></tr>
+<tr><td><b>Dinâmica</b></td><td>o comportamento do sistema no tempo</td></tr>
+<tr><td><b>Física</b></td><td>recursos computacionais e alocação de artefatos neles</td></tr>
+<tr><td><b>Gerenciamento de modelo</b></td><td>organização dos modelos em unidades hierárquicas</td></tr>
+</table>
+</div>
+</div>
+
+<h3 id="uml-diag">Diagramas</h3>
+<p>Um diagrama é a representação gráfica de um conjunto de elementos do sistema. Cada diagrama enfoca um aspecto distinto do problema e exige um exercício de abstração diferente. Segundo a Aula 03, a UML 2.0 tem 8 diagramas:</p>
+<table>
+<tr><th>Modelos estáticos</th><th>Modelos dinâmicos</th></tr>
+<tr><td>Casos de uso · Componentes · Implantação · Classes</td><td>Atividades · Estados · Sequência · Colaboração (comunicação)</td></tr>
+</table>
+<div class="disclaimer"><p><strong>Complemento.</strong> A especificação oficial da UML 2.x (OMG) organiza <b>14 tipos</b> de diagrama: 7 de estrutura (classes, objetos, pacotes, componentes, implantação, estrutura composta, perfil) e 7 de comportamento (casos de uso, atividades, máquina de estados, sequência, comunicação, visão geral de interação, tempo). O “diagrama de colaboração” da UML 1 foi renomeado para <b>diagrama de comunicação</b> na UML 2. A lista de 8 dos slides reúne os mais usados, e este site segue a lista dos slides mais objetos e pacotes, que aparecem nos exemplos da Aula 02.</p></div>
+
+<h4>Mapa: qual diagrama responde a qual pergunta</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Visão (Aula 02)</th><th>Diagrama</th><th>Pergunta que responde</th><th>Seção</th></tr>
+<tr><td>Casos de uso</td><td>Casos de uso + descrição</td><td>O que o sistema faz e para quem?</td><td><a href="#casos-de-uso">4</a>, <a href="#descricao-cu">5</a></td></tr>
+<tr><td>Estática</td><td>Classes</td><td>Quais informações existem e como se relacionam?</td><td><a href="#classes">6</a></td></tr>
+<tr><td>Estática</td><td>Objetos</td><td>Como ficam os dados num instante concreto?</td><td><a href="#objetos">7</a></td></tr>
+<tr><td>Análise (Aula 04)</td><td>Classes de análise</td><td>Quem faz a interface, quem controla e quem guarda os dados de um caso de uso?</td><td><a href="#analise">8</a></td></tr>
+<tr><td>Interação</td><td>Comunicação</td><td>Quais objetos colaboram e por quais vínculos?</td><td><a href="#comunicacao">9</a></td></tr>
+<tr><td>Interação</td><td>Sequência</td><td>Em que ordem no tempo as mensagens acontecem?</td><td><a href="#sequencia">10</a></td></tr>
+<tr><td>Máquina de estados</td><td>Estados</td><td>Por quais situações um objeto passa ao longo da vida?</td><td><a href="#estados">11</a></td></tr>
+<tr><td>Atividades</td><td>Atividades</td><td>Qual o fluxo de trabalho, com decisões e paralelismo?</td><td><a href="#atividades">12</a></td></tr>
+<tr><td>Projeto</td><td>Componentes</td><td>Em que partes substituíveis o software se divide?</td><td><a href="#componentes">13</a></td></tr>
+<tr><td>Instalação</td><td>Implantação</td><td>Em quais máquinas cada artefato roda?</td><td><a href="#implantacao">14</a></td></tr>
+<tr><td>Gerenciamento de modelos</td><td>Pacotes</td><td>Como o modelo está organizado e quem depende de quem?</td><td><a href="#pacotes">15</a></td></tr>
+</table></div>
+
+<!-- ===================================================== 4 -->
+<h2 id="casos-de-uso">4. Diagrama de Casos de Uso <span class="tag src">Aulas 02 e 03</span></h2>
+<div class="def">
+<p>Representa <b>todas as funções esperadas do sistema, sem dizer como serão executadas</b>. Mostra o relacionamento entre os <b>atores</b> e os <b>casos de uso</b> de um sistema.</p>
+<p><b>Caso de uso</b>: uma funcionalidade do sistema; o conjunto de interações entre o sistema e o(s) ator(es) para alcançar um objetivo. É sempre iniciado pelo estímulo de um ator; ocasionalmente outros atores participam.</p>
+<p><b>Ator</b>: agente externo (um usuário ou outro sistema) que interage com o sistema: estimula-o com eventos de entrada ou recebe alguma saída dele.</p>
+</div>
+
+<h3 id="uc-sim">Símbolos e convenções</h3>
+<div class="symbols">
+  <div class="sym"><svg id="s-ator"></svg><b>Ator</b><span>Boneco com o nome abaixo. Representa um papel, não uma pessoa específica.</span></div>
+  <div class="sym"><svg id="s-uc"></svg><b>Caso de uso</b><span>Elipse com o nome. Use verbo no infinitivo + complemento.</span></div>
+  <div class="sym"><svg id="s-com"></svg><b>Comunicação (associação)</b><span>Linha simples. Só existe entre ator e caso de uso.</span></div>
+  <div class="sym"><svg id="s-inc"></svg><b>Inclusão «include»</b><span>Tracejada com seta. A sempre executa B (A precisa de B).</span></div>
+  <div class="sym"><svg id="s-ext"></svg><b>Extensão «extend»</b><span>Tracejada com seta. Comportamento opcional que estende um caso base.</span></div>
+  <div class="sym"><svg id="s-gen"></svg><b>Generalização</b><span>Linha com triângulo vazado no pai. Vale entre atores e entre casos de uso.</span></div>
+  <div class="sym"><svg id="s-fro"></svg><b>Fronteira do sistema (subject)</b><span>Retângulo com o nome do sistema. Casos de uso dentro, atores fora.</span></div>
+</div>
+<script>
+S('s-ator', [{ t: 'actor', x: 110, y: 6, name: 'Cliente' }], 220, 80);
+S('s-uc', [{ t: 'uc', x: 110, y: 40, w: 160, h: 46, name: 'Emitir boleto' }], 220, 80);
+S('s-com', [{ t: 'actor', id: 'a', x: 32, y: 6, name: '' }, { t: 'uc', id: 'u', x: 150, y: 34, w: 120, h: 38, name: 'Caso de uso' }, { t: 'edge', from: 'a', to: 'u' }], 220, 80);
+S('s-inc', [{ t: 'uc', id: 'a', x: 52, y: 52, w: 84, h: 34, name: 'A' }, { t: 'uc', id: 'b', x: 168, y: 52, w: 84, h: 34, name: 'B' }, { t: 'edge', from: 'a', to: 'b', k: 'include', lo: [0, -26] }], 220, 80);
+S('s-ext', [{ t: 'uc', id: 'a', x: 52, y: 52, w: 84, h: 34, name: 'Base' }, { t: 'uc', id: 'b', x: 168, y: 52, w: 84, h: 34, name: 'Extensão' }, { t: 'edge', from: 'b', to: 'a', k: 'extend', lo: [0, -26] }], 220, 80);
+S('s-gen', [{ t: 'uc', id: 'p', x: 110, y: 22, w: 100, h: 30, name: 'Pai' }, { t: 'uc', id: 'f', x: 110, y: 74, w: 100, h: 30, name: 'Filho' }, { t: 'edge', from: 'f', to: 'p', k: 'gen' }], 220, 92);
+S('s-fro', [{ t: 'boundary', x: 50, y: 6, w: 160, h: 78, name: 'Sistema' }, { t: 'uc', id: 'u', x: 130, y: 58, w: 110, h: 30, name: 'Caso de uso' }, { t: 'actor', id: 'a', x: 20, y: 18, name: '' }, { t: 'edge', from: 'a', to: 'u' }], 220, 90);
+</script>
+
+<h3 id="uc-ex1">Exemplo básico, com legenda</h3>
+<figure class="diagram"><svg id="f-uc1"></svg>
+<ol class="legend">
+  <li><b>Ator</b>: o Vendedor, agente externo que inicia os casos de uso.</li>
+  <li><b>Relacionamento de comunicação</b>: liga o ator aos casos de uso de que participa.</li>
+  <li><b>Casos de uso</b>: as funcionalidades oferecidas (Registrar Produtos, Registrar Vendas).</li>
+</ol></figure>
+<script>
+UML.draw('f-uc1', { w: 620, h: 250, items: [
+  { t: 'actor', id: 'v', x: 130, y: 90, name: 'Vendedor' },
+  { t: 'uc', id: 'rp', x: 410, y: 70, w: 180, h: 50, name: 'Registrar Produtos' },
+  { t: 'uc', id: 'rv', x: 410, y: 190, w: 180, h: 50, name: 'Registrar Vendas' },
+  { t: 'edge', from: 'v', to: 'rp' }, { t: 'edge', from: 'v', to: 'rv' },
+  { t: 'callout', x: 98, y: 92, n: 1 }, { t: 'callout', x: 262, y: 104, n: 2 }, { t: 'callout', x: 515, y: 50, n: 3 }
+]});
+</script>
+
+<h3 id="uc-id">Como identificar casos de uso</h3>
+<div class="twocol">
+<div class="card"><h4>A partir dos atores</h4><ol><li>Identifique os atores relacionados com o sistema.</li><li>Para cada ator, identifique os processos que ele inicia ou de que participa.</li></ol></div>
+<div class="card"><h4>A partir dos eventos</h4><ol><li>Identifique os eventos externos aos quais o sistema deve responder.</li><li>Relacione os eventos com atores e casos de uso.</li></ol></div>
+</div>
+
+<h3 id="uc-rel">Relacionamentos</h3>
+<ul>
+  <li><b>Comunicação</b> (<i>communicates</i>): mostra quais atores estão ligados a quais casos de uso. Existe <b>somente entre atores e casos de uso</b>. Arco simples.</li>
+  <li><b>Inclusão</b> («include»): uma instância de A <b>usa</b> o comportamento de B; A inclui (precisa de, é composto de) B. Serve para capturar um cenário <b>comum a vários casos de uso</b> num caso de uso separado, evitando repetir os mesmos passos em várias descrições.</li>
+  <li><b>Extensão</b> («extend»): descreve um cenário <b>opcional</b>; o comportamento extra só acontece em certas condições.</li>
+  <li><b>Generalização entre atores</b>: define grupos gerais de atores e os especializa. O ator filho pode fazer tudo o que o pai faz.</li>
+  <li><b>Generalização entre casos de uso</b>: o filho herda as características do pai e pode sobrescrever o comportamento dele.</li>
+</ul>
+<h4>Quadro geral <span class="tag src">Aula 03</span></h4>
+<table>
+<tr><th></th><th>Comunicação</th><th>Inclusão</th><th>Extensão</th></tr>
+<tr><td><b>Caso de uso e caso de uso</b></td><td></td><td>X</td><td>X</td></tr>
+<tr><td><b>Ator e ator</b></td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td><b>Caso de uso e ator</b></td><td>X</td><td></td><td></td></tr>
+</table>
+<p>A generalização (Aula 03, slides 20 e 21) pode ligar ator com ator ou caso de uso com caso de uso.</p>
+<div class="disclaimer"><p><strong>Complemento: direção das setas.</strong> No «include», a seta sai do caso de uso base e aponta para o incluído (A → B: A usa B). No «extend», pela notação padrão da UML, a seta sai do caso de uso <b>que estende</b> (o opcional) e aponta para o <b>caso base</b>. É assim nos exemplos dos slides (bilheteria e locadora: <i>Manter Clientes</i> estende <i>Efetuar Locações</i>). Um teste rápido: o caso base precisa fazer sentido sozinho, sem a extensão; já com o «include», o caso base fica incompleto sem o incluído.</p></div>
+
+<figure class="diagram"><svg id="f-uc4"></svg><figcaption>Generalização entre atores: todo Cliente Comercial é um Cliente.</figcaption></figure>
+<figure class="diagram"><svg id="f-uc5"></svg><figcaption>Generalização entre casos de uso: duas formas de validar o usuário.</figcaption></figure>
+<script>
+UML.draw('f-uc4', { w: 560, h: 230, items: [
+  { t: 'actor', id: 'c', x: 280, y: 10, name: 'Cliente' },
+  { t: 'actor', id: 'cc', x: 100, y: 140, name: 'Cliente Comercial' },
+  { t: 'actor', id: 'ci', x: 280, y: 140, name: 'Cliente Industrial' },
+  { t: 'actor', id: 'cp', x: 460, y: 140, name: 'Cliente Pessoa Física' },
+  { t: 'edge', from: 'cc', to: 'c', k: 'gen', pts: [[100, 112], [280, 112]] },
+  { t: 'edge', from: 'ci', to: 'c', k: 'gen' },
+  { t: 'edge', from: 'cp', to: 'c', k: 'gen', pts: [[460, 112], [280, 112]] }
+]});
+UML.draw('f-uc5', { w: 520, h: 230, items: [
+  { t: 'uc', id: 'vu', x: 260, y: 50, w: 170, h: 48, name: 'Validar Usuário' },
+  { t: 'uc', id: 'vr', x: 140, y: 175, w: 160, h: 48, name: 'Verificar retina' },
+  { t: 'uc', id: 'vs', x: 380, y: 175, w: 160, h: 48, name: 'Verificar senha' },
+  { t: 'edge', from: 'vr', to: 'vu', k: 'gen' }, { t: 'edge', from: 'vs', to: 'vu', k: 'gen' }
+]});
+</script>
+
+<h3 id="uc-ex2">Exemplo com inclusão, extensão e generalização</h3>
+<figure class="diagram"><svg id="f-uc2"></svg>
+<figcaption>Traduzido do exemplo da Aula 02 (<i>Place Order</i>).</figcaption>
+<ol class="legend">
+  <li><b>Caso de uso base</b>: Fazer Pedido, o objetivo principal.</li>
+  <li><b>Caso de uso de extensão</b>: Solicitar Catálogo acontece só às vezes, durante o pedido.</li>
+  <li><b>Casos de uso incluídos</b>: sempre executados como parte de Fazer Pedido.</li>
+  <li><b>Caso de uso pai</b>: Combinar Pagamento é a forma geral.</li>
+  <li><b>Casos de uso filhos</b>: formas específicas de pagar.</li>
+</ol></figure>
+<script>
+UML.draw('f-uc2', { w: 780, h: 380, items: [
+  { t: 'uc', id: 'po', x: 330, y: 60, w: 160, h: 50, name: 'Fazer Pedido' },
+  { t: 'uc', id: 'rc', x: 620, y: 60, w: 170, h: 50, name: 'Solicitar Catálogo' },
+  { t: 'uc', id: 'sd', x: 120, y: 200, w: 190, h: 54, name: 'Fornecer Dados\ndo Cliente' },
+  { t: 'uc', id: 'op', x: 330, y: 200, w: 150, h: 50, name: 'Pedir Produto' },
+  { t: 'uc', id: 'ap', x: 550, y: 200, w: 180, h: 50, name: 'Combinar Pagamento' },
+  { t: 'uc', id: 'pc', x: 450, y: 330, w: 150, h: 46, name: 'Pagar à Vista' },
+  { t: 'uc', id: 'ac', x: 660, y: 330, w: 170, h: 46, name: 'Pagar no Crédito' },
+  { t: 'edge', from: 'rc', to: 'po', k: 'extend' },
+  { t: 'edge', from: 'po', to: 'sd', k: 'include', lo: [-30, -4] },
+  { t: 'edge', from: 'po', to: 'op', k: 'include', lo: [36, 0] },
+  { t: 'edge', from: 'po', to: 'ap', k: 'include', lo: [30, -4] },
+  { t: 'edge', from: 'pc', to: 'ap', k: 'gen' }, { t: 'edge', from: 'ac', to: 'ap', k: 'gen' },
+  { t: 'callout', x: 232, y: 44, n: 1 }, { t: 'callout', x: 720, y: 36, n: 2 },
+  { t: 'callout', x: 34, y: 166, n: 3 }, { t: 'callout', x: 412, y: 220, n: 3 },
+  { t: 'callout', x: 660, y: 178, n: 4 }, { t: 'callout', x: 362, y: 330, n: 5 }, { t: 'callout', x: 758, y: 330, n: 5 }
+]});
+</script>
+
+<h3 id="uc-ex3">Exemplo da bilheteria, com fronteira do sistema</h3>
+<figure class="diagram"><svg id="f-uc3"></svg>
+<figcaption>Traduzido do exemplo da Aula 02 (<i>Box Office</i>).</figcaption>
+<ol class="legend">
+  <li><b>Fronteira do sistema (subject)</b>: tudo o que está dentro é responsabilidade da Bilheteria.</li>
+  <li><b>Ator</b>: pode ser um equipamento (Quiosque) ou outro sistema (Serviço de cartão).</li>
+  <li><b>Caso de uso</b> dentro da fronteira.</li>
+  <li><b>Relacionamento «include»</b>: as duas compras sempre efetuam a cobrança, que fica escrita uma única vez.</li>
+</ol></figure>
+<script>
+UML.draw('f-uc3', { w: 760, h: 420, items: [
+  { t: 'boundary', x: 230, y: 20, w: 290, h: 385, name: 'Bilheteria' },
+  { t: 'uc', id: 'bt', x: 330, y: 95, w: 160, h: 48, name: 'Comprar ingressos' },
+  { t: 'uc', id: 'bs', x: 430, y: 185, w: 160, h: 48, name: 'Comprar assinatura' },
+  { t: 'uc', id: 'mc', x: 330, y: 275, w: 150, h: 48, name: 'Efetuar cobrança' },
+  { t: 'uc', id: 'ss', x: 390, y: 360, w: 150, h: 44, name: 'Pesquisar vendas' },
+  { t: 'actor', id: 'k', x: 110, y: 140, name: 'Quiosque' },
+  { t: 'actor', id: 'c', x: 650, y: 50, name: 'Atendente' },
+  { t: 'actor', id: 'cc', x: 650, y: 200, name: 'Serviço de cartão' },
+  { t: 'actor', id: 's', x: 650, y: 315, name: 'Supervisor' },
+  { t: 'edge', from: 'k', to: 'bt' }, { t: 'edge', from: 'c', to: 'bt' }, { t: 'edge', from: 'c', to: 'bs' },
+  { t: 'edge', from: 'cc', to: 'mc' }, { t: 'edge', from: 's', to: 'ss' },
+  { t: 'edge', from: 'bt', to: 'mc', k: 'include', lo: [-38, 0] },
+  { t: 'edge', from: 'bs', to: 'mc', k: 'include', lo: [44, 4] },
+  { t: 'callout', x: 248, y: 36, n: 1 }, { t: 'callout', x: 80, y: 148, n: 2 },
+  { t: 'callout', x: 430, y: 68, n: 3 }, { t: 'callout', x: 262, y: 190, n: 4 }
+]});
+</script>
+<p>O estudo de caso completo da <b>Locadora de Veículos</b> (Aula 03) está em <a href="exercicios.html#locadora">Exercícios propostos</a>, com diagrama e descrições.</p>
+
+<div class="disclaimer"><p><strong>Complemento: erros comuns.</strong></p>
+<ul>
+  <li>Transformar passos em casos de uso (“Clicar em salvar”, “Digitar CPF”). Caso de uso é um <b>objetivo</b> do ator, não um passo de tela.</li>
+  <li>Desenhar o próprio sistema como ator, ou ligar ator com ator por linha de comunicação.</li>
+  <li>Usar «include» para algo opcional, ou «extend» para algo que sempre acontece.</li>
+  <li>Usar setas entre casos de uso para indicar ordem de execução: o diagrama de casos de uso <b>não mostra sequência</b>.</li>
+</ul></div>
+
+<!-- ===================================================== 5 -->
+<h2 id="descricao-cu">5. Descrição de Casos de Uso <span class="tag src">Aula 03 · Modelo-CasosUso</span></h2>
+<p>A UML não impõe um modelo textual para especificar casos de uso (ela não usa modelos textuais), mas é necessário descrever o funcionamento de cada um. Independentemente do processo adotado, toda especificação deve ter <b>pelo menos o fluxo normal e os fluxos alternativos</b>. O modelo usado na disciplina é este:</p>
+
+<h3 id="desc-modelo">Anatomia do modelo</h3>
+<div class="tbl-wrap"><table class="uc">
+<tr><td colspan="2"><span class="num">1</span><b>Nome do Caso de Uso:</b> <span class="blank">verbo no infinitivo + objeto</span></td></tr>
+<tr><td colspan="2"><span class="num">2</span><b>Descrição:</b> <span class="blank">objetivo em uma frase</span></td></tr>
+<tr><td colspan="2"><span class="num">3</span><b>Ator(es) envolvido(s):</b> <span class="blank">nome (iniciador)</span></td></tr>
+<tr><th colspan="2" class="sec"><span class="num">4</span>Curso Normal</th></tr>
+<tr><th>Ator</th><th>Sistema</th></tr>
+<tr><td><span class="num">5</span>1. O caso de uso é iniciado quando o ator…</td><td>2. O sistema apresenta…</td></tr>
+<tr><td>3. O ator…</td><td>4. O sistema valida…</td></tr>
+<tr><td></td><td>5. O sistema… <span class="num">6</span>Neste momento, este caso de uso é encerrado.</td></tr>
+<tr><th colspan="2" class="sec"><span class="num">7</span>Curso Alternativo</th></tr>
+<tr><td colspan="2"><span class="num">8</span>4. <span class="blank">se a validação falhar, o sistema exibe a mensagem “…”</span></td></tr>
+</table></div>
+<ol class="legend">
+  <li><b>Nome</b>: o mesmo da elipse no diagrama.</li>
+  <li><b>Descrição</b>: o que o caso de uso permite fazer.</li>
+  <li><b>Atores</b>: quem participa; marque quem inicia (iniciador).</li>
+  <li><b>Curso normal</b>: o caminho principal, em que tudo dá certo.</li>
+  <li><b>Duas colunas, passos numerados em sequência</b>: ações do ator à esquerda, respostas do sistema à direita, alternando.</li>
+  <li><b>Encerramento explícito</b>: o último passo diz que o caso de uso termina.</li>
+  <li><b>Curso alternativo</b>: desvios (erros, exceções, escolhas).</li>
+  <li><b>Número do passo de origem</b>: o curso alternativo começa com o número do passo do curso normal em que o desvio acontece (aqui, o passo 4).</li>
+</ol>
+
+<h3 id="desc-ex">Exemplos da Locadora</h3>
+<div class="tbl-wrap"><table class="uc">
+<tr><td colspan="2"><b>Nome do Caso de Uso:</b> Manter Carros</td></tr>
+<tr><td colspan="2"><b>Descrição:</b> Este caso de uso permite o cadastro (inclusão) de veículos na locadora.</td></tr>
+<tr><td colspan="2"><b>Ator(es) envolvido(s):</b> Funcionário (iniciador)</td></tr>
+<tr><th colspan="2" class="sec">Curso Normal</th></tr>
+<tr><th>Ator</th><th>Sistema</th></tr>
+<tr><td>1. O caso de uso é iniciado quando o funcionário clica no botão Cadastrar Carro.</td><td>2. O sistema apresenta janela com os campos: nro placa do carro, tipo, modelo, ano, cor, chassis, quilometragem e valor do aluguel.</td></tr>
+<tr><td>3. O funcionário preenche os campos e clica no botão Cadastrar Carro.</td><td>4. O sistema valida as informações preenchidas pelo funcionário.</td></tr>
+<tr><td></td><td>5. O sistema cadastra o veículo e volta para a tela inicial. Neste momento, este caso de uso é encerrado.</td></tr>
+<tr><th colspan="2" class="sec">Curso Alternativo</th></tr>
+<tr><td colspan="2">4. Os campos devem estar preenchidos e de acordo com o domínio do atributo. Se houver problemas no preenchimento do formulário, o sistema exibe a mensagem de erro: “Existem dados inválidos no formulário, ou algum campo não foi preenchido”.</td></tr>
+<tr><td colspan="2">5. Caso o veículo já se encontre cadastrado, a mensagem “Este veículo já possui cadastro, se quiser escolha as opções Alterar, Consultar ou Excluir.” é apresentada.</td></tr>
+</table></div>
+
+<div class="tbl-wrap"><table class="uc">
+<tr><td colspan="2"><b>Nome do Caso de Uso:</b> Baixar Locações</td></tr>
+<tr><td colspan="2"><b>Descrição:</b> Este caso de uso permite dar baixa no aluguel de um veículo locado na locadora.</td></tr>
+<tr><td colspan="2"><b>Ator(es) envolvido(s):</b> Funcionário</td></tr>
+<tr><th colspan="2" class="sec">Curso Normal</th></tr>
+<tr><th>Ator</th><th>Sistema</th></tr>
+<tr><td>1. O cliente solicita a devolução de um carro, então o funcionário clica no botão Baixar Locações e o caso de uso é iniciado.</td><td>2. O sistema apresenta uma janela com o campo de identificação do cliente.</td></tr>
+<tr><td>3. O funcionário preenche o campo RG do cliente e clica no botão avançar.</td><td>4. O sistema verifica se existem locações associadas a este cliente.</td></tr>
+<tr><td></td><td>5. O sistema exibe uma janela com todas as locações em aberto (ou seja, ainda não finalizadas) associadas ao cliente.</td></tr>
+<tr><td>6. O funcionário seleciona a locação em que será dado baixa e clica no botão Salvar.</td><td>7. O sistema atualiza a data de devolução bem como o valor pago no aluguel. Neste momento, este caso de uso é encerrado.</td></tr>
+<tr><th colspan="2" class="sec">Curso Alternativo</th></tr>
+<tr><td colspan="2">4. Caso não existam locações associadas ao cliente, o sistema exibe a mensagem: “Não existem locações associadas a este cliente”.</td></tr>
+</table></div>
+<div class="tip"><p><b>Repare:</b> “Manter” no nome costuma agrupar incluir, alterar, consultar e excluir. A descrição do slide detalha só a inclusão; uma descrição completa teria um curso para cada operação, ou cursos alternativos para cada uma.</p></div>
+<div class="disclaimer"><p><strong>Complemento: boas práticas.</strong> Escreva cada passo como uma frase com sujeito (“O funcionário…”, “O sistema…”); descreva <b>o que</b> acontece, não detalhes de implementação; cada validação do curso normal costuma gerar ao menos um curso alternativo; mensagens de erro vão entre aspas, como no modelo. Outros modelos (fora da disciplina) acrescentam pré-condições e pós-condições.</p></div>
+
+<!-- ===================================================== 6 -->
+<h2 id="classes">6. Diagrama de Classes <span class="tag src">Aula 02</span></h2>
+<p>É o principal diagrama da <b>visão estática</b>: mostra as classes do sistema, seus atributos, operações e os relacionamentos entre elas. Responde à perspectiva de <b>dados</b>.</p>
+
+<h3 id="cls-rep">Representação de uma classe</h3>
+<figure class="diagram"><svg id="f-cls1"></svg>
+<figcaption>Traduzido do exemplo da Aula 02 (<i>Subscription</i>).</figcaption>
+<ol class="legend">
+  <li><b>Nome da classe</b>: compartimento superior, em negrito. Em itálico, indica classe abstrata.</li>
+  <li><b>Atributos</b>: compartimento do meio, no formato <code>visibilidade nome : Tipo</code>.</li>
+  <li><b>Operações</b>: compartimento inferior, no formato <code>visibilidade nome(parâmetros) : TipoRetorno</code>.</li>
+  <li><b>Visibilidade</b>: o símbolo antes do nome (veja a tabela abaixo).</li>
+</ol></figure>
+<script>
+UML.draw('f-cls1', { w: 640, h: 170, items: [
+  { t: 'class', x: 190, y: 16, w: 300, name: 'Assinatura', attrs: ['- serie : String', '- categoriaPreco : Categoria', '- numero : Integer'], ops: ['+ custo() : Dinheiro', '+ reservar(serie : String, nivel : NivelAssento)', '+ cancelar()'] },
+  { t: 'callout', x: 168, y: 31, n: 1 }, { t: 'callout', x: 168, y: 78, n: 2 }, { t: 'callout', x: 168, y: 130, n: 3 }, { t: 'callout', x: 184, y: 54, n: 4 }
+]});
+</script>
+<div class="disclaimer"><p><strong>Complemento: sintaxe completa.</strong> Atributo: <code>visibilidade nome : Tipo [multiplicidade] = valorInicial</code> (ex.: <code>- telefones : String [0..3]</code>). Operação: <code>visibilidade nome(param : Tipo, …) : TipoRetorno</code>. Atributo ou operação <b>sublinhado</b> é <b>estático</b> (de classe, não de cada objeto), como o <code>add(nome, telefone)</code> no exemplo da bilheteria abaixo. Num diagrama de análise é comum omitir tipos e operações, como pede o Exercício 01.</p></div>
+
+<h4>Visibilidade <span class="tag src">Aula 02</span></h4>
+<table>
+<tr><th>Símbolo</th><th>Nome</th><th>Quem pode acessar</th></tr>
+<tr><td><code>+</code></td><td>Pública</td><td>Qualquer elemento que pode acessar a classe</td></tr>
+<tr><td><code>-</code></td><td>Privada</td><td>Apenas operações dentro da própria classe</td></tr>
+<tr><td><code>#</code></td><td>Protegida</td><td>Operações dentro da classe ou de suas subclasses (filhas)</td></tr>
+<tr><td><code>~</code></td><td>Pacote</td><td>Qualquer elemento do mesmo pacote ou de um pacote aninhado</td></tr>
+</table>
+
+<h3 id="cls-rel">Tipos de relacionamento</h3>
+<div class="symbols">
+  <div class="sym"><svg id="s-assoc"></svg><b>Associação</b><span>Conexão entre instâncias das classes (linha simples).</span></div>
+  <div class="sym"><svg id="s-nav"></svg><b>Associação navegável</b><span>A seta indica que A conhece B; B não precisa conhecer A.</span></div>
+  <div class="sym"><svg id="s-dep"></svg><b>Dependência</b><span>A usa B; mudanças em B podem afetar A (tracejada com seta aberta).</span></div>
+  <div class="sym"><svg id="s-gen2"></svg><b>Generalização</b><span>Herança: A é um tipo de B (triângulo vazado no pai).</span></div>
+  <div class="sym"><svg id="s-real"></svg><b>Realização</b><span>A implementa a especificação B, por exemplo uma interface (tracejada + triângulo).</span></div>
+  <div class="sym"><svg id="s-agg"></svg><b>Agregação</b><span>Todo-parte fraca: o losango vazado fica no todo.</span></div>
+  <div class="sym"><svg id="s-comp"></svg><b>Composição</b><span>Todo-parte forte: losango cheio no todo; a parte não existe sem ele.</span></div>
+</div>
+<script>
+function rel(id, k) {
+  const m = { assoc: {}, nav: { end: 'open' }, dep: { end: 'open', cls: 'dashed' }, gen: { end: 'tri' }, real: { end: 'tri', cls: 'dashed' }, agg: { start: 'dia-o' }, comp: { start: 'dia-f' } }[k];
+  const a = (k === 'agg' || k === 'comp') ? ['Todo', 'Parte'] : (k === 'gen' ? ['Filho', 'Pai'] : (k === 'real' ? ['Classe', 'Interface'] : ['A', 'B']));
+  S(id, [{ t: 'rect', x: 8, y: 24, w: 56, h: 26 }, { t: 'rect', x: 156, y: 24, w: 56, h: 26 },
+    { t: 'text', x: 36, y: 37, s: a[0], size: 11 }, { t: 'text', x: 184, y: 37, s: a[1], size: 11 },
+    { t: 'path', d: 'M64,37 H156', cls: m.cls || 'stroke', end: m.end, start: m.start }], 220, 64);
+}
+['assoc', 'nav', 'dep', 'real', 'agg', 'comp'].forEach((k) => rel('s-' + k, k)); rel('s-gen2', 'gen');
+</script>
+
+<h3 id="cls-assoc">Associação e seus adornos</h3>
+<figure class="diagram"><svg id="f-assoc"></svg>
+<figcaption>“Uma empresa emprega muitas pessoas; cada pessoa tem um empregador.” Exemplo da Aula 02.</figcaption>
+<ol class="legend">
+  <li><b>Nome da associação</b> (<i>association name</i>): verbo que dá sentido à ligação.</li>
+  <li><b>Nome de papel</b> (<i>role name</i>): o papel que a classe da ponta desempenha.</li>
+  <li><b>Multiplicidade</b>: quantas instâncias da ponta se ligam a uma instância do outro lado.</li>
+  <li><b>Navegabilidade</b>: a seta indica o sentido em que a associação pode ser percorrida.</li>
+</ol></figure>
+<script>
+UML.draw('f-assoc', { w: 680, h: 140, items: [
+  { t: 'class', id: 'e', x: 40, y: 56, w: 140, name: 'Empresa' },
+  { t: 'class', id: 'p', x: 500, y: 56, w: 140, name: 'Pessoa' },
+  { t: 'edge', from: 'e', to: 'p', k: 'nav', label: 'emprega', r1: 'empregador', r2: 'empregado', m1: '1', m2: '*' },
+  { t: 'callout', x: 340, y: 30, n: 1 }, { t: 'callout', x: 445, y: 30, n: 2 }, { t: 'callout', x: 210, y: 30, n: 2 },
+  { t: 'callout', x: 476, y: 104, n: 3 }, { t: 'callout', x: 196, y: 104, n: 3 }, { t: 'callout', x: 510, y: 118, n: 4 }
+]});
+</script>
+<h4>Multiplicidade <span class="tag extra">Complemento</span></h4>
+<table>
+<tr><th>Notação</th><th>Leitura</th><th>Exemplo</th></tr>
+<tr><td><code>1</code></td><td>exatamente um</td><td>todo imóvel tem exatamente 1 proprietário</td></tr>
+<tr><td><code>0..1</code></td><td>zero ou um (opcional)</td><td>um diretório tem 0 ou 1 pai</td></tr>
+<tr><td><code>*</code> ou <code>0..*</code> (<code>0..n</code>)</td><td>zero ou muitos</td><td>um cliente faz 0 ou mais propostas</td></tr>
+<tr><td><code>1..*</code> (<code>1..n</code>)</td><td>um ou muitos (pelo menos um)</td><td>uma venda tem 1 ou mais parcelas</td></tr>
+<tr><td><code>3..6</code></td><td>intervalo específico</td><td>uma assinatura tem de 3 a 6 ingressos</td></tr>
+</table>
+<div class="tip"><p><b>Como ler:</b> escolha uma instância de um lado e pergunte “a quantos objetos do outro lado ela se liga?”. A resposta fica escrita <b>na ponta oposta</b>. Em <code>Empresa 1 —— * Pessoa</code>: uma empresa se liga a <code>*</code> pessoas, e uma pessoa se liga a <code>1</code> empresa.</p></div>
+
+<h3 id="cls-refl">Associação reflexiva</h3>
+<p>Uma classe associada a ela mesma. Os nomes de papel são essenciais para entender quem é quem.</p>
+<figure class="diagram"><svg id="f-refl"></svg>
+<figcaption>Exemplo da Aula 02: um diretório pode ter vários subdiretórios e, no máximo, um diretório pai; um diretório contém arquivos.</figcaption>
+<ol class="legend"><li><b>Associação reflexiva</b>: liga Diretório a Diretório, com os papéis <i>subdiretório</i> e <i>pai</i>.</li></ol></figure>
+<script>
+UML.draw('f-refl', { w: 600, h: 200, items: [
+  { t: 'class', id: 'd', x: 150, y: 70, w: 140, name: 'Diretório' },
+  { t: 'class', id: 'a', x: 430, y: 70, w: 130, name: 'Arquivo' },
+  { t: 'edge', from: 'd', to: 'a', label: 'contém', m2: '0..*' },
+  { t: 'edge', from: 'd', to: 'd', pts: [[100, 83], [100, 150], [200, 150]], to_: [-20, 0], m1: '0..*', m1o: [-14, -12], r1: 'subdiretório', r1o: [-60, 12], m2: '0..1', m2o: [16, 14], r2: 'pai', r2o: [-16, 14] },
+  { t: 'callout', x: 80, y: 168, n: 1 }
+]});
+</script>
+
+<h3 id="cls-aclass">Classe associativa</h3>
+<p>É uma associação que também tem propriedades de classe (ou uma classe com propriedades de associação). Aparece como uma classe ligada por <b>linha tracejada</b> à associação. Use quando um dado pertence à <b>ligação</b> e não a uma das pontas: o salário não é da empresa nem da pessoa, é do emprego.</p>
+<figure class="diagram"><svg id="f-acl"></svg>
+<ol class="legend"><li><b>Classe associativa</b> Emprego, com o atributo <code>salario</code>.</li><li><b>Linha tracejada</b> ligando a classe à associação.</li></ol></figure>
+<script>
+UML.draw('f-acl', { w: 640, h: 230, items: [
+  { t: 'class', id: 'e', x: 40, y: 40, w: 140, name: 'Empresa' },
+  { t: 'class', id: 'p', x: 460, y: 40, w: 140, name: 'Pessoa' },
+  { t: 'edge', from: 'e', to: 'p', r1: '+empregador', m1: '0..n', r2: '+empregado', m2: '1..n' },
+  { t: 'path', d: 'M320,53 V150', cls: 'dashed' },
+  { t: 'class', x: 250, y: 150, w: 140, name: 'Emprego', attrs: ['salario'] },
+  { t: 'callout', x: 412, y: 165, n: 1 }, { t: 'callout', x: 340, y: 100, n: 2 }
+]});
+</script>
+
+<h3 id="cls-qual">Qualificador</h3>
+<p>Um <b>qualificador</b> é um atributo da associação que identifica unicamente o objeto do outro lado. Aparece como uma pequena caixa colada na classe. Sem qualificador, um clube tem muitos membros; com o qualificador <code>membroId</code>, cada valor de id leva a no máximo um membro, e a multiplicidade cai de <code>*</code> para <code>0..1</code>.</p>
+<figure class="diagram"><svg id="f-qual"></svg><figcaption>Exemplo da Aula 02 (<i>Qualifiers</i>).</figcaption></figure>
+<script>
+UML.draw('f-qual', { w: 620, h: 250, items: [
+  { t: 'class', id: 'c', x: 70, y: 30, w: 120, name: 'Clube' },
+  { t: 'class', id: 'm', x: 60, y: 170, w: 140, name: 'Membro', attrs: ['- membroId : String'] },
+  { t: 'edge', from: 'c', to: 'm', m1: '1', m2: '*' },
+  { t: 'text', x: 130, y: 238, s: 'sem qualificador', italic: true },
+  { t: 'class', id: 'c1', x: 380, y: 30, w: 150, name: 'Clube' },
+  { t: 'qual', id: 'q', x: 395, y: 56, w: 120, name: 'membroId : String' },
+  { t: 'class', id: 'm1', x: 385, y: 170, w: 140, name: 'Membro' },
+  { t: 'edge', from: 'q', to: 'm1', m1: '1', m2: '0..1' },
+  { t: 'text', x: 455, y: 238, s: 'com qualificador', italic: true }
+]});
+</script>
+
+<h3 id="cls-agg">Agregação e composição</h3>
+<figure class="diagram"><svg id="f-agg"></svg>
+<ol class="legend">
+  <li><b>Agregação</b> (losango vazado no todo): a turma agrupa alunos, mas o aluno existe sem a turma.</li>
+  <li><b>Composição</b> (losango cheio no todo): o item só existe dentro do empréstimo; apagar o empréstimo apaga seus itens.</li>
+</ol></figure>
+<script>
+UML.draw('f-agg', { w: 680, h: 250, items: [
+  { t: 'class', id: 't', x: 40, y: 30, w: 150, name: 'Turma' },
+  { t: 'class', id: 'a', x: 470, y: 30, w: 150, name: 'Aluno' },
+  { t: 'edge', from: 't', to: 'a', k: 'agg', label: 'agrupa', m2: '*' },
+  { t: 'class', id: 'e', x: 40, y: 130, w: 180, name: 'Empréstimo', attrs: ['+ data : Data', '+ valorTotal : Moeda', '+ pago : Booleano'] },
+  { t: 'class', id: 'i', x: 460, y: 138, w: 180, name: 'ItemDeEmpréstimo', attrs: ['+ prazo : Inteiro', '+ valor : Moeda'] },
+  { t: 'edge', from: 'e', to: 'i', k: 'comp', label: 'contém', m1: '1', m1o: [30, 16], m2: '*', to_: [0, -2] },
+  { t: 'callout', x: 210, y: 22, n: 1 }, { t: 'callout', x: 236, y: 152, n: 2 }
+]});
+</script>
+<div class="disclaimer"><p><strong>Complemento: como decidir.</strong> Pergunte: “se eu apagar o todo, a parte deixa de existir?” Se sim, é <b>composição</b> (e a parte pertence a um único todo por vez, então a multiplicidade do lado do todo é 1 ou 0..1). Se a parte sobrevive e pode ser compartilhada, é <b>agregação</b>. Na dúvida, uma associação simples também é correta.</p></div>
+
+<h3 id="cls-her">Herança e herança múltipla</h3>
+<figure class="diagram"><svg id="f-her2"></svg>
+<figcaption>À esquerda, herança simples (exemplo da Aula 02). À direita, <b>herança múltipla</b>: o Rádio-Relógio herda de Rádio e de Relógio (tem sintonizador, volume e hora).</figcaption></figure>
+<script>
+UML.draw('f-her2', { w: 780, h: 240, items: [
+  { t: 'class', id: 'p', x: 140, y: 20, w: 160, name: 'Pessoa', attrs: ['- nome : String', '- telefone : int'] },
+  { t: 'class', id: 'a', x: 20, y: 160, w: 160, name: 'Aluno', attrs: ['- RA : int', '- curso : String'] },
+  { t: 'class', id: 'pr', x: 260, y: 160, w: 160, name: 'Professor', attrs: ['- matricula : int', '- depto : int'] },
+  { t: 'edge', from: 'a', to: 'p', k: 'gen', pts: [[100, 130], [220, 130]] },
+  { t: 'edge', from: 'pr', to: 'p', k: 'gen', pts: [[340, 130], [220, 130]] },
+  { t: 'class', id: 'r', x: 480, y: 20, w: 130, name: 'Rádio', attrs: ['Sintonizador', 'Volume'] },
+  { t: 'class', id: 'rl', x: 640, y: 20, w: 120, name: 'Relógio', attrs: ['Hora'] },
+  { t: 'class', id: 'rr', x: 545, y: 165, w: 150, name: 'Rádio-Relógio' },
+  { t: 'edge', from: 'rr', to: 'r', k: 'gen' }, { t: 'edge', from: 'rr', to: 'rl', k: 'gen' }
+]});
+</script>
+
+<h3 id="cls-enum">Enumeração <span class="tag src">Exercício 01</span></h3>
+<p>A solução do Exercício 01 usa <b>enumerações</b>: um tipo com uma lista fixa de valores, marcado com o estereótipo <code>«enumeration»</code>. Um atributo como <code>tipo : TipoImovel</code> só pode assumir um desses valores.</p>
+<figure class="diagram"><svg id="f-enum"></svg></figure>
+<script>
+UML.draw('f-enum', { w: 520, h: 140, items: [
+  { t: 'class', x: 20, y: 10, w: 150, name: 'TipoImovel', stereo: 'enumeration', attrs: ['apto', 'casa', 'sobrado', 'terreno'] },
+  { t: 'class', x: 200, y: 10, w: 150, name: 'TipoNegocio', stereo: 'enumeration', attrs: ['venda', 'locação', 'venda/locação'] },
+  { t: 'note', x: 370, y: 30, w: 140, h: 60, text: 'Imóvel usa:\ntipo : TipoImovel\nnegocio : TipoNegocio' }
+]});
+</script>
+
+<h3 id="cls-bilh">Exemplo completo: bilheteria</h3>
+<figure class="diagram"><svg id="f-bilh"></svg>
+<figcaption>Traduzido do exemplo da Aula 02 (<i>Box office: class diagram</i>).</figcaption>
+<ol class="legend">
+  <li><b>Classe</b> com atributos.</li>
+  <li><b>Operação estática</b> (sublinhada): pertence à classe.</li>
+  <li><b>Nomes de papel</b> nas pontas da associação (dono, compradas).</li>
+  <li><b>Classe abstrata</b> (nome em itálico): não tem instâncias diretas.</li>
+  <li><b>Generalização</b>: dois tipos de reserva.</li>
+  <li><b>Restrição</b> <code>{xor}</code>: um ingresso pertence a uma assinatura <i>ou</i> a uma reserva individual, nunca às duas.</li>
+  <li><b>Multiplicidades</b>: uma assinatura tem de 3 a 6 ingressos.</li>
+  <li><b>Qualificador</b>: o assento identifica o ingresso dentro de uma apresentação.</li>
+  <li><b>Operações</b> da classe Ingresso.</li>
+</ol></figure>
+<script>
+UML.draw('f-bilh', { w: 820, h: 560, items: [
+  { t: 'class', id: 'cl', x: 300, y: 20, w: 200, name: 'Cliente', attrs: ['nome : String', 'telefone : String'], ops: ['_adicionar(nome, telefone)_'] },
+  { t: 'class', id: 'rs', x: 320, y: 160, w: 160, name: 'Reserva', abstract: true, attrs: ['data : Data'] },
+  { t: 'class', id: 'ra', x: 130, y: 280, w: 190, name: 'ReservaAssinatura', attrs: ['serie : Integer'] },
+  { t: 'class', id: 'ri', x: 480, y: 280, w: 170, name: 'ReservaIndividual', attrs: [] },
+  { t: 'class', id: 'tk', x: 330, y: 400, w: 180, name: 'Ingresso', attrs: ['disponivel : Boolean'], ops: ['vender(c : Cliente)', 'trocar()'] },
+  { t: 'class', id: 'sh', x: 640, y: 150, w: 150, name: 'Espetáculo', attrs: ['nome : String'] },
+  { t: 'class', id: 'pf', x: 640, y: 440, w: 150, name: 'Apresentação', attrs: ['data : Data', 'hora : Hora'] },
+  { t: 'qual', id: 'q', x: 545, y: 462, w: 95, name: 'assento : String' },
+  { t: 'edge', from: 'cl', to: 'rs', r1: 'dono', m1: '1', r2: 'compradas', m2: '*' },
+  { t: 'edge', from: 'ra', to: 'rs', k: 'gen', pts: [[225, 245], [400, 245]] },
+  { t: 'edge', from: 'ri', to: 'rs', k: 'gen', pts: [[565, 245], [400, 245]] },
+  { t: 'edge', from: 'ra', to: 'tk', pts: [[225, 425]], to_: [0, -20], m1: '0..1', m1o: [-24, 18], m2: '3..6', m2o: [-22, -10] },
+  { t: 'edge', from: 'ri', to: 'tk', pts: [[565, 425]], to_: [0, -20], m1: '0..1', m1o: [24, 18], m2: '1', m2o: [12, -10] },
+  { t: 'path', d: 'M225,385 H565', cls: 'dashed' },
+  { t: 'text', x: 400, y: 375, s: '{xor}', bold: true },
+  { t: 'edge', from: 'tk', to: 'q', fo: [0, 28], m1: '*', m1o: [10, -10], m2: '1', m2o: [-10, -10] },
+  { t: 'edge', from: 'sh', to: 'pf', r1: 'espetáculo', r1o: [34, 18], m1: '1', m1o: [-10, 16], r2: 'apresentações', r2o: [46, -14], m2: '1..*', m2o: [-16, -14] },
+  { t: 'callout', x: 285, y: 22, n: 1 }, { t: 'callout', x: 514, y: 98, n: 2 }, { t: 'callout', x: 452, y: 128, n: 3 },
+  { t: 'callout', x: 305, y: 172, n: 4 }, { t: 'callout', x: 425, y: 230, n: 5 }, { t: 'callout', x: 440, y: 375, n: 6 },
+  { t: 'callout', x: 296, y: 400, n: 7 }, { t: 'callout', x: 592, y: 500, n: 8 }, { t: 'callout', x: 314, y: 470, n: 9 }
+]});
+</script>
+
+<!-- ===================================================== 7 -->
+<h2 id="objetos">7. Diagrama de Objetos <span class="tag src">Aula 02</span> <span class="tag extra">Complemento</span></h2>
+<p>Mostra <b>instâncias</b> (objetos) e <b>vínculos</b> (links) num instante específico: uma “fotografia” dos dados. Serve para validar um diagrama de classes com um caso concreto. A Aula 02 apresenta só o exemplo; as regras abaixo são complemento.</p>
+<div class="symbols">
+  <div class="sym"><svg id="s-obj"></svg><b>Objeto</b><span><code>nome : Classe</code> sublinhado. O nome pode ser omitido (<code>: Classe</code>, objeto anônimo).</span></div>
+  <div class="sym"><svg id="s-objv"></svg><b>Valores de atributos</b><span><code>atributo = valor</code>. Só os relevantes para o cenário.</span></div>
+  <div class="sym"><svg id="s-link"></svg><b>Vínculo (link)</b><span>Instância de uma associação. Não leva multiplicidade.</span></div>
+</div>
+<script>
+S('s-obj', [{ t: 'obj', x: 40, y: 26, w: 140, name: 'p1 : Ponto' }], 220, 80);
+S('s-objv', [{ t: 'obj', x: 40, y: 6, w: 140, name: 'p1 : Ponto', vals: ['x = 0.0', 'y = 0.0'] }], 220, 80);
+S('s-link', [{ t: 'obj', id: 'a', x: 6, y: 26, w: 80, name: 'a : A' }, { t: 'obj', id: 'b', x: 134, y: 26, w: 80, name: 'b : B' }, { t: 'edge', from: 'a', to: 'b', label: 'vínculo' }], 220, 80);
+</script>
+<figure class="diagram"><svg id="f-obj1"></svg>
+<figcaption>Adaptado do exemplo da Aula 02 (<i>triangle : Polygon</i>). À esquerda, o diagrama de classes; à direita, um objeto triângulo com seus três pontos.</figcaption>
+<ol class="legend">
+  <li><b>Nome do objeto</b> sublinhado, no formato <code>nome : Classe</code>.</li>
+  <li><b>Vínculo</b> (link): instância da associação “partes”.</li>
+  <li><b>Valores dos atributos</b> neste instante.</li>
+</ol></figure>
+<script>
+UML.draw('f-obj1', { w: 780, h: 280, items: [
+  { t: 'class', id: 'pol', x: 30, y: 30, w: 130, name: 'Polígono' },
+  { t: 'class', id: 'pt', x: 30, y: 170, w: 130, name: 'Ponto', attrs: ['x : Real', 'y : Real'] },
+  { t: 'edge', from: 'pol', to: 'pt', k: 'comp', label: 'partes', lo: [30, 0], m2: '3..*', m2o: [22, -12] },
+  { t: 'path', d: 'M215,20 V260', cls: 'dashed' },
+  { t: 'obj', id: 't', x: 420, y: 30, w: 180, name: 'triangulo : Polígono' },
+  { t: 'obj', id: 'p1', x: 250, y: 170, w: 140, name: 'p1 : Ponto', vals: ['x = 0.0', 'y = 0.0'] },
+  { t: 'obj', id: 'p2', x: 440, y: 170, w: 140, name: 'p2 : Ponto', vals: ['x = 3.0', 'y = 0.0'] },
+  { t: 'obj', id: 'p3', x: 630, y: 170, w: 140, name: 'p3 : Ponto', vals: ['x = 3.0', 'y = 5.0'] },
+  { t: 'edge', from: 't', to: 'p1', label: 'partes', lo: [-26, 0] }, { t: 'edge', from: 't', to: 'p2', label: 'partes', lo: [28, 0] }, { t: 'edge', from: 't', to: 'p3', label: 'partes', lo: [26, 0] },
+  { t: 'callout', x: 615, y: 44, n: 1 }, { t: 'callout', x: 318, y: 150, n: 2 }, { t: 'callout', x: 640, y: 248, n: 3 }
+]});
+</script>
+<div class="tip"><p><b>Use para conferir multiplicidades:</b> se o diagrama de classes diz <code>3..*</code>, um polígono com 2 pontos é um diagrama de objetos <b>inválido</b>. Desenhar alguns cenários concretos é uma ótima forma de achar erros no diagrama de classes.</p></div>
+
+<!-- ===================================================== 8 -->
+<h2 id="analise">8. Classes de Análise <span class="tag src">Aula 04</span></h2>
+<div class="def">
+<p>As <b>classes de análise</b> são óbvias no contexto do domínio do problema. São mais <b>conceituais</b> e de <b>granularidade maior</b> do que as classes de projeto e implementação.</p>
+<ul>
+  <li>Definem <b>responsabilidades</b>; dificilmente incluem operações.</li>
+  <li>Definem <b>atributos em alto nível</b>, conceituais e reconhecíveis no domínio, que podem virar classes no projeto e na implementação.</li>
+  <li>São obtidas inicialmente a partir do modelo de objetos de negócio.</li>
+</ul></div>
+
+<h3 id="ana-est">Os três estereótipos</h3>
+<div class="symbols">
+  <div class="sym"><svg id="s-bnd"></svg><b>Limite «boundary»</b><span>Intermedia a interação entre o sistema e o seu ambiente.</span></div>
+  <div class="sym"><svg id="s-ctl"></svg><b>Controle «control»</b><span>Encapsula o comportamento de um caso de uso específico.</span></div>
+  <div class="sym"><svg id="s-ent"></svg><b>Entidade «entity»</b><span>Modela informação persistente.</span></div>
+  <div class="sym"><svg id="s-alt"></svg><b>Notação alternativa</b><span>Retângulo de classe com o estereótipo escrito e o ícone pequeno (Alt. 2 do slide).</span></div>
+</div>
+<script>
+S('s-bnd', [{ t: 'bnd', x: 118, y: 34, name: 'InterfaceCaixa' }], 220, 80);
+S('s-ctl', [{ t: 'ctl', x: 110, y: 36, name: 'Saque' }], 220, 80);
+S('s-ent', [{ t: 'ent', x: 110, y: 34, name: 'Conta' }], 220, 80);
+S('s-alt', [{ t: 'sbox', x: 50, y: 14, w: 120, h: 50, stereo: 'entity', name: 'Conta', kind: 'ent' }], 220, 80);
+</script>
+<div class="twocol">
+<div class="card"><h4>Tipos de classe limite</h4><ul>
+  <li><b>Interface com o usuário</b>: entre o sistema e humanos.</li>
+  <li><b>Interface com sistemas</b>: com outros sistemas.</li>
+  <li><b>Interface com dispositivos</b>: com dispositivos externos, como sensores.</li></ul></div>
+<div class="card"><h4>Classes de controle</h4><ul>
+  <li>Coordenadoras: representam um comportamento do sistema.</li>
+  <li>Encontradas analisando o comportamento a partir dos casos de uso.</li>
+  <li>Chamadas de controlador ou gerenciador (Gerenciador de pedidos, Escalonador).</li></ul></div>
+<div class="card"><h4>Classes entidade</h4><ul>
+  <li>Modelam informações persistentes que vão compor o banco de dados (cliente, livro, conta corrente).</li>
+  <li>Cruzam vários casos de uso; são manipuladas pelos controles.</li>
+  <li>Oferecem e recebem informações das classes limite (por intermédio do controle).</li>
+  <li>Representam elementos-chave gerenciados pelo sistema.</li></ul></div>
+</div>
+
+<h3 id="ana-ex">Exemplo de diagrama de classes de análise</h3>
+<figure class="diagram"><svg id="f-ana1"></svg>
+<figcaption>Redesenhado do exemplo da Aula 04 (Figura 8.11).</figcaption>
+<ol class="legend">
+  <li><b>Ator</b> comunica-se apenas com a classe limite.</li>
+  <li><b>Limite</b>: a interface de requisição de pagamento.</li>
+  <li><b>Controles</b>: coordenam pedidos e pagamentos.</li>
+  <li><b>Entidades</b>: dados persistentes manipulados pelos controles.</li>
+</ol></figure>
+<script>
+UML.draw('f-ana1', { w: 740, h: 340, items: [
+  { t: 'actor', id: 'c', x: 60, y: 130, name: 'Comprador' },
+  { t: 'bnd', id: 'r', x: 230, y: 160, name: 'IRequisPagmto' },
+  { t: 'ctl', id: 'g', x: 400, y: 80, name: 'GerenciadorPedidos' },
+  { t: 'ctl', id: 'e', x: 400, y: 260, name: 'EscalonadorPagmto' },
+  { t: 'ent', id: 'cp', x: 620, y: 50, name: 'ConfirmaPedido' },
+  { t: 'ent', id: 'f', x: 620, y: 170, name: 'Fatura' },
+  { t: 'ent', id: 'b', x: 620, y: 290, name: 'BoletoPagmto' },
+  { t: 'edge', from: 'c', to: 'r' }, { t: 'edge', from: 'r', to: 'g' }, { t: 'edge', from: 'r', to: 'e' },
+  { t: 'edge', from: 'g', to: 'cp' }, { t: 'edge', from: 'g', to: 'f' }, { t: 'edge', from: 'e', to: 'f' }, { t: 'edge', from: 'e', to: 'b' },
+  { t: 'callout', x: 30, y: 130, n: 1 }, { t: 'callout', x: 190, y: 130, n: 2 }, { t: 'callout', x: 430, y: 52, n: 3 }, { t: 'callout', x: 430, y: 232, n: 3 },
+  { t: 'callout', x: 655, y: 22, n: 4 }
+]});
+</script>
+
+<h3 id="ana-dicas">Dicas para classes de análise bem formadas <span class="tag src">Arlow &amp; Neustadt, Aula 04</span></h3>
+<ul>
+  <li>As classes têm de <b>três a cinco responsabilidades</b> (operações).</li>
+  <li><b>Classes não são solitárias</b>: colaboram entre si.</li>
+  <li>Fique atento a muitas classes pequenas ou a classes muito grandes: encontre o equilíbrio. Evite <b>“functoids”</b> (procedimentos disfarçados de classe) e <b>classes onipotentes</b> (que pretendem fazer tudo).</li>
+  <li>Evite árvores de herança muito profundas.</li>
+</ul>
+<h3 id="ana-ucr">Realização de casos de uso (<i>use case realization</i>)</h3>
+<p>Na análise, para cada caso de uso: (1) identifique as classes de análise necessárias para executar o fluxo de eventos; (2) represente a comunicação entre elas para realizar o que o caso de uso pretende. Essa comunicação é desenhada no <a href="#comunicacao">diagrama de comunicação</a>.</p>
+<div class="disclaimer"><p><strong>Complemento: regra prática de quem fala com quem</strong> (análise de robustez, de Jacobson):</p>
+<table>
+<tr><th>De \ Para</th><th>Ator</th><th>Limite</th><th>Controle</th><th>Entidade</th></tr>
+<tr><td><b>Ator</b></td><td>—</td><td>sim</td><td>não</td><td>não</td></tr>
+<tr><td><b>Limite</b></td><td>sim</td><td>—</td><td>sim</td><td>evitar</td></tr>
+<tr><td><b>Controle</b></td><td>não</td><td>sim</td><td>sim</td><td>sim</td></tr>
+<tr><td><b>Entidade</b></td><td>não</td><td>evitar</td><td>sim</td><td>sim (associações)</td></tr>
+</table>
+<p>Uma heurística comum: <b>um controle por caso de uso</b>, <b>um limite por par ator–caso de uso</b> e <b>uma entidade por conceito</b> persistente do domínio.</p></div>
+
+<!-- ===================================================== 9 -->
+<h2 id="comunicacao">9. Diagrama de Comunicação <span class="tag src">Aulas 02 e 04</span></h2>
+<p>Diagrama de <b>interação</b> (chamado de <i>colaboração</i> na UML 1). Mostra os objetos que participam de um cenário, os <b>vínculos</b> entre eles e as <b>mensagens numeradas</b> trocadas. A ênfase está na <b>organização estrutural</b> dos objetos; a ordem vem só da numeração. Na disciplina, é usado para a realização de casos de uso com classes de análise.</p>
+<div class="symbols">
+  <div class="sym"><svg id="s-cobj"></svg><b>Objeto / papel</b><span><code>:Classe</code> ou <code>nome:Classe</code>. Pode usar o ícone de análise.</span></div>
+  <div class="sym"><svg id="s-clink"></svg><b>Vínculo (conector)</b><span>Linha entre objetos que permite a troca de mensagens.</span></div>
+  <div class="sym"><svg id="s-cmsg"></svg><b>Mensagem</b><span>Seta curta ao lado do vínculo, com número de sequência e nome da operação.</span></div>
+</div>
+<script>
+S('s-cobj', [{ t: 'obj', x: 20, y: 26, w: 90, name: ':Pedido' }, { t: 'ctl', x: 170, y: 36, name: ':Controle' }], 220, 80);
+S('s-clink', [{ t: 'obj', id: 'a', x: 6, y: 28, w: 80, name: ':A' }, { t: 'obj', id: 'b', x: 134, y: 28, w: 80, name: ':B' }, { t: 'edge', from: 'a', to: 'b' }], 220, 80);
+S('s-cmsg', [{ t: 'obj', id: 'a', x: 6, y: 40, w: 70, name: ':A' }, { t: 'obj', id: 'b', x: 144, y: 40, w: 70, name: ':B' }, { t: 'edge', from: 'a', to: 'b' }, { t: 'cm', x: 92, y: 36, a: 0, len: 34, label: '1: salvar()' }], 220, 80);
+</script>
+
+<h3 id="com-ex1">Exemplo: receber pedido</h3>
+<figure class="diagram"><svg id="f-com1"></svg>
+<figcaption>Traduzido do exemplo da Aula 02 (<i>comm takeOrder</i>).</figcaption>
+<ol class="legend">
+  <li><b>Papel / objeto</b> participante.</li>
+  <li><b>Conector</b> (vínculo) entre dois objetos.</li>
+  <li><b>Fluxo de mensagem</b>: a seta indica quem envia para quem.</li>
+  <li><b>Número de sequência</b>: define a ordem (1, 2, 3…).</li>
+  <li><b>Navegação de mão única</b> na associação subjacente.</li>
+  <li><b>Nome de papel</b> do objeto na ponta do conector.</li>
+</ol></figure>
+<script>
+UML.draw('f-com1', { w: 760, h: 330, items: [
+  { t: 'frame', x: 10, y: 10, w: 740, h: 310, label: 'comm receberPedido' },
+  { t: 'obj', id: 'at', x: 260, y: 110, w: 130, name: ':Atendente' },
+  { t: 'obj', id: 'bi', x: 580, y: 110, w: 150, name: ':BancoIngressos' },
+  { t: 'obj', id: 'bc', x: 255, y: 250, w: 140, name: ':BureauCrédito' },
+  { t: 'path', d: 'M10,124 H258', end: 'filled' },
+  { t: 'text', x: 134, y: 110, s: 'receber(pedido, cliente)' },
+  { t: 'edge', from: 'at', to: 'bi', r2: 'ingressos', r2o: [-34, 13] },
+  { t: 'edge', from: 'at', to: 'bc', k: 'nav', r2: 'crédito', r2o: [34, -12] },
+  { t: 'cm', x: 450, y: 106, a: 0, len: 40, label: '2: custo = reservar(pedido)', lo: [0, -14] },
+  { t: 'cm', x: 305, y: 168, a: 90, len: 34, label: '1: verificarCrédito(cliente)', anchor: 'end', lo: [-10, 0] },
+  { t: 'cm', x: 345, y: 168, a: 90, len: 34, label: '3: debitar(cliente, custo)', anchor: 'start', lo: [10, 0] },
+  { t: 'callout', x: 740, y: 100, n: 1 }, { t: 'callout', x: 470, y: 142, n: 2 }, { t: 'callout', x: 388, y: 90, n: 3 },
+  { t: 'callout', x: 150, y: 140, n: 4 }, { t: 'callout', x: 300, y: 228, n: 5 }, { t: 'callout', x: 548, y: 152, n: 6 }
+]});
+</script>
+
+<h3 id="com-ex2">Exemplo da disciplina: caso de uso Manter Clientes</h3>
+<p>A Aula 04 parte de um caso de uso e de um modelo conceitual e chega ao diagrama de comunicação com classes de análise:</p>
+<figure class="diagram"><svg id="f-com2uc"></svg><figcaption>Casos de uso do sistema de vendas (Aula 04).</figcaption></figure>
+<figure class="diagram"><svg id="f-com2cl"></svg><figcaption>Modelo conceitual com entidades (Aula 04).</figcaption></figure>
+<figure class="diagram"><svg id="f-com3"></svg>
+<figcaption>Diagrama de comunicação do caso de uso <b>Manter Clientes</b> (redesenhado da Aula 04). Leia pelos números: 1 → 5.</figcaption>
+<ol class="legend">
+  <li><b>Ator</b> envia os dados para a interface (limite).</li>
+  <li><b>Limite</b> repassa o pedido ao controle.</li>
+  <li><b>Controle</b> consulta se o cliente já existe e o insere.</li>
+  <li><b>Entidades</b> recebem as inserções (cliente e dependente).</li>
+</ol></figure>
+<script>
+UML.draw('f-com2uc', { w: 520, h: 260, items: [
+  { t: 'actor', id: 'f', x: 60, y: 90, name: 'funcionário' },
+  { t: 'uc', id: 'mc', x: 250, y: 50, w: 150, h: 44, name: 'Manter Clientes' },
+  { t: 'uc', id: 'md', x: 430, y: 50, w: 150, h: 44, name: 'Manter Dependentes' },
+  { t: 'uc', id: 'rv', x: 250, y: 140, w: 150, h: 44, name: 'Registrar Vendas' },
+  { t: 'uc', id: 'mf', x: 250, y: 225, w: 170, h: 44, name: 'Manter Fornecedores' },
+  { t: 'edge', from: 'f', to: 'mc' }, { t: 'edge', from: 'f', to: 'rv' }, { t: 'edge', from: 'f', to: 'mf' },
+  { t: 'edge', from: 'md', to: 'mc', k: 'extend', lo: [0, -26] }
+]});
+UML.draw('f-com2cl', { w: 520, h: 260, items: [
+  { t: 'class', id: 'c', x: 40, y: 40, w: 150, name: 'Cliente', stereo: 'entity', attrs: [] },
+  { t: 'class', id: 'v', x: 330, y: 40, w: 150, name: 'Venda', stereo: 'entity', attrs: [] },
+  { t: 'class', id: 'd', x: 40, y: 180, w: 150, name: 'Dependente', stereo: 'entity', attrs: [] },
+  { t: 'edge', from: 'c', to: 'v', m1: '1', m2: '*' }, { t: 'edge', from: 'c', to: 'd', m1: '1', m2: '0..*' }
+]});
+UML.draw('f-com3', { w: 760, h: 270, items: [
+  { t: 'actor', id: 'f', x: 60, y: 100, name: ':funcionário' },
+  { t: 'bnd', id: 'ci', x: 270, y: 127, name: ':ClienteInterface' },
+  { t: 'ctl', id: 'cc', x: 450, y: 127, name: ':ClientesControl' },
+  { t: 'ent', id: 'cl', x: 670, y: 60, name: ':Cliente' },
+  { t: 'ent', id: 'dp', x: 650, y: 215, name: ':Dependente' },
+  { t: 'edge', from: 'f', to: 'ci' }, { t: 'edge', from: 'ci', to: 'cc' }, { t: 'edge', from: 'cc', to: 'cl' }, { t: 'edge', from: 'cc', to: 'dp' },
+  { t: 'cm', x: 130, y: 108, a: 0, len: 36, label: '1: informaDados()', lo: [0, -13] },
+  { t: 'cm', x: 340, y: 108, a: 0, len: 36, label: '2: cadastrarCliente()', lo: [0, -13] },
+  { t: 'cm', x: 505, y: 88, a: -17, len: 34, label: '3: consultaCliente()', lo: [-6, -14] },
+  { t: 'cm', x: 560, y: 112, a: -17, len: 34, label: '4: insereCliente()', lo: [14, 14] },
+  { t: 'cm', x: 520, y: 182, a: 24, len: 34, label: '5: insereDependente()', lo: [-8, 16] },
+  { t: 'callout', x: 30, y: 100, n: 1 }, { t: 'callout', x: 236, y: 98, n: 2 }, { t: 'callout', x: 418, y: 100, n: 3 }, { t: 'callout', x: 710, y: 40, n: 4 }, { t: 'callout', x: 700, y: 200, n: 4 }
+]});
+</script>
+<div class="disclaimer"><p><strong>Complemento.</strong> Mensagens aninhadas usam numeração decimal: <code>1</code>, <code>1.1</code>, <code>1.2</code>, <code>2</code>… (<code>1.1</code> acontece <i>durante</i> o tratamento de <code>1</code>). Condições vão entre colchetes (<code>2 [ok]: salvar()</code>) e repetições com asterisco (<code>3 *[para cada item]: somar()</code>). Comunicação e sequência mostram a mesma informação: na comunicação a ênfase são os vínculos; na sequência, a ordem no tempo.</p></div>
+
+<!-- ===================================================== 10 -->
+<h2 id="sequencia">10. Diagrama de Sequência <span class="tag src">Aula 02</span> <span class="tag extra">Complemento</span></h2>
+<p>Diagrama de <b>interação</b> que mostra as mensagens trocadas entre objetos <b>ordenadas no tempo</b>, de cima para baixo. A Aula 02 traz o exemplo da bilheteria; a notação detalhada abaixo é complemento.</p>
+<div class="symbols">
+  <div class="sym"><svg id="s-life"></svg><b>Linha de vida</b><span>Caixa com <code>nome : Classe</code> e linha tracejada vertical: a existência do objeto no tempo.</span></div>
+  <div class="sym"><svg id="s-act"></svg><b>Ativação</b><span>Retângulo estreito: período em que o objeto está executando algo.</span></div>
+  <div class="sym"><svg id="s-sync"></svg><b>Mensagem síncrona</b><span>Linha cheia, seta cheia: quem envia espera a resposta.</span></div>
+  <div class="sym"><svg id="s-async"></svg><b>Mensagem assíncrona</b><span>Linha cheia, seta aberta: quem envia não espera.</span></div>
+  <div class="sym"><svg id="s-reply"></svg><b>Retorno</b><span>Linha tracejada, seta aberta: resposta a uma chamada.</span></div>
+  <div class="sym"><svg id="s-self"></svg><b>Automensagem</b><span>O objeto chama uma operação dele mesmo.</span></div>
+  <div class="sym"><svg id="s-frag"></svg><b>Fragmento combinado</b><span><code>loop</code> (repetição), <code>alt</code> (alternativas com guardas), <code>opt</code> (opcional), <code>par</code> (paralelo), <code>ref</code> (referência a outro diagrama).</span></div>
+  <div class="sym"><svg id="s-destroy"></svg><b>Destruição</b><span>Um X no fim da linha de vida: o objeto deixa de existir.</span></div>
+</div>
+<script>
+S('s-life', [{ t: 'life', x: 110, y: 4, w: 110, name: 'p : Pedido', len: 84 }], 220, 92);
+S('s-act', [{ t: 'life', x: 110, y: 4, w: 110, name: ':Pedido', len: 84 }, { t: 'act', x: 110, y1: 44, y2: 82 }], 220, 92);
+S('s-sync', [{ t: 'msg', x1: 20, x2: 200, y: 50, label: 'calcular(total)' }], 220, 70);
+S('s-async', [{ t: 'msg', x1: 20, x2: 200, y: 50, label: 'notificar()', k: 'async' }], 220, 70);
+S('s-reply', [{ t: 'msg', x1: 200, x2: 20, y: 50, label: 'total', k: 'reply' }], 220, 70);
+S('s-self', [{ t: 'path', d: 'M70,10 V80', cls: 'dashed' }, { t: 'act', x: 70, y1: 20, y2: 78 }, { t: 'msg', x1: 76, y: 32, k: 'self', label: 'validar()' }], 220, 90);
+S('s-frag', [{ t: 'frag', x: 10, y: 6, w: 200, h: 80, op: 'alt', guard: '[pago]', divs: [{ y: 48, guard: '[else]' }] }], 220, 92);
+S('s-destroy', [{ t: 'life', x: 110, y: 4, w: 110, name: ':Sessao', len: 80, destroy: true }], 220, 92);
+</script>
+
+<h3 id="seq-ex">Exemplo: venda de ingressos na bilheteria</h3>
+<figure class="diagram"><svg id="f-seq1"></svg>
+<figcaption>Traduzido do exemplo da Aula 02 (<i>sd ticketing</i>). Leia de cima para baixo.</figcaption>
+<ol class="legend">
+  <li><b>Símbolo de cabeça</b> (<i>head</i>): o objeto participante.</li>
+  <li><b>Linha de vida</b> (<i>lifeline</i>).</li>
+  <li><b>Mensagem</b> entre objetos, com parâmetros.</li>
+  <li><b>Fragmento <code>loop</code></b>: o trecho se repete até o cliente escolher os assentos.</li>
+  <li><b>Fragmento <code>alt</code></b>: dois caminhos, conforme a cobrança seja autorizada ou não.</li>
+  <li><b>Ativação</b>: a bilheteria fica ativa durante toda a venda.</li>
+</ol></figure>
+<script>
+UML.draw('f-seq1', { w: 820, h: 570, items: [
+  { t: 'frame', x: 10, y: 10, w: 800, h: 550, label: 'sd venderIngressos' },
+  { t: 'life', x: 120, y: 40, w: 160, name: 'quiosque : Quiosque', len: 505 },
+  { t: 'life', x: 400, y: 40, w: 170, name: 'bilheteria : Bilheteria', len: 505 },
+  { t: 'life', x: 680, y: 40, w: 190, name: 'cartao : ServicoCartao', len: 505 },
+  { t: 'act', x: 400, y1: 100, y2: 530 }, { t: 'act', x: 680, y1: 310, y2: 450 },
+  { t: 'msg', x1: 120, x2: 394, y: 110, label: 'solicitar(qtd, apresentacao)' },
+  { t: 'frag', x: 60, y: 128, w: 400, h: 90, op: 'loop' },
+  { t: 'msg', x1: 394, x2: 120, y: 160, label: 'mostrarDisponibilidade(listaAssentos)' },
+  { t: 'msg', x1: 120, x2: 394, y: 198, label: 'selecionar(assentos)' },
+  { t: 'msg', x1: 394, x2: 120, y: 245, label: 'solicitarPagamento(custo)' },
+  { t: 'msg', x1: 120, x2: 394, y: 280, label: 'inserirCartao(numeroCartao)' },
+  { t: 'msg', x1: 406, x2: 674, y: 318, label: 'cobrar(numeroCartao, custo)' },
+  { t: 'frag', x: 60, y: 335, w: 740, h: 150, op: 'alt', guard: '[autorizado]', divs: [{ y: 412, guard: '[não autorizado]' }] },
+  { t: 'msg', x1: 674, x2: 406, y: 365, label: 'autorizado', k: 'reply' },
+  { t: 'msg', x1: 394, x2: 120, y: 397, label: 'imprimirIngressos(apresentacao, assentos)' },
+  { t: 'msg', x1: 674, x2: 406, y: 442, label: 'não autorizado', k: 'reply' },
+  { t: 'msg', x1: 394, x2: 120, y: 472, label: 'rejeitar()' },
+  { t: 'msg', x1: 394, x2: 120, y: 515, label: 'ejetarCartao()' },
+  { t: 'callout', x: 790, y: 40, n: 1 }, { t: 'callout', x: 700, y: 250, n: 2 }, { t: 'callout', x: 640, y: 350, n: 3 },
+  { t: 'callout', x: 112, y: 138, n: 4 }, { t: 'callout', x: 48, y: 330, n: 5 }, { t: 'callout', x: 422, y: 210, n: 6 }
+]});
+</script>
+<div class="tip"><p><b>Sequência × comunicação:</b> os dois mostram mensagens entre objetos. Use sequência quando a <b>ordem no tempo</b> e os fluxos alternativos (<code>alt</code>, <code>loop</code>) forem o ponto principal; use comunicação quando quiser enfatizar <b>quem está ligado a quem</b>.</p></div>
+
+<!-- ===================================================== 11 -->
+<h2 id="estados">11. Diagrama de Máquina de Estados <span class="tag src">Aula 02 · Atividade 09-11</span></h2>
+<p>Também chamado de <b>diagrama de transição de estados</b>. Descreve o <b>ciclo de vida de um único objeto</b>: os estados por que ele passa e os eventos que provocam a mudança de um estado para outro.</p>
+<div class="def">
+<p><b>Estado</b>: condição persistente do objeto, em que ele espera um evento ou realiza uma atividade (ex.: <i>Aguardando pagamento</i>).</p>
+<p><b>Transição</b>: passagem de um estado para outro, rotulada como <code>evento [guarda] / ação</code>.</p>
+<p><b>Evento (gatilho)</b>: o que dispara a transição. <b>Guarda</b>: condição booleana que precisa ser verdadeira. <b>Ação (efeito)</b>: o que o sistema faz durante a transição.</p>
+</div>
+<div class="symbols">
+  <div class="sym"><svg id="s-ini"></svg><b>Pseudoestado inicial</b><span>Círculo cheio. Só uma transição sai dele.</span></div>
+  <div class="sym"><svg id="s-fin"></svg><b>Estado final</b><span>Círculo com borda (“olho de boi”). Fim do ciclo de vida.</span></div>
+  <div class="sym"><svg id="s-est"></svg><b>Estado</b><span>Retângulo de cantos arredondados com o nome.</span></div>
+  <div class="sym"><svg id="s-tr"></svg><b>Transição</b><span>Seta com <code>evento [guarda] / ação</code>. Todas as partes são opcionais.</span></div>
+  <div class="sym"><svg id="s-self2"></svg><b>Autotransição</b><span>Sai e volta ao mesmo estado (ex.: nova tentativa).</span></div>
+  <div class="sym"><svg id="s-int"></svg><b>Atividades internas</b><span><code>entry</code> (ao entrar), <code>do</code> (enquanto está), <code>exit</code> (ao sair). <span class="tag extra">Complemento</span></span></div>
+  <div class="sym"><svg id="s-ch"></svg><b>Escolha (decisão)</b><span>Losango: uma transição se divide por guardas. <span class="tag extra">Complemento</span></span></div>
+</div>
+<script>
+S('s-ini', [{ t: 'init', x: 110, y: 40 }], 220, 80);
+S('s-fin', [{ t: 'final', x: 110, y: 40 }], 220, 80);
+S('s-est', [{ t: 'state', x: 110, y: 40, w: 140, name: 'Em análise' }], 220, 80);
+S('s-tr', [{ t: 'state', id: 'a', x: 40, y: 50, w: 60, h: 34, name: 'A' }, { t: 'state', id: 'b', x: 180, y: 50, w: 60, h: 34, name: 'B' }, { t: 'edge', from: 'a', to: 'b', k: 'trans', label: 'ev [g] / a()', lo: [0, -26] }], 220, 80);
+S('s-self2', [{ t: 'state', id: 'a', x: 110, y: 58, w: 120, h: 34, name: 'Pendente' }, { t: 'edge', from: 'a', to: 'a', k: 'trans', fo: [-30, 0], to_: [30, 0], pts: [[80, 18], [140, 18]], label: 'tentar', lo: [0, -8] }], 220, 84);
+S('s-int', [{ t: 'state', x: 110, y: 46, w: 170, name: 'Processando', body: ['entry / iniciar()', 'do / validar()', 'exit / registrar()'] }], 220, 92);
+S('s-ch', [{ t: 'state', id: 'a', x: 40, y: 45, w: 60, h: 30, name: 'A' }, { t: 'dec', id: 'd', x: 110, y: 45, s: 12 }, { t: 'state', id: 'b', x: 180, y: 18, w: 60, h: 28, name: 'B' }, { t: 'state', id: 'c', x: 180, y: 72, w: 60, h: 28, name: 'C' }, { t: 'edge', from: 'a', to: 'd', k: 'trans' }, { t: 'edge', from: 'd', to: 'b', k: 'trans', label: '[x>0]', lo: [-6, -8] }, { t: 'edge', from: 'd', to: 'c', k: 'trans', label: '[else]', lo: [-8, 12] }], 220, 90);
+</script>
+
+<h3 id="est-ex1">Exemplo: confirmação de um pedido</h3>
+<figure class="diagram"><svg id="f-st1"></svg>
+<figcaption>Traduzido do exemplo da Aula 02. A mesma ocorrência (receber pedido) leva a estados diferentes conforme a guarda.</figcaption>
+<ol class="legend">
+  <li><b>Evento gatilho</b> (<i>trigger event</i>): receber pedido.</li>
+  <li><b>Condição de guarda</b>: só segue por esta transição se a condição for verdadeira.</li>
+  <li><b>Transição</b>: a seta de um estado para outro.</li>
+  <li><b>Ação</b>: executada durante a transição, depois da barra <code>/</code>.</li>
+  <li><b>Estado</b>.</li>
+</ol></figure>
+<script>
+UML.draw('f-st1', { w: 760, h: 340, items: [
+  { t: 'init', id: 'i', x: 40, y: 60 },
+  { t: 'state', id: 'ag', x: 170, y: 60, w: 140, name: 'Aguardando' },
+  { t: 'state', id: 'cc', x: 170, y: 200, w: 180, name: 'Confirmando Crédito' },
+  { t: 'state', id: 'pp', x: 590, y: 200, w: 180, name: 'Processando Pedido' },
+  { t: 'state', id: 'ca', x: 170, y: 305, w: 170, name: 'Pedido Cancelado' },
+  { t: 'edge', from: 'i', to: 'ag', k: 'trans' },
+  { t: 'edge', from: 'ag', to: 'cc', k: 'trans', label: 'receber pedido\n[valor > R$ 25]', la: 'end', lo: [-10, 0] },
+  { t: 'edge', from: 'ag', to: 'pp', k: 'trans', label: 'receber pedido [valor ≤ R$ 25]', lo: [24, -14] },
+  { t: 'edge', from: 'cc', to: 'pp', k: 'trans', label: 'aprovado / debitarConta()' },
+  { t: 'edge', from: 'cc', to: 'ca', k: 'trans', label: 'rejeitado', la: 'start', lo: [10, 0] },
+  { t: 'callout', x: 316, y: 98, n: 1 }, { t: 'callout', x: 500, y: 100, n: 2 }, { t: 'callout', x: 410, y: 214, n: 3 },
+  { t: 'callout', x: 466, y: 188, n: 4 }, { t: 'callout', x: 278, y: 36, n: 5 }
+]});
+</script>
+
+<h3 id="est-ex2">Exemplo: ciclo de vida de um ingresso</h3>
+<figure class="diagram"><svg id="f-st2"></svg>
+<figcaption>Traduzido do exemplo da Aula 02 (<i>Ticket</i>). Repare que o ingresso pode voltar a <i>Disponível</i> por três caminhos diferentes.</figcaption>
+<ol class="legend">
+  <li><b>Estado inicial</b>.</li>
+  <li><b>Estado</b>.</li>
+  <li><b>Evento com parâmetro</b>: <code>trocar(outro)</code> recebe o outro ingresso.</li>
+  <li><b>Efeito</b>: as ações executadas na transição, separadas por <code>;</code>.</li>
+</ol></figure>
+<script>
+UML.draw('f-st2', { w: 820, h: 300, items: [
+  { t: 'init', id: 'i', x: 40, y: 50 },
+  { t: 'state', id: 'av', x: 140, y: 140, w: 110, name: 'Disponível' },
+  { t: 'state', id: 'lk', x: 470, y: 140, w: 110, name: 'Bloqueado' },
+  { t: 'state', id: 'sd', x: 720, y: 140, w: 110, name: 'Vendido' },
+  { t: 'edge', from: 'i', to: 'av', k: 'trans' },
+  { t: 'edge', from: 'av', to: 'sd', k: 'trans', pts: [[160, 45], [720, 45]], fo: [20, 0], label: 'assinar / atribuir()' },
+  { t: 'edge', from: 'lk', to: 'av', k: 'trans', fo: [0, -9], to_: [0, -9], label: 'tempo esgotado / desbloquear()' },
+  { t: 'edge', from: 'av', to: 'lk', k: 'trans', fo: [0, 9], to_: [0, 9], label: 'selecionar / bloquear()', lo: [0, 13] },
+  { t: 'edge', from: 'lk', to: 'sd', k: 'trans', label: 'aceitar / comprar()' },
+  { t: 'edge', from: 'lk', to: 'av', k: 'trans', pts: [[470, 205], [160, 205]], to_: [20, 0], label: 'rejeitar / desbloquear()', lo: [0, 12] },
+  { t: 'edge', from: 'sd', to: 'av', k: 'trans', pts: [[720, 255], [120, 255]], to_: [-20, 0], label: 'trocar(outro) / atribuir(); liberar(outro)', lo: [0, 12] },
+  { t: 'callout', x: 64, y: 36, n: 1 }, { t: 'callout', x: 540, y: 112, n: 2 }, { t: 'callout', x: 300, y: 278, n: 3 }, { t: 'callout', x: 540, y: 278, n: 4 }
+]});
+</script>
+
+<h3 id="est-dicas">Como construir (orientações da Atividade 09-11)</h3>
+<ul>
+  <li>Modele os estados de <b>um objeto</b> (ex.: a Solicitação de Viagem), não as telas do aplicativo nem as atividades das pessoas.</li>
+  <li><b>Evite representar ações como estados</b> quando elas não forem uma condição persistente do objeto. “Calcular valor” é ação; “Aguardando pagamento” é estado.</li>
+  <li>Verifique se toda transição tem origem e destino coerentes.</li>
+  <li>Não confunda máquina de estados com diagrama de atividades.</li>
+  <li>Modele as situações <b>excepcionais</b> (cancelamentos, falhas), não só o fluxo principal.</li>
+</ul>
+<div class="disclaimer"><p><strong>Complemento: estados × atividades.</strong></p>
+<table>
+<tr><th></th><th>Máquina de estados</th><th>Atividades</th></tr>
+<tr><td>Foco</td><td>Um objeto e suas condições ao longo do tempo</td><td>Um processo ou fluxo de trabalho</td></tr>
+<tr><td>Caixas arredondadas são…</td><td>estados (o objeto <i>está</i> em uma situação)</td><td>ações (algo <i>é feito</i>)</td></tr>
+<tr><td>Setas mudam quando…</td><td>ocorre um evento</td><td>a ação anterior termina</td></tr>
+<tr><td>Pergunta típica</td><td>“Em que situação o pedido pode estar?”</td><td>“Quais passos para processar o pedido?”</td></tr>
+</table>
+<p>Teste rápido: se o nome soa como “Aguardando…”, “Em…”, “…do/da” (Pago, Cancelada), provavelmente é estado; se soa como verbo no infinitivo (Calcular, Enviar), provavelmente é ação.</p></div>
+
+<!-- ===================================================== 12 -->
+<h2 id="atividades">12. Diagrama de Atividades <span class="tag src">Aula 02</span> <span class="tag extra">Complemento</span></h2>
+<p>Mostra um <b>fluxo de trabalho</b> (processo de negócio ou lógica de uma operação) como uma sequência de ações, com decisões e trabalho em paralelo. A Aula 02 traz o exemplo do agendamento de um show; a notação abaixo é complemento.</p>
+<div class="symbols">
+  <div class="sym"><svg id="s-ain"></svg><b>Nó inicial</b><span>Círculo cheio: onde o fluxo começa.</span></div>
+  <div class="sym"><svg id="s-aac"></svg><b>Ação</b><span>Retângulo bem arredondado com um verbo: um passo do processo.</span></div>
+  <div class="sym"><svg id="s-adec"></svg><b>Decisão / intercalação</b><span>Losango. Na decisão, cada saída tem uma guarda <code>[condição]</code>; na intercalação (merge), caminhos alternativos se juntam.</span></div>
+  <div class="sym"><svg id="s-afork"></svg><b>Bifurcação (fork) e junção (join)</b><span>Barra grossa. O fork divide em fluxos paralelos; o join espera todos terminarem.</span></div>
+  <div class="sym"><svg id="s-afin"></svg><b>Final de atividade</b><span>Encerra toda a atividade.</span></div>
+  <div class="sym"><svg id="s-aff"></svg><b>Final de fluxo</b><span>Encerra só aquele caminho; os outros continuam.</span></div>
+  <div class="sym"><svg id="s-alane"></svg><b>Partição (raia)</b><span>Divide as ações por responsável (pessoa, setor, sistema).</span></div>
+</div>
+<script>
+S('s-ain', [{ t: 'init', x: 110, y: 40 }], 220, 80);
+S('s-aac', [{ t: 'action', x: 110, y: 40, w: 150, name: 'Emitir nota fiscal' }], 220, 80);
+S('s-adec', [{ t: 'action', id: 'a', x: 50, y: 45, w: 80, h: 30, name: 'Avaliar' }, { t: 'dec', id: 'd', x: 125, y: 45 }, { t: 'action', id: 'b', x: 185, y: 18, w: 60, h: 26, name: 'Aprovar' }, { t: 'action', id: 'c', x: 185, y: 74, w: 60, h: 26, name: 'Recusar' }, { t: 'edge', from: 'a', to: 'd', k: 'flow' }, { t: 'edge', from: 'd', to: 'b', k: 'flow', label: '[ok]', lo: [-6, -6] }, { t: 'edge', from: 'd', to: 'c', k: 'flow', label: '[else]', lo: [-8, 12] }], 220, 92);
+S('s-afork', [{ t: 'bar', id: 'f', x: 110, y: 14, w: 140 }, { t: 'action', id: 'a', x: 60, y: 46, w: 80, h: 26, name: 'Separar' }, { t: 'action', id: 'b', x: 160, y: 46, w: 80, h: 26, name: 'Faturar' }, { t: 'bar', id: 'j', x: 110, y: 80, w: 140 }, { t: 'edge', from: 'f', to: 'a', k: 'flow', fo: [-50, 0] }, { t: 'edge', from: 'f', to: 'b', k: 'flow', fo: [50, 0] }, { t: 'edge', from: 'a', to: 'j', k: 'flow', to_: [-50, 0] }, { t: 'edge', from: 'b', to: 'j', k: 'flow', to_: [50, 0] }], 220, 92);
+S('s-afin', [{ t: 'final', x: 110, y: 40 }], 220, 80);
+S('s-aff', [{ t: 'flowfinal', x: 110, y: 40 }], 220, 80);
+S('s-alane', [{ t: 'lane', x: 10, y: 6, w: 100, h: 80, name: 'Cliente' }, { t: 'lane', x: 110, y: 6, w: 100, h: 80, name: 'Loja' }, { t: 'action', x: 60, y: 58, w: 76, h: 26, name: 'Pedir' }, { t: 'action', x: 160, y: 58, w: 76, h: 26, name: 'Enviar' }], 220, 92);
+</script>
+
+<h3 id="at-ex1">Exemplo: agendamento de um show</h3>
+<figure class="diagram"><svg id="f-at1"></svg>
+<figcaption>Traduzido do exemplo da Aula 02 (<i>scheduling a show</i>). O ensaio só acontece depois que roteiros/músicas e artistas estão prontos; o ensaio geral espera também cenários, iluminação e figurinos.</figcaption>
+<ol class="legend">
+  <li><b>Nó inicial</b>.</li>
+  <li><b>Ação</b>.</li>
+  <li><b>Decisão</b> com guardas <code>[sim]</code> e <code>[não]</code>.</li>
+  <li><b>Final de atividade</b>: se não produzir, o processo termina.</li>
+  <li><b>Bifurcação (fork)</b>: seis caminhos em paralelo.</li>
+  <li><b>Junção (join)</b>: espera todos os caminhos que chegam.</li>
+</ol></figure>
+<script>
+UML.draw('f-at1', { w: 820, h: 690, items: [
+  { t: 'init', id: 'i', x: 410, y: 25 },
+  { t: 'action', id: 'a1', x: 410, y: 75, w: 140, name: 'Propor show' },
+  { t: 'dec', id: 'd1', x: 410, y: 135, name: 'produzir?' },
+  { t: 'final', id: 'f0', x: 580, y: 135 },
+  { t: 'action', id: 'a2', x: 410, y: 195, w: 140, name: 'Agendar show' },
+  { t: 'bar', id: 'fk', x: 410, y: 245, w: 720 },
+  { t: 'action', id: 'p1', x: 110, y: 305, w: 112, h: 44, name: 'Publicar show' },
+  { t: 'action', id: 'p2', x: 236, y: 305, w: 112, h: 44, name: 'Comprar roteiros\ne músicas' },
+  { t: 'action', id: 'p3', x: 362, y: 305, w: 112, h: 44, name: 'Contratar\nartistas' },
+  { t: 'action', id: 'p4', x: 488, y: 305, w: 112, h: 44, name: 'Construir\ncenários' },
+  { t: 'action', id: 'p5', x: 614, y: 305, w: 112, h: 44, name: 'Projetar\niluminação' },
+  { t: 'action', id: 'p6', x: 740, y: 305, w: 112, h: 44, name: 'Fazer\nfigurinos' },
+  { t: 'action', id: 'vi', x: 110, y: 385, w: 120, name: 'Vender ingressos' },
+  { t: 'bar', id: 'j1', x: 299, y: 385, w: 170 },
+  { t: 'action', id: 'en', x: 299, y: 435, w: 110, name: 'Ensaiar' },
+  { t: 'bar', id: 'j2', x: 520, y: 495, w: 480 },
+  { t: 'action', id: 'eg', x: 520, y: 545, w: 130, name: 'Ensaio geral' },
+  { t: 'bar', id: 'j3', x: 315, y: 600, w: 450 },
+  { t: 'action', id: 'ap', x: 315, y: 650, w: 130, name: 'Apresentar' },
+  { t: 'final', id: 'ff', x: 470, y: 650 },
+  { t: 'edge', from: 'i', to: 'a1', k: 'flow' }, { t: 'edge', from: 'a1', to: 'd1', k: 'flow' },
+  { t: 'edge', from: 'd1', to: 'a2', k: 'flow', label: '[sim]', la: 'end', lo: [-8, 0] },
+  { t: 'edge', from: 'd1', to: 'f0', k: 'flow', label: '[não]' },
+  { t: 'edge', from: 'a2', to: 'fk', k: 'flow' },
+  { t: 'edge', from: 'fk', to: 'p1', k: 'flow', fo: [-300, 0] }, { t: 'edge', from: 'fk', to: 'p2', k: 'flow', fo: [-174, 0] },
+  { t: 'edge', from: 'fk', to: 'p3', k: 'flow', fo: [-48, 0] }, { t: 'edge', from: 'fk', to: 'p4', k: 'flow', fo: [78, 0] },
+  { t: 'edge', from: 'fk', to: 'p5', k: 'flow', fo: [204, 0] }, { t: 'edge', from: 'fk', to: 'p6', k: 'flow', fo: [330, 0] },
+  { t: 'edge', from: 'p1', to: 'vi', k: 'flow' },
+  { t: 'edge', from: 'p2', to: 'j1', k: 'flow', to_: [-63, 0] }, { t: 'edge', from: 'p3', to: 'j1', k: 'flow', to_: [63, 0] },
+  { t: 'edge', from: 'j1', to: 'en', k: 'flow' },
+  { t: 'edge', from: 'en', to: 'j2', k: 'flow', to_: [-221, 0] }, { t: 'edge', from: 'p4', to: 'j2', k: 'flow', to_: [-32, 0] },
+  { t: 'edge', from: 'p5', to: 'j2', k: 'flow', to_: [94, 0] }, { t: 'edge', from: 'p6', to: 'j2', k: 'flow', to_: [220, 0] },
+  { t: 'edge', from: 'j2', to: 'eg', k: 'flow' },
+  { t: 'edge', from: 'vi', to: 'j3', k: 'flow', to_: [-205, 0] }, { t: 'edge', from: 'eg', to: 'j3', k: 'flow', to_: [205, 0] },
+  { t: 'edge', from: 'j3', to: 'ap', k: 'flow' }, { t: 'edge', from: 'ap', to: 'ff', k: 'flow' },
+  { t: 'callout', x: 435, y: 18, n: 1 }, { t: 'callout', x: 498, y: 66, n: 2 }, { t: 'callout', x: 382, y: 120, n: 3 },
+  { t: 'callout', x: 605, y: 120, n: 4 }, { t: 'callout', x: 790, y: 232, n: 5 }, { t: 'callout', x: 400, y: 375, n: 6 }, { t: 'callout', x: 780, y: 485, n: 6 }
+]});
+</script>
+
+<h3 id="at-ex2">Exemplo com partições (raias) <span class="tag extra">Complemento</span></h3>
+<figure class="diagram"><svg id="f-at2"></svg>
+<figcaption>Cada ação fica na raia de quem a executa. Note os dois finais de atividade, um para cada desfecho possível.</figcaption></figure>
+<script>
+UML.draw('f-at2', { w: 760, h: 370, items: [
+  { t: 'lane', x: 10, y: 10, w: 240, h: 350, name: 'Cliente' },
+  { t: 'lane', x: 250, y: 10, w: 260, h: 350, name: 'Loja' },
+  { t: 'lane', x: 510, y: 10, w: 240, h: 350, name: 'Transportadora' },
+  { t: 'init', id: 'i', x: 130, y: 62 },
+  { t: 'action', id: 'fp', x: 130, y: 115, w: 140, name: 'Fazer pedido' },
+  { t: 'action', id: 've', x: 380, y: 115, w: 150, name: 'Verificar estoque' },
+  { t: 'dec', id: 'd', x: 380, y: 180 },
+  { t: 'action', id: 'ra', x: 130, y: 250, w: 140, name: 'Receber aviso\nde falta', h: 44 },
+  { t: 'action', id: 'em', x: 380, y: 250, w: 150, name: 'Emitir nota fiscal' },
+  { t: 'action', id: 'ent', x: 630, y: 250, w: 150, name: 'Entregar pedido' },
+  { t: 'final', id: 'f1', x: 130, y: 325 }, { t: 'final', id: 'f2', x: 630, y: 325 },
+  { t: 'edge', from: 'i', to: 'fp', k: 'flow' }, { t: 'edge', from: 'fp', to: 've', k: 'flow' }, { t: 'edge', from: 've', to: 'd', k: 'flow' },
+  { t: 'edge', from: 'd', to: 'em', k: 'flow', label: '[disponível]', la: 'start', lo: [8, 0] },
+  { t: 'edge', from: 'd', to: 'ra', k: 'flow', pts: [[130, 180]], label: '[indisponível]', seg: 0, lo: [0, -10] },
+  { t: 'edge', from: 'em', to: 'ent', k: 'flow' }, { t: 'edge', from: 'ra', to: 'f1', k: 'flow' }, { t: 'edge', from: 'ent', to: 'f2', k: 'flow' }
+]});
+</script>
+
+<!-- ===================================================== 13 -->
+<h2 id="componentes">13. Diagrama de Componentes <span class="tag src">Aula 02</span> <span class="tag extra">Complemento</span></h2>
+<p>Visão de <b>projeto</b>: mostra como o software se divide em <b>componentes</b> (partes substituíveis, com interfaces bem definidas) e como eles se conectam. A Aula 02 traz o exemplo da bilheteria; a notação abaixo é complemento, e o exemplo foi simplificado e traduzido.</p>
+<div class="symbols">
+  <div class="sym"><svg id="s-cmp"></svg><b>Componente</b><span>Retângulo com o ícone de componente (ou o estereótipo «component»).</span></div>
+  <div class="sym"><svg id="s-prov"></svg><b>Interface fornecida</b><span>“Pirulito” (círculo): serviço que o componente oferece.</span></div>
+  <div class="sym"><svg id="s-req"></svg><b>Interface requerida</b><span>“Soquete” (meia-lua): serviço de que o componente precisa.</span></div>
+  <div class="sym"><svg id="s-asm"></svg><b>Conector de montagem</b><span>Pirulito encaixado no soquete: um componente atende ao outro.</span></div>
+  <div class="sym"><svg id="s-port"></svg><b>Porta</b><span>Quadradinho na borda: ponto de interação do componente com o exterior.</span></div>
+</div>
+<script>
+S('s-cmp', [{ t: 'comp', x: 40, y: 14, w: 140, h: 54, name: 'Pagamentos' }], 220, 80);
+S('s-prov', [{ t: 'comp', x: 20, y: 18, w: 110, h: 46, name: 'Estoque' }, { t: 'lolli', x: 130, y: 41, a: 0, len: 34, label: 'consultar' }], 220, 80);
+S('s-req', [{ t: 'comp', x: 20, y: 18, w: 110, h: 46, name: 'Vendas' }, { t: 'lolli', x: 130, y: 41, a: 0, len: 34, socket: true, label: 'consultar', lo: [8, -20] }], 220, 80);
+S('s-asm', [{ t: 'comp', x: 4, y: 18, w: 80, h: 46, name: 'Vendas' }, { t: 'comp', x: 136, y: 18, w: 80, h: 46, name: 'Estoque' }, { t: 'lolli', x: 136, y: 41, a: 180, len: 21 }, { t: 'lolli', x: 84, y: 41, a: 0, len: 17, socket: true }], 220, 80);
+S('s-port', [{ t: 'comp', x: 40, y: 14, w: 140, h: 54, name: 'Servidor' }, { t: 'port', x: 40, y: 41 }, { t: 'lolli', x: 34, y: 41, a: 180, len: 18 }], 220, 80);
+</script>
+
+<figure class="diagram"><svg id="f-cp1"></svg>
+<figcaption>Simplificado e traduzido do exemplo da Aula 02 (<i>CreditCardAgency</i>).</figcaption>
+<ol class="legend">
+  <li><b>Componente</b> que contém partes internas.</li>
+  <li><b>Parte interna</b> (instância de outro componente).</li>
+  <li><b>Interface fornecida</b>.</li>
+  <li><b>Interface requerida</b>.</li>
+  <li><b>Conector de montagem</b> (pirulito no soquete).</li>
+  <li><b>Porta</b> na borda do componente.</li>
+  <li><b>Conector de delegação</b>: repassa o que chega pela porta para a parte interna.</li>
+</ol></figure>
+<script>
+UML.draw('f-cp1', { w: 800, h: 340, items: [
+  { t: 'comp', id: 'out', x: 120, y: 30, w: 560, h: 290, name: 'SistemaBilheteria', top: true, container: true },
+  { t: 'comp', id: 'vi', x: 160, y: 150, w: 170, h: 56, name: ':VendaIngressos' },
+  { t: 'comp', id: 'cb', x: 480, y: 92, w: 170, h: 56, name: ':Cobranca' },
+  { t: 'comp', id: 'ig', x: 480, y: 212, w: 170, h: 56, name: ':Ingressos' },
+  { t: 'lolli', x: 480, y: 120, a: 180, len: 30, label: 'cobrar', lo: [-8, -18] },
+  { t: 'path', d: 'M330,165 H360 V120 H380', cls: 'stroke' }, { t: 'lolli', x: 380, y: 120, a: 0, len: 52, socket: true },
+  { t: 'lolli', x: 480, y: 240, a: 180, len: 30, label: 'reservar', lo: [-8, -18] },
+  { t: 'path', d: 'M330,192 H360 V240 H380', cls: 'stroke' }, { t: 'lolli', x: 380, y: 240, a: 0, len: 52, socket: true },
+  { t: 'port', id: 'pl', x: 120, y: 178 }, { t: 'lolli', x: 114, y: 178, a: 180, len: 30, label: 'vender', lo: [-6, -18] },
+  { t: 'edge', from: 'pl', to: 'vi', k: 'deleg', label: '' },
+  { t: 'port', id: 'pr', x: 680, y: 240 }, { t: 'lolli', x: 686, y: 240, a: 0, len: 30, socket: true, label: 'persistir', lo: [14, -22] },
+  { t: 'edge', from: 'ig', to: 'pr', k: 'deleg', label: '' },
+  { t: 'callout', x: 150, y: 50, n: 1 }, { t: 'callout', x: 245, y: 134, n: 2 }, { t: 'callout', x: 462, y: 142, n: 3 },
+  { t: 'callout', x: 400, y: 98, n: 4 }, { t: 'callout', x: 425, y: 268, n: 5 }, { t: 'callout', x: 120, y: 205, n: 6 }, { t: 'callout', x: 140, y: 160, n: 7 }
+]});
+</script>
+
+<!-- ===================================================== 14 -->
+<h2 id="implantacao">14. Diagrama de Implantação (Instalação) <span class="tag src">Aula 02</span> <span class="tag extra">Complemento</span></h2>
+<p>Visão <b>física</b>: mostra os <b>nós</b> (máquinas, dispositivos, ambientes de execução), os <b>artefatos</b> instalados em cada um e os <b>caminhos de comunicação</b> entre eles.</p>
+<div class="symbols">
+  <div class="sym"><svg id="s-node"></svg><b>Nó</b><span>Caixa 3D: um recurso computacional (servidor, celular, quiosque). Sublinhado = instância.</span></div>
+  <div class="sym"><svg id="s-art"></svg><b>Artefato</b><span>Arquivo físico implantado (.jar, .exe, banco de dados).</span></div>
+  <div class="sym"><svg id="s-man"></svg><b>«manifest»</b><span>Dependência: o artefato implementa (materializa) o componente.</span></div>
+  <div class="sym"><svg id="s-cpath"></svg><b>Caminho de comunicação</b><span>Linha entre nós, pode ter multiplicidade e protocolo.</span></div>
+</div>
+<script>
+S('s-node', [{ t: 'node', x: 50, y: 26, w: 120, h: 50, name: 'Servidor' }], 220, 84);
+S('s-art', [{ t: 'artifact', x: 40, y: 18, w: 140, name: 'vendas.jar' }], 220, 80);
+S('s-man', [{ t: 'artifact', id: 'a', x: 4, y: 20, w: 92, h: 40, name: 'ui.exe' }, { t: 'comp', id: 'c', x: 134, y: 20, w: 82, h: 40, name: 'UI' }, { t: 'edge', from: 'a', to: 'c', k: 'manifest', lo: [0, -22] }], 220, 80);
+S('s-cpath', [{ t: 'node', id: 'a', x: 6, y: 28, w: 66, h: 40, name: 'PC' }, { t: 'node', id: 'b', x: 136, y: 28, w: 66, h: 40, name: 'Srv' }, { t: 'edge', from: 'a', to: 'b', m1: '*', m2: '1', label: '«HTTP»' }], 220, 80);
+</script>
+<figure class="diagram"><svg id="f-dp1"></svg>
+<figcaption>Simplificado e traduzido do exemplo da Aula 02 (<i>Kiosk de venda de tickets</i>).</figcaption>
+<ol class="legend">
+  <li><b>Nó</b> servidor.</li>
+  <li><b>Artefatos</b> implantados no nó.</li>
+  <li><b>Caminho de comunicação</b> entre nós.</li>
+  <li><b>Multiplicidade</b>: um servidor atende muitos quiosques e terminais.</li>
+</ol></figure>
+<script>
+UML.draw('f-dp1', { w: 820, h: 410, items: [
+  { t: 'node', id: 'srv', x: 210, y: 40, w: 410, h: 150, name: 'ServidorIngressos' },
+  { t: 'artifact', x: 230, y: 70, w: 180, name: 'VendaIngressos.jar' },
+  { t: 'artifact', x: 425, y: 70, w: 180, name: 'Cobranca.jar' },
+  { t: 'artifact', x: 230, y: 128, w: 180, name: 'Gerencia.jar' },
+  { t: 'artifact', x: 425, y: 128, w: 180, name: 'ingressos.db' },
+  { t: 'node', id: 'q', x: 50, y: 280, w: 230, h: 100, name: 'Quiosque' },
+  { t: 'artifact', x: 75, y: 318, w: 180, name: 'InterfaceCliente.exe' },
+  { t: 'node', id: 't', x: 540, y: 280, w: 230, h: 100, name: 'TerminalVendas' },
+  { t: 'artifact', x: 565, y: 318, w: 180, name: 'InterfaceAtendente.exe' },
+  { t: 'edge', from: 'srv', to: 'q', m1: '1', m2: '*', label: '«TCP/IP»' },
+  { t: 'edge', from: 'srv', to: 't', m1: '1', m2: '*', label: '«TCP/IP»' },
+  { t: 'callout', x: 640, y: 40, n: 1 }, { t: 'callout', x: 412, y: 66, n: 2 }, { t: 'callout', x: 200, y: 240, n: 3 }, { t: 'callout', x: 120, y: 262, n: 4 }
+]});
+</script>
+
+<!-- ===================================================== 15 -->
+<h2 id="pacotes">15. Diagrama de Pacotes (gerenciamento de modelos) <span class="tag src">Aula 02</span> <span class="tag extra">Complemento</span></h2>
+<p>Organiza o modelo em <b>pacotes</b> (agrupamentos de elementos, como pastas) e mostra as <b>dependências</b> entre eles. Útil para dividir um sistema grande em subsistemas e controlar o acoplamento.</p>
+<div class="symbols">
+  <div class="sym"><svg id="s-pkg"></svg><b>Pacote</b><span>Pasta com aba. O nome fica na aba ou no corpo.</span></div>
+  <div class="sym"><svg id="s-pdep"></svg><b>Dependência</b><span>Tracejada com seta: elementos de A usam elementos de B.</span></div>
+</div>
+<script>
+S('s-pkg', [{ t: 'pkg', x: 50, y: 28, w: 120, h: 46, name: 'Vendas' }], 220, 84);
+S('s-pdep', [{ t: 'pkg', id: 'a', x: 8, y: 32, w: 76, h: 38, name: 'A' }, { t: 'pkg', id: 'b', x: 136, y: 32, w: 76, h: 38, name: 'B' }, { t: 'edge', from: 'a', to: 'b', k: 'dep' }], 220, 84);
+</script>
+<figure class="diagram"><svg id="f-pk1"></svg>
+<figcaption>Traduzido do exemplo da Aula 02 (<i>Ticketing</i>).</figcaption>
+<ol class="legend">
+  <li><b>Pacote que contém pacotes</b> (o subsistema Bilheteria).</li>
+  <li><b>Pacote</b> interno.</li>
+  <li><b>Dependência</b> entre pacotes.</li>
+  <li><b>Dependência de pacote externo</b>, fora do subsistema.</li>
+</ol></figure>
+<script>
+UML.draw('f-pk1', { w: 760, h: 390, items: [
+  { t: 'pkg', id: 'tk', x: 30, y: 50, w: 470, h: 320, name: 'Bilheteria', inTab: true, tw: 110, container: true },
+  { t: 'pkg', id: 'or', x: 230, y: 100, w: 130, h: 50, name: 'Pedidos' },
+  { t: 'pkg', id: 'pr', x: 60, y: 230, w: 140, h: 50, name: 'Precificação' },
+  { t: 'pkg', id: 'se', x: 290, y: 270, w: 150, h: 56, name: 'Seleção de\nassentos' },
+  { t: 'pkg', id: 'cs', x: 590, y: 100, w: 140, h: 56, name: 'Serviço de\nCrédito' },
+  { t: 'pkg', id: 'db', x: 590, y: 270, w: 140, h: 56, name: 'BD de\nAssentos' },
+  { t: 'edge', from: 'or', to: 'pr', k: 'dep' }, { t: 'edge', from: 'or', to: 'se', k: 'dep' },
+  { t: 'edge', from: 'or', to: 'cs', k: 'dep' }, { t: 'edge', from: 'se', to: 'db', k: 'dep' },
+  { t: 'callout', x: 150, y: 40, n: 1 }, { t: 'callout', x: 378, y: 108, n: 2 }, { t: 'callout', x: 150, y: 175, n: 3 }, { t: 'callout', x: 540, y: 108, n: 4 }
+]});
+</script>
+
+<!-- ===================================================== 16 -->
+<h2 id="ferramentas">16. Ferramentas CASE e bibliografia <span class="tag src">Aula 03</span></h2>
+<p>Há uma grande variedade de ferramentas CASE para UML: Rational Rose, Togethersoft ControlCenter, Poseidon for UML, ArgoUML, Eclipse, Visio e <b>Astah</b> (usada nos exemplos e nas soluções da disciplina). A Atividade 09-11 também cita draw.io, StarUML e Visual Paradigm.</p>
+<h4>Bibliografia da disciplina</h4>
+<ul>
+  <li>BOOCH, G.; RUMBAUGH, J.; JACOBSON, I. <i>UML: guia do usuário</i>. Rio de Janeiro: Campus, 2000.</li>
+  <li>SILVA, D. M. <i>UML: guia de consulta rápida</i>. São Paulo: Novatec, 2001.</li>
+  <li>MATOS, A. V. <i>UML: prático e descomplicado</i>. São Paulo: Érica, 2002.</li>
+  <li>MEDEIROS, E. S. <i>Desenvolvendo software com UML 2.0: definitivo</i>. São Paulo: Pearson Makron Books, 2004.</li>
+</ul>
+<p>Material das aulas: Profa. Dra. Aline Maria Malachini Miotto Amaral (UEM), com partes originalmente desenvolvidas pelas professoras Itana Gimenes e Thelma Elita Colanzi.</p>
+</main>
+</div>
+<footer>Site de estudo de Análise e Projeto de Software · conteúdo baseado no material da disciplina (UEM, 2026) · trechos marcados como <b>Complemento</b> não fazem parte do material original.</footer>
+</body>
+</html>
